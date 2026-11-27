@@ -98,7 +98,7 @@ new Vue({
       }
     },
     groupColor: function (g) {
-      return { '全部': '#205493', '甲班': '#205493', '乙班': '#4C7A9E', '丙班': '#9A7B4F', '管理': '#909399' }[g] || '#909399';
+      return { '全部': '#205493', '甲班': '#205493', '乙班': '#4C7A9E', '丙班': '#9A7B4F', '管理': '#909399', '离职': '#B9BFC7' }[g] || '#909399';
     },
     photoUrl: function (name) { return window.STATIC + 'att/photos/' + name; },
     filterRows: function (list) {
@@ -110,8 +110,8 @@ new Vue({
     },
     openAdd: function () {
       this.dialog = { visible: true, edit: false };
-      /* "全部"页签下新增: 默认归入第一个班组, 弹窗内仍可改选 */
-      var g = this.activeGroup === '全部' ? this.groups[0] : this.activeGroup;
+      /* "全部"/"离职"页签下新增: 默认归入第一个班组, 弹窗内仍可改选 */
+      var g = (this.activeGroup === '全部' || this.activeGroup === '离职') ? this.groups[0] : this.activeGroup;
       this.form = blankForm(g, this.today);
       this.photoFile = null;
       this.photoPreview = '';

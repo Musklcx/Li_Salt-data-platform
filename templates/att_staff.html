@@ -136,8 +136,8 @@
         </span>
 
         <el-table :data="filterRows(m.list)" size="mini" border style="width:100%"
-                  :empty-text="m.all ? '暂无人员' : '该班组暂无人员'">
-          <el-table-column v-if="m.all" label="班组" width="78" align="center">
+                  :empty-text="m.all ? '暂无人员' : (m.group === '离职' ? '暂无离职人员' : '该班组暂无人员')">
+          <el-table-column v-if="m.all || m.group === '离职'" label="班组" width="78" align="center">
             <template slot-scope="scope">
               <span class="dot" :style="{background: groupColor(scope.row.group)}"></span>
               [[ scope.row.group ]]
@@ -442,6 +442,6 @@
     <script src="{{ url_for('static', filename='js/request.js') }}"></script>
     <script src="{{ url_for('static', filename='js/nav_guard.js') }}"></script>
     <script src="{{ url_for('static', filename='js02/att_common.js') }}"></script>
-    <script src="{{ url_for('static', filename='js02/att_page_staff.js') }}?v=20261118b"></script>
+    <script src="{{ url_for('static', filename='js02/att_page_staff.js') }}?v=20261124"></script>
 </body>
 </html>

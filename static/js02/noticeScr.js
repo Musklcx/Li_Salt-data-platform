@@ -119,11 +119,11 @@ async function loadNoticeData(month,banzu){
             <td>${Number(row.除氟剂渣||0).toFixed(2)}</td>
             <td>${Number(row.镍渣||0).toFixed(2)}</td>
             <td>${Number(row["104返镁液"]||0).toFixed(2)}</td>
-            <td>${Number(row["104废液"]||0).toFixed(2)}</td>
             <td>${Number(row.外排水量||0).toFixed(2)}</td>
             <td>${Number(row.钴渣量||0).toFixed(2)}</td>
             <td>${Number(row.清合成釜||0).toFixed(2)}</td>
-            <td>${Number(row.更换滤布||0).toFixed(2)}</td> 
+            <td>${Number(row.更换滤布||0).toFixed(2)}</td>
+            <td>${Number(row.割渣袋数||0).toFixed(2)}</td>
         </tr>`;
     })
     $tbody.html(html);
@@ -132,8 +132,8 @@ async function loadNoticeData(month,banzu){
     const sumFieldList = [
         "碳酸锂车间产出","硫酸钠","去蒸发前液处理量","合成前液处理量",
         "压滤机卸渣量","蒸发冷凝水","碳酸钠车间消耗","投活性炭、除氟剂量",
-        "产出锂渣","回投锂渣","除氟剂渣","镍渣","104返镁液","104废液",
-        "外排水量","钴渣量","清合成釜","更换滤布"
+        "产出锂渣","回投锂渣","除氟剂渣","镍渣","104返镁液",
+        "外排水量","钴渣量","清合成釜","更换滤布","割渣袋数"
     ];
     const sums = {};
     sumFieldList.forEach(f=> sums[f] = 0);

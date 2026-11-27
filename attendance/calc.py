@@ -787,6 +787,7 @@ def staff_payload():
         "FROM staff ORDER BY id").fetchall()
     name_of = {r['id']: r['name'] for r in rows}
     members = []
+    left = []
     for gp in GROUPS:
         lst = [{
             'id': r['id'], 'name': r['name'], 'badge': r['badge_id'] or '',
@@ -800,7 +801,11 @@ def staff_payload():
             'age': r['age'],
             'history': [],
         } for r in rows if r['group_name'] == gp]
-        members.append({'group': gp, 'list': lst})
+        # 离职人员从班组页签挪出, 集中到末尾"离职"页签; group_name 保留原班组(复职用)
+        on = [s for s in lst if s['status'] == '在职']
+        left.extend(s for s in lst if s['status'] != '在职')
+        members.append({'group': gp, 'list': on})
+    members.append({'group': '离职', 'list': left})
     # 履历明细(含变更类型/备注), 单独查一次, 结构简单
     logs = defaultdict(list)
     for r in db.execute(
