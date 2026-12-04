@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dataCompar.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/icofont/icofont.min.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119 }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119">
 
     <style>
         /* ==========================================================
@@ -280,7 +280,7 @@
         <div class="nav-tab nav-dropdown">
             现场问题 <span style="font-size:12px;">▼</span>
             <div class="nav-dropdown-menu">
-                <a href="/hazard">30吨蒸发问题汇总</a>
+                <a href="/hazard">车间问题汇总</a>
                 <a href="/saferisks">安全隐患整改</a>
             </div>
         </div>
@@ -290,6 +290,7 @@
                 <a href="/notice">班组工作量</a>
                 <a href="/inventory">期末金属量</a>
                 <a href="/unitcost">辅料包材</a>
+                <a href="/weekly">生产周报</a>
             </div>
         </div>
         <div class="nav-tab nav-dropdown">
@@ -344,12 +345,12 @@
         <div class="right-group">
             <button id="btnLayout" title="图表与表格的排列方式">左右布局</button>
             <button id="btnDay" class="active">日</button>
+            <button id="btnWeek">周</button>
             <button id="btnMonth">月</button>
             <button id="btnUsage" class="active">当日用量</button>
             <button id="btnReading">表底读数</button>
             <button id="btnLine" class="active">折线图</button>
             <button id="btnBar">柱状图</button>
-            <button id="btnStack">堆叠柱状图</button>
             <input type="date" id="startDate">
             <input type="date" id="endDate">
             <button id="btnSearch">搜索</button>
@@ -395,7 +396,7 @@
 <script src="{{ url_for('static',filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/request.js') }}"></script>
 <script src="{{ url_for('static', filename='js/echarts-theme.js') }}"></script>
-<script src="{{ url_for('static', filename='js02/utilitiesScr.js') }}"></script>
+<script src="{{ url_for('static', filename='js02/utilitiesScr.js') }}?v=20261203d"></script>
 <script src="{{ url_for('static', filename='js/nav_guard.js') }}"></script>
 </body>
 </html>

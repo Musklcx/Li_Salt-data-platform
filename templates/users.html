@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>锂盐车间共享平台 - 用户管理</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119 }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119">
     <style>
         /* 顶部导航样式（与 data 等页面一致） */
         .top-nav { display: flex; gap: 2px; margin-bottom: 12px; }
@@ -75,6 +75,15 @@
         .modal-actions .confirm { background: #205493; color: #fff; }
         .modal-actions .confirm:hover { background: #1a4377; }
         .tip { font-size: 12.5px; color: #EA6668; margin-top: 4px; min-height: 18px; }
+        /* 公式统计（与用户管理表同款 .table-wrap 版式） */
+        .fml-cell {
+            font-family: Consolas, "Courier New", monospace;
+            background: #f4f7fa; border-radius: 4px; padding: 1px 6px;
+            color: #205493; white-space: nowrap;
+        }
+        .fml-loc { font-family: Consolas, monospace; font-size: 11.5px; color: #6B7280; white-space: nowrap; }
+        .fml-mod { font-weight: 600; color: #1A4275; white-space: nowrap; }
+        .fml-sub { font-weight: 400; color: #6B7280; font-size: 11.5px; }
     </style>
 </head>
 <body>
@@ -91,7 +100,7 @@
         <div class="nav-tab nav-dropdown">
             现场问题 <span style="font-size:12px;">▼</span>
             <div class="nav-dropdown-menu">
-                <a href="/hazard">30吨蒸发问题汇总</a>
+                <a href="/hazard">车间问题汇总</a>
                 <a href="/saferisks">安全隐患整改</a>
             </div>
         </div>
@@ -101,6 +110,7 @@
                 <a href="/notice">班组工作量</a>
                 <a href="/inventory">期末金属量</a>
                 <a href="/unitcost">辅料包材</a>
+                <a href="/weekly">生产周报</a>
             </div>
         </div>
         <div class="nav-tab nav-dropdown">
@@ -121,6 +131,7 @@
             </div>
         </div>
     </div>
+
 
     <div class="page-title" style="display:flex;justify-content:space-between;align-items:center;">
         <span>用户管理</span>
@@ -145,6 +156,131 @@
             </tbody>
         </table>
     </div>
+
+    <div class="page-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>数学公式应用统计（全项目）</span>
+        <span style="font-size:12.5px;color:#9ca3af;" id="formulaCount"></span>
+    </div>
+
+    <!-- 数学公式应用统计表 -->
+    <div class="table-wrap" style="margin-bottom:26px;">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:120px;">应用模块</th>
+                    <th style="width:140px;">计算指标</th>
+                    <th style="width:280px;">计算公式</th>
+                    <th>口径说明</th>
+                    <th style="width:200px;">代码位置</th>
+                </tr>
+            </thead>
+            <tbody id="fmlBody">
+                <tr>
+                    <td class="fml-mod" rowspan="3">考勤记录<br><span class="fml-sub">/att/attendance</span></td>
+                    <td>净出勤工时</td>
+                    <td><span class="fml-cell">净出勤 = max(计划工时 − 当日冲减, 0)</span></td>
+                    <td>冲减类：请假 / 迟到早退 / 旷工 / 调休，按登记小时数扣减计划工时，最低不为负；未来日期只显示计划不计工时，汇总自动“截至今日”。</td>
+                    <td class="fml-loc">attendance/calc.py<br>attendance_payload()</td>
+                </tr>
+                <tr>
+                    <td>加班工时</td>
+                    <td><span class="fml-cell">加班 = 当日加班 + 放假出勤</span></td>
+                    <td>叠加类，不占基础工时，单独计入日常 / 公休 / 法定三类；月度汇总按人与班组分两级求和。</td>
+                    <td class="fml-loc">attendance/calc.py<br>_adj_bucket()</td>
+                </tr>
+                <tr>
+                    <td>月度汇总</td>
+                    <td><span class="fml-cell">合计 = Σ(各假别/工时列)</span></td>
+                    <td>行末按人汇总 + 底部全班组合计行，含全月计划工时（含未来，用于实际对比）。</td>
+                    <td class="fml-loc">attendance/calc.py<br>导出同口径</td>
+                </tr>
+                <tr>
+                    <td class="fml-mod">班组工作量<br><span class="fml-sub">/notice</span></td>
+                    <td>合计行</td>
+                    <td><span class="fml-cell">合计 = Σ(该列当月全部记录)</span></td>
+                    <td>前端按 sumFieldList（18 个数值列）逐列求和生成合计行；表加列时需同步 sumFieldList 与合计行 colspan。</td>
+                    <td class="fml-loc">static/js02/noticeScr.js<br>notice_bp.py</td>
+                </tr>
+                <tr>
+                    <td class="fml-mod" rowspan="2">数据对比<br><span class="fml-sub">/data</span></td>
+                    <td>数值展示</td>
+                    <td><span class="fml-cell">round(数值, 2)</span></td>
+                    <td>页面返回的数值列统一保留 2 位小数。</td>
+                    <td class="fml-loc">data_bp.py</td>
+                </tr>
+                <tr>
+                    <td>数据核对</td>
+                    <td><span class="fml-cell">差值 = 记录合计 − 出库合计</span></td>
+                    <td>全 0 校验：核对字段在全部班组记录里合计是否为 0；碳酸钠平衡：仓库出库合计与消耗记录差值保留 2 位。</td>
+                    <td class="fml-loc">check_report.py</td>
+                </tr>
+                <tr>
+                    <td class="fml-mod" rowspan="2">水电汽耗<br><span class="fml-sub">/utilities</span></td>
+                    <td>日用量</td>
+                    <td><span class="fml-cell">日用量 = (当日底数 − 前日底数) × 倍率</span></td>
+                    <td>14 列均为累计表底读数；漏抄日按线性插值均摊（不影响合计，合计只取决于首尾真实底数）；倍率：60t 高压 ×4000、30t 高压 ×100、其余 ×1；纯水/工业水为当日量直接累加。</td>
+                    <td class="fml-loc">utilities_bp.py<br>COL_RATIO</td>
+                </tr>
+                <tr>
+                    <td>吨锂电耗/汽耗</td>
+                    <td><span class="fml-cell">吨锂耗量 = 月累计 ÷ 月碳酸锂出库量</span></td>
+                    <td>分母与辅料单耗同口径（碳酸锂质量吨位，不用金属锂折算）。</td>
+                    <td class="fml-loc">前端 utilitiesScr.js</td>
+                </tr>
+                <tr>
+                    <td class="fml-mod" rowspan="5">辅料包材<br><span class="fml-sub">/unitcost</span></td>
+                    <td>月单耗</td>
+                    <td><span class="fml-cell">单耗 = 月消耗 ÷ 月碳酸锂出库量</span></td>
+                    <td>辅料按日汇总 3 班组再按月累计；硫酸钠包装的分母为硫酸钠产量，其余物料均除碳酸锂出库量。</td>
+                    <td class="fml-loc">unitcost_bp.py<br>load_monthly()</td>
+                </tr>
+                <tr>
+                    <td>体积→吨位换算</td>
+                    <td><span class="fml-cell">吨位 = 体积(m³) × 密度系数</span></td>
+                    <td>硫酸 ×1.84、液碱 ×1.35；系数只影响消耗量/单耗展示，不改库中原始数据。</td>
+                    <td class="fml-loc">unitcost_bp.py<br>FACTOR</td>
+                </tr>
+                <tr>
+                    <td>环比</td>
+                    <td><span class="fml-cell">环比 = 本月单耗 ÷ 上月单耗 − 1</span></td>
+                    <td>前端派生指标，上月无单耗时不展示。</td>
+                    <td class="fml-loc">static/js02/unitcostScr.js</td>
+                </tr>
+                <tr>
+                    <td>年均单耗</td>
+                    <td><span class="fml-cell">年均 = 本年累计消耗 ÷ 本年累计产量</span></td>
+                    <td>加权平均口径，只统计消耗与产量两项都有值的月份。</td>
+                    <td class="fml-loc">static/js02/unitcostScr.js</td>
+                </tr>
+                <tr>
+                    <td>耗用状态</td>
+                    <td><span class="fml-cell">较年均：+25% 超耗 / +10% 偏高 / −10% 节约</span></td>
+                    <td>阈值判定（库中暂无单耗目标表，以年均单耗为基准）。</td>
+                    <td class="fml-loc">static/js02/unitcostScr.js</td>
+                </tr>
+                <tr>
+                    <td class="fml-mod" rowspan="3">期末金属量<br><span class="fml-sub">/inventory</span></td>
+                    <td>金属量</td>
+                    <td><span class="fml-cell">金属量 = 体积 × 品位，按周期累计</span></td>
+                    <td>按核算周期（periods 表起止日期）累计投入 / 销售金属量与槽存体积。</td>
+                    <td class="fml-loc">inventory_bp.py<br>aggregate_balance()</td>
+                </tr>
+                <tr>
+                    <td>回收率</td>
+                    <td><span class="fml-cell">回收率 = 总销售金属 ÷ (期初 + 投入 − 期末)</span></td>
+                    <td>总销售金属 = 投入侧销售 + 碳酸锂销售 + 硫酸钠销售；分母 ≤ 0 时按 0 处理。</td>
+                    <td class="fml-loc">inventory_bp.py</td>
+                </tr>
+                <tr>
+                    <td>金属平衡差</td>
+                    <td><span class="fml-cell">差值 = 期初 + 投入 − 期末 − 总销售 − 损失</span></td>
+                    <td>理论应接近 0，正值说明账面多出金属，负值说明有未入账损耗。</td>
+                    <td class="fml-loc">inventory_bp.py</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="font-size:12px;color:#9ca3af;margin:-16px 0 22px;">注：本表为代码口径的静态梳理（共 16 项公式/规则），公式口径变化时需手动更新本表；数据行本身不随数据库变动。</div>
 </div>
 
 <!-- 重置密码弹窗 -->
@@ -307,6 +443,10 @@
         document.getElementById('userBody').innerHTML =
             '<tr><td colspan="6"><div class="empty-tip">加载失败：' + esc(e.message) + '</div></td></tr>';
     });
+
+    // 公式条数统计（渲染到标题右侧）
+    document.getElementById('formulaCount').textContent =
+        '共 ' + document.querySelectorAll('#fmlBody tr').length + ' 项公式/规则';
 })();
 </script>
 </body>

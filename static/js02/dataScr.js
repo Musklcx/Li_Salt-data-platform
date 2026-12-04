@@ -131,9 +131,66 @@ function filterByDate(list, startStr, endStr) {
 
 // 按月聚合，字段按月累加
 function groupByMonth(list) {
+    return aggregateBy(list, r => r["日期"].substring(0, 7));
+}
+
+// ===== 按周聚合 =====
+// 周划分规则：自然周，周一为一周起点（周一~周日）
+// 筛选范围不从周一开始时，首桶为「范围起点 ~ 该周周日」的不完整周
+// 桶标签 = 该桶实际首尾日期，如 11/24~11/30
+function weekMonday(dstr) {
+    const d = parseDateStr(dstr);
+    const off = (d.getDay() + 6) % 7;   // 周一=0 ... 周日=6
+    d.setDate(d.getDate() - off);
+    return d;
+}
+function fmtMD(d) {
+    return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+}
+function groupByWeek(list) {
     const map = {};
     list.forEach(row => {
-        const y = row["日期"].substring(0, 7);
+        const mon = weekMonday(row["日期"]);
+        const key = `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, "0")}-${String(mon.getDate()).padStart(2, "0")}`;
+        if (!map[key]) {
+            map[key] = {
+                "日期": key,
+                "_first": row["日期"], "_last": row["日期"],
+                "碳酸锂仓库出库": 0,
+                "碳酸锂车间产出": 0,
+                "硫酸钠": 0,
+                "硫酸钠干料": 0,
+                "硫酸钠湿料": 0,
+                "硫酸钠杂质料": 0,
+                "硫酸钠落地料": 0,
+                "碳酸钠车间消耗": 0,
+                "碳酸钠仓库出库": 0,
+                "外卖硫酸锂": 0,
+                "外排水量": 0
+            };
+        } else {
+            map[key]["_last"] = row["日期"];
+        }
+        for (const f of ["碳酸锂仓库出库", "碳酸锂车间产出", "硫酸钠", "硫酸钠干料", "硫酸钠湿料",
+            "硫酸钠杂质料", "硫酸钠落地料", "碳酸钠车间消耗", "碳酸钠仓库出库", "外卖硫酸锂", "外排水量"]) {
+            map[key][f] += Number(row[f] || 0);
+        }
+    });
+    const out = Object.values(map);
+    out.forEach(r => {
+        const f = r["_first"].replace(/^\d{4}\//, ""), l = r["_last"].replace(/^\d{4}\//, "");
+        r["日期"] = f + "~" + l;
+        delete r["_first"];
+        delete r["_last"];
+    });
+    return out;
+}
+
+// 通用聚合（月/周共用骨架，预留）
+function aggregateBy(list, keyFn) {
+    const map = {};
+    list.forEach(row => {
+        const y = keyFn(row);
         if (!map[y]) {
             map[y] = {
                 "日期": y,
@@ -431,7 +488,8 @@ function render() {
     const units = { lithium: "t", sodiumSulfate: "t", sodiumCarbonate: "t", lithiumSale: "t", drain: "m³" };
     document.getElementById("chartTitle").innerText = keyNameMap[currentKey] + "趋势";
     document.getElementById("chartSub").innerText =
-        (granularity === "month" ? "按月" : "按日") + " · 单位 " + (units[currentKey] || "t");
+        (granularity === "month" ? "按月" : (granularity === "week" ? "按周" : "按日")) +
+        " · 单位 " + (units[currentKey] || "t");
 
     if (rawAllData.length === 0) {
         viewData = [];
@@ -446,6 +504,8 @@ function render() {
 
     if (granularity === "month") {
         data = groupByMonth(data);
+    } else if (granularity === "week") {
+        data = groupByWeek(data);
     }
 
     viewData = data;
@@ -459,16 +519,12 @@ function render() {
     // 渲染多系列图表（蓝色调主色 #2b579a，辅色蓝绿/橙/红）
     const CHART_COLORS = ["#2b579a", "#1d9e75", "#e0a030", "#d9534f"];
     const xAxisData = data.map(d => d["日期"]);
-    const isStack = chartType === "stack";
     const seriesList = seriesConfig[currentKey].map((cfg, idx) => {
         const ser = {
             name: cfg.name,
-            type: isStack ? "bar" : chartType,
+            type: chartType,
             data: data.map(d => Number(d[cfg.field] || 0)),
             itemStyle: { color: CHART_COLORS[idx % CHART_COLORS.length] }
-        }
-        if (isStack) {
-            ser.stack = "total";
         }
         if (chartType === "line") {
             ser.smooth = true;
@@ -556,6 +612,14 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("btnDay").onclick = () => {
         granularity = "day";
         document.getElementById("btnDay").classList.add("active");
+        document.getElementById("btnWeek").classList.remove("active");
+        document.getElementById("btnMonth").classList.remove("active");
+        render();
+    }
+    document.getElementById("btnWeek").onclick = () => {
+        granularity = "week";
+        document.getElementById("btnWeek").classList.add("active");
+        document.getElementById("btnDay").classList.remove("active");
         document.getElementById("btnMonth").classList.remove("active");
         render();
     }
@@ -563,6 +627,7 @@ window.addEventListener('DOMContentLoaded', () => {
         granularity = "month";
         document.getElementById("btnMonth").classList.add("active");
         document.getElementById("btnDay").classList.remove("active");
+        document.getElementById("btnWeek").classList.remove("active");
         render();
     }
     document.getElementById("btnLine").onclick = () => {
@@ -573,11 +638,6 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("btnBar").onclick = () => {
         chartType = "bar";
         setActiveChartBtn("btnBar");
-        render();
-    }
-    document.getElementById("btnStack").onclick = () => {
-        chartType = "stack";
-        setActiveChartBtn("btnStack");
         render();
     }
     document.querySelectorAll(".metric-group button").forEach(btn => {
@@ -606,7 +666,7 @@ window.addEventListener('DOMContentLoaded', () => {
 })
 
 function setActiveChartBtn(activeId) {
-    ["btnLine", "btnBar", "btnStack"].forEach(id => {
+    ["btnLine", "btnBar"].forEach(id => {
         document.getElementById(id).classList.toggle("active", id === activeId);
     });
 }
@@ -626,7 +686,7 @@ async function exportExcel() {
         const blob = await resp.blob();
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        const gText = granularity === "month" ? "按月" : "按日";
+        const gText = granularity === "month" ? "按月" : (granularity === "week" ? "按周" : "按日");
         a.download = `${keyNameMap[currentKey]}_${start}_至_${end}_${gText}.xlsx`;
         document.body.appendChild(a);
         a.click();

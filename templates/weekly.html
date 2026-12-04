@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锂盐车间共享平台 - 生产周报</title>
+
+    <!-- ECharts -->
+    <script src="{{ url_for('static', filename='lib/echarts/echarts.min.js') }}"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homeStyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dataCompar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/icofont/icofont.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119">
+
+    <style>
+        /* ============================================================
+           生产周报（按自然周）
+           风格基线：与 unitcost / data 页一致
+             · 顶部导航 红 #e74c3c，其余蓝色调 #2b579a
+             · 背景 #f4f7fa，白卡片 + 1px #ececec 描边 + 8px 圆角
+             · 左：两张趋势图（上下）  右：周单耗表（unitcost 同款）
+           ============================================================ */
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 8px 16px;
+            overflow: hidden;
+            background: #f4f7fa;
+            font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            color: #2f353d;
+            font-size: 14px;
+        }
+
+        /* ---------- 顶部导航（红） ---------- */
+        .top-nav { display: flex; gap: 2px; flex: none; flex-wrap: wrap; }
+        .nav-tab {
+            padding: 7px 22px;
+            background: #eee;
+            color: #333;
+            text-decoration: none;
+            font-size: 15px;
+            display: inline-block;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-tab.active { background: #e74c3c; color: #fff; }
+        .nav-dropdown { position: relative; }
+        .nav-dropdown:hover .nav-dropdown-menu { display: block; }
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #888;
+            min-width: 200px;
+            z-index: 999;
+        }
+        .nav-dropdown-menu a { display: block; padding: 12px 20px; color: #fff; text-decoration: none; font-size: 14px; }
+        .nav-dropdown-menu a:hover { background: #666; }
+        .nav-dropdown-menu a.on { background: #2b579a; }
+
+        /* ---------- KPI 卡片 ---------- */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            flex: none;
+        }
+        .kpi-card { background: #fff; border: 1px solid #ececec; border-radius: 8px; padding: 5px 13px; }
+        .kpi-card .kpi-label { font-size: 12px; color: #8a8f99; margin-bottom: 1px; display: flex; justify-content: space-between; align-items: baseline; }
+        .kpi-card .kpi-label .u { font-size: 11px; color: #b6bcc6; }
+        .kpi-card .kpi-line { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+        .kpi-card .kpi-value { font-size: 18px; font-weight: 600; color: #2b579a; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .kpi-card .kpi-foot { font-size: 11px; color: #8a8f99; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .kpi-foot .up { color: #EA6668; }
+        .kpi-foot .down { color: #1d9e75; }
+
+        /* ---------- 控制条 ---------- */
+        .top-row {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+            flex: none; background: #fff; border: 1px solid #ececec; border-radius: 8px; padding: 5px 12px;
+        }
+        .top-row .lbl { font-size: 13px; color: #5a6472; }
+        .top-row input[type="date"] {
+            padding: 4px 8px; border: 1px solid #dde0e6; border-radius: 6px; font-size: 13px; color: #444;
+            font-family: inherit; height: 28px;
+        }
+        .top-row .spacer { flex: 1; }
+        .top-row .right-group { display: flex; align-items: center; gap: 6px; }
+        .top-row .right-group button {
+            border: 1px solid #4080ff; color: #4080ff; background: #fff;
+            padding: 5px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; font-family: inherit;
+            height: 28px;
+        }
+        .top-row .right-group button.active { background: #2b579a; border-color: #2b579a; color: #fff; }
+        .top-row .right-group button:hover { border-color: #2b579a; }
+        .top-row .hint { font-size: 12px; color: #9aa2af; }
+
+        /* ---------- 主区域：左图右表 ---------- */
+        .page-main {
+            flex: 1; min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+            gap: 12px;
+        }
+        .chart-col { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; min-height: 0; min-width: 0; }
+        .panel {
+            background: #fff; border: 1px solid #ececec; border-radius: 8px;
+            display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+        }
+        .p-head {
+            display: flex; align-items: center; gap: 10px; flex: none;
+            padding: 9px 14px; border-bottom: 1px solid #f0f2f5;
+        }
+        .p-title { font-size: 14px; font-weight: 600; color: #2f353d; white-space: nowrap; }
+        .p-sub { font-size: 12px; color: #9aa3b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .p-head .spacer { flex: 1; }
+        .chart-box { flex: 1; min-height: 0; }
+        .week-pick { display: flex; align-items: center; gap: 6px; }
+        .week-pick label { font-size: 12.5px; color: #5a6472; white-space: nowrap; }
+        .week-pick input[type="week"] {
+            padding: 4px 8px; border: 1px solid #2b579a; border-radius: 6px; font-size: 13px;
+            color: #2b579a; font-family: inherit; height: 30px; background: #f6f9fd; cursor: pointer;
+        }
+
+        /* ---------- 右列：周表 + 数据解读 ---------- */
+        .right-col {
+            display: grid;
+            grid-template-rows: auto minmax(160px, 1fr);
+            gap: 8px; min-height: 0; min-width: 0;
+        }
+        .nar-body { flex: 1; min-height: 0; overflow: auto; padding: 10px 16px 12px; }
+        .nar-sum {
+            font-size: 13px; line-height: 1.75; color: #2f353d;
+            padding-bottom: 8px; margin-bottom: 7px; border-bottom: 1px dashed #eef1f6;
+        }
+        .nar-sum b { color: #2b579a; font-weight: 600; }
+        .nar-sum .hl-warn { color: #b8802a; }
+        .nar-item {
+            display: flex; gap: 7px; font-size: 12.5px; line-height: 1.7;
+            color: #4a5361; padding: 4px 0;
+        }
+        .nar-item .bar { flex: none; width: 3px; border-radius: 2px; background: #d6dbe3; margin: 4px 0; }
+        .nar-item.bad .bar { background: #d9534f; }
+        .nar-item.warn .bar { background: #e0a030; }
+        .nar-item.good .bar { background: #1d9e75; }
+        .nar-item .tx { min-width: 0; }
+        .nar-item b { color: #2f353d; font-weight: 600; }
+        .nar-item .hl-bad { color: #d9483d; font-weight: 600; }
+        .nar-item .hl-good { color: #27905f; font-weight: 600; }
+        .nar-empty { color: #aab0ba; font-size: 12.5px; line-height: 1.7; padding: 4px 0; }
+
+        /* ---------- 明细表（unitcost 同款） ---------- */
+        .table-scroll { flex: none; overflow: visible; }
+        table.dt {
+            width: 100%; margin: 0; border-collapse: separate; border-spacing: 0;
+            table-layout: fixed; font-size: 12.5px;
+        }
+        table.dt thead th {
+            position: sticky; top: 0; z-index: 3;
+            padding: 7px 7px; font-size: 12px; font-weight: 600; letter-spacing: .2px;
+            text-align: right; white-space: nowrap; color: #fff;
+            background: #205493; border: 0; border-bottom: 1px solid #1a4275;
+            user-select: none;
+        }
+        table.dt thead th:first-child { text-align: left; padding-left: 14px; }
+        table.dt tbody td {
+            padding: 6px 7px; text-align: right; white-space: nowrap; overflow: hidden;
+            border-bottom: 1px solid #f3f5f8; font-variant-numeric: tabular-nums; color: #2f353d;
+        }
+        table.dt tbody td:first-child { text-align: left; padding-left: 14px; color: #2f353d; }
+        table.dt tbody tr:nth-child(even) { background: #fcfdff; }
+        table.dt tbody tr:hover { background: #f3f8ff; }
+        table.dt tr.grp td {
+            background: #f7f9fc; color: #6b7c93; font-size: 11.5px; font-weight: 600;
+            text-align: left; padding: 4px 14px; letter-spacing: .3px;
+            border-bottom: 1px solid #eef1f6;
+        }
+        .mat-name { font-weight: 600; color: #2f353d; }
+        .mat-base { display: block; font-size: 10.5px; color: #aab0ba; font-weight: 400; margin-top: 1px; }
+        .v-now { font-weight: 600; color: #2b579a; }
+        .v-qty { color: #4a5361; }
+        .v-qty .un { color: #aab0ba; font-size: 10.5px; margin-left: 2px; }
+        .pill {
+            display: inline-block; min-width: 54px; text-align: center;
+            padding: 2px 6px; border-radius: 4px; font-size: 11.5px; font-weight: 600;
+        }
+        .pill.bad { color: #d9483d; background: #fdeeec; }
+        .pill.good { color: #27905f; background: #eaf7f0; }
+        .pill.flat { color: #8a8f99; background: #f2f4f7; }
+        .pill.na { color: #c3c9d2; background: transparent; }
+        .tag { display: inline-block; padding: 1px 7px; border-radius: 3px; font-size: 11px; font-weight: 600; }
+        .tag-ok { background: #eaf7f0; color: #27905f; }
+        .tag-flat { background: #f2f4f7; color: #7c8595; }
+        .tag-warn { background: #fdf5e6; color: #b8802a; }
+        .tag-bad { background: #fdeeec; color: #d9483d; }
+        .tag-na { background: #fdf5e6; color: #b8802a; }
+        .tbl-note {
+            flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            padding: 7px 14px; border-top: 1px solid #f0f2f5; background: #fbfcfe;
+            font-size: 11px; color: #9aa3b0; line-height: 1.6;
+        }
+        .tbl-note b { color: #2b579a; font-weight: 600; }
+        .tbl-note .dot { width: 4px; height: 4px; border-radius: 50%; background: #d6dbe3; }
+        .empty { padding: 24px 0; text-align: center; color: #9aa3b0; }
+        .na { color: #c3c9d2; }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="top-nav">
+    <div class="nav-tab nav-dropdown">
+        数据对比 <span style="font-size:12px;">▼</span>
+        <div class="nav-dropdown-menu">
+            <a href="/data">数据对比</a>
+            <a href="/utilities">水电汽耗</a>
+        </div>
+    </div>
+    <div class="nav-tab nav-dropdown">
+        现场问题 <span style="font-size:12px;">▼</span>
+        <div class="nav-dropdown-menu">
+            <a href="/hazard">车间问题汇总</a>
+            <a href="/saferisks">安全隐患整改</a>
+        </div>
+    </div>
+    <div class="nav-tab nav-dropdown active">
+        信息公示 <span style="font-size:12px;">▼</span>
+        <div class="nav-dropdown-menu">
+            <a href="/notice">班组工作量</a>
+            <a href="/inventory">期末金属量</a>
+            <a href="/unitcost">辅料包材</a>
+            <a href="/weekly" class="on">生产周报</a>
+        </div>
+    </div>
+    <div class="nav-tab nav-dropdown">
+        人员管理 <span style="font-size:12px;">▼</span>
+        <div class="nav-dropdown-menu">
+            <a href="/att/attendance">考勤记录</a>
+            <a href="/att/schedule">排班与异动</a>
+            <a href="/att/staff">人员信息</a>
+        </div>
+    </div>
+    <a href="/download" class="nav-tab">下载专区</a>
+
+    <div class="nav-tab nav-dropdown">
+        系统管理 <span style="font-size:12px;">▼</span>
+        <div class="nav-dropdown-menu">
+            <a href="/users">用户管理</a>
+            <a href="/docs">接口文档</a>
+            <a href="/logs">运行日志</a>
+        </div>
+    </div>
+</div>
+
+<!-- KPI 卡片（跟随所选周） -->
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-label"><span>所选周碳酸锂车间产出</span><span class="u">t</span></div>
+        <div class="kpi-line"><span class="kpi-value" id="kpiLiOut">—</span><span class="kpi-foot" id="kpiLiOutFoot"></span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>所选周吨锂电耗</span><span class="u">kWh/t</span></div>
+        <div class="kpi-line"><span class="kpi-value" id="kpiElec">—</span><span class="kpi-foot" id="kpiElecFoot"></span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>所选周吨锂汽耗</span><span class="u">t/t</span></div>
+        <div class="kpi-line"><span class="kpi-value" id="kpiSteam">—</span><span class="kpi-foot" id="kpiSteamFoot"></span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label"><span>统计范围</span><span class="u">自然周 · 周一~周日</span></div>
+        <div class="kpi-line"><span class="kpi-value" id="kpiRange" style="font-size:16px;">—</span><span class="kpi-foot" id="kpiRangeFoot"></span></div>
+    </div>
+</div>
+
+<!-- 控制条 -->
+<div class="top-row">
+    <span class="lbl">趋势图起止</span>
+    <input type="date" id="startDate">
+    <span class="lbl">~</span>
+    <input type="date" id="endDate">
+    <span class="hint">控制左图显示范围；右侧周表用表头「选择周」切换，导出Excel按所选周</span>
+    <span class="spacer"></span>
+    <div class="right-group">
+        <button id="btnLine" class="active">折线图</button>
+        <button id="btnBar">柱状图</button>
+        <button id="btnExport">导出Excel</button>
+    </div>
+</div>
+
+<!-- 主区域：左两图 / 右周表 -->
+<div class="page-main">
+
+    <!-- 左：两张趋势图 -->
+    <div class="chart-col">
+        <div class="panel">
+            <div class="p-head">
+                <span class="p-title">周吨锂电耗 / 汽耗趋势</span>
+                <span class="p-sub">左轴 kWh/t · 右轴 t/t</span>
+            </div>
+            <div class="chart-box" id="chartPower"></div>
+        </div>
+        <div class="panel">
+            <div class="p-head">
+                <span class="p-title">周辅料单耗趋势</span>
+                <span class="p-sub">硫酸 ×1.84 · 液碱 ×1.35 折吨 · 单位 t/t</span>
+            </div>
+            <div class="chart-box" id="chartAux"></div>
+        </div>
+    </div>
+
+    <!-- 右：周单耗表（unitcost 同款列）+ 数据解读 -->
+    <div class="right-col">
+    <div class="panel">
+        <div class="p-head">
+            <span class="p-title">周单耗明细</span>
+            <span class="week-pick">
+                <label for="weekPick">选择周</label>
+                <input type="week" id="weekPick">
+            </span>
+            <span class="spacer"></span>
+            <span class="p-sub" id="tableSub">—</span>
+        </div>
+        <div class="table-scroll">
+            <table class="dt">
+                <thead>
+                    <tr>
+                        <th style="width:16%">物料</th>
+                        <th style="width:12%">本周消耗量</th>
+                        <th style="width:10%">本周单耗</th>
+                        <th style="width:10%">上周单耗</th>
+                        <th style="width:12%">环比</th>
+                        <th style="width:11%">前4周均值</th>
+                        <th style="width:10%">较均值</th>
+                        <th style="width:10%">近8周</th>
+                        <th style="width:9%">状态</th>
+                    </tr>
+                </thead>
+                <tbody id="weekBody">
+                    <tr><td colspan="9" class="empty">加载中…</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="tbl-note" id="tblNote"></div>
+    </div>
+
+    <!-- 数据解读：模板化文字分析，数字与右表同源 -->
+    <div class="panel">
+        <div class="p-head">
+            <span class="p-title">数据解读</span>
+            <span class="p-sub" id="narSub">—</span>
+            <span class="spacer"></span>
+            <span class="p-sub">基准：前4周均值（不含本周）</span>
+        </div>
+        <div class="nar-body" id="narBody"><div class="nar-empty">加载中…</div></div>
+    </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js02/weeklyScr.js') }}?v=20261203a"></script>
+</body>
+</html>

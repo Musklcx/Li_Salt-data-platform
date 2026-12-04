@@ -8,7 +8,7 @@
   - inventory_bp （inventory_bp.py）期末金属量盘点
   - data_bp      （data_bp.py）     数据对比
   - unitcost_bp  （unitcost_bp.py） 辅料包材单耗
-  - hazard_bp    （hazard_bp.py）   30吨蒸发问题汇总
+  - hazard_bp    （hazard_bp.py）   车间问题汇总
   - notice_bp    （notice_bp.py）   班组工作量（通知公示）
   - download_bp  （download_bp.py） 下载专区
   - saferisks_bp （saferisks_bp.py）安全隐患整改台账
@@ -26,6 +26,7 @@ from download_bp import download_bp
 from saferisks_bp import saferisks_bp
 from utilities_bp import utilities_bp
 from unitcost_bp import unitcost_bp
+from weekly_bp import weekly_bp
 from db import close_db, DB_FILE
 from logs_bp import logs_bp
 from docs_bp import docs_bp
@@ -74,6 +75,7 @@ app.register_blueprint(download_bp)
 app.register_blueprint(saferisks_bp)
 app.register_blueprint(utilities_bp)
 app.register_blueprint(unitcost_bp)
+app.register_blueprint(weekly_bp)
 app.register_blueprint(logs_bp)
 app.register_blueprint(docs_bp)
 # 考勤模块（自 Attendance 项目迁入，页面挂 /att 前缀）

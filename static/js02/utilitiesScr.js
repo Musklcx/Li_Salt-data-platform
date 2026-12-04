@@ -29,6 +29,18 @@ const WATER_TOTAL_COLS = ["自来水", "工业水", "工业水消耗"];
    → 不插值、不乘倍率；「表底读数」口径下不展示（没有读数可看） */
 const DAILY_COLS = new Set(["纯水产出", "工业水消耗"]);
 
+/* 蒸发冷凝水：来自 data_103 的当日量（3 班组相加），仅用于蒸汽图派生比值曲线
+   → 比值 = 蒸发冷凝水 ÷ (60t总蒸汽 + 30t总蒸汽) 日用量，量纲不同故走右侧副轴 */
+const COND_COL = "蒸发冷凝水";
+const COND_NAME = "冷凝水汽耗比";       // 图例名
+const COND_AXIS_NAME = "m³/t";        // 右轴单位（冷凝水体积 m³ ÷ 蒸汽量 t）
+const COND_COLOR = "#7e57c2";           // 紫色虚线，与 4 条蒸汽实线区分
+
+/* 蒸发工作时长：data_103 当日量（3 班组相加=当日总工时 h），仅用于蒸汽图第一张的曲线 */
+const WORK_COL = "蒸发工作时长";
+const WORK_NAME = "蒸发工作时长";       // 图例名
+const WORK_COLOR = "#d9534f";           // 红色点线，与紫色虚线（冷凝水汽耗比）区分
+
 /* 吨锂X耗卡片标签（电/汽/水同一算法：区间合计用量 ÷ 区间碳酸锂仓库出库）
    注：用水 tab 的这张卡改为显示「制水率」，见 renderKpiCards */
 const UNIT_NAMES = { elec: "吨锂电耗", steam: "吨锂汽耗", water: "吨锂水耗" };
@@ -45,12 +57,15 @@ const METRICS = {
     steam: {
         name: "蒸汽", unit: "t",
         cols: ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽", "沸腾床蒸汽"],
-        groups: [{ title: "蒸汽趋势", cols: ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽", "沸腾床蒸汽"] }]
+        groups: [
+            { title: "蒸汽趋势 · 60t/30t 总汽", cols: ["60t总蒸汽", "30t总蒸汽"] },
+            { title: "蒸汽趋势 · 碳酸锂汽/沸腾床", cols: ["车间总蒸汽", "沸腾床蒸汽"] }
+        ]
     },
     water: {
         name: "用水", unit: "m³",
-        cols: ["自来水", "工业水", "纯水产出", "工业水消耗"],
-        groups: [{ title: "用水趋势", cols: ["自来水", "工业水", "纯水产出", "工业水消耗"] }]
+        cols: ["自来水", "工业水", "纯水产出", "纯水表显", "工业水消耗"],
+        groups: [{ title: "用水趋势", cols: ["自来水", "工业水", "纯水产出", "纯水表显", "工业水消耗"] }]
     }
 };
 
@@ -75,7 +90,8 @@ const LABELS = {
 const DERIVED_TIP = {
     "__total": "合计电量 = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压",
     "车间总蒸汽": "碳酸锂汽 = 车间总蒸汽 − 沸腾床蒸汽",
-    "纯水产出": "纯水产出：当日量（data_103 三个班组相加），不是表底读数",
+    "纯水产出": "纯水产出：当日量（data_103 三个班组相加），不是表底读数；对应表底读数见「纯水表显」",
+    "纯水表显": "纯水表显：纯水表的表底读数（倍率 ×1），用量 = 读数差；与「纯水产出」当日量口径不同",
     "工业水消耗": "工业水消耗：当日量（data_103 三个班组相加），不是表底读数"
 };
 const labelOf = c => LABELS[c] || c;
@@ -106,6 +122,14 @@ function getTodayStr() {
 /* ===== 底数插值 + 日用量预计算（全量序列上做，保证跨筛选边界的缺口也能补齐） ===== */
 function computeDerived() {
     EFF = {}; USAGE = {}; EST = {};
+    // 蒸发冷凝水：data_103 当日量，不插值不乘倍率（与纯水产出同款）
+    EFF[COND_COL] = rawAllData.map(() => null);
+    EST[COND_COL] = rawAllData.map(() => false);
+    USAGE[COND_COL] = rawAllData.map(r => Number(r[COND_COL] || 0));
+    // 蒸发工作时长：data_103 当日量（h），不插值不乘倍率
+    EFF[WORK_COL] = rawAllData.map(() => null);
+    EST[WORK_COL] = rawAllData.map(() => false);
+    USAGE[WORK_COL] = rawAllData.map(r => Number(r[WORK_COL] || 0));
     for (const k of Object.keys(METRICS)) {
         METRICS[k].cols.forEach(col => {
             if (DAILY_COLS.has(col)) {
@@ -170,7 +194,16 @@ function filterByDate(list, startStr, endStr) {
     return out;
 }
 
-/* ===== 视图构建：日 / 月 ===== */
+/* ===== 视图构建：日 / 周 / 月 ===== */
+/* 周划分规则：自然周，周一为一周起点（周一~周日）；
+   筛选范围不从周一开始时，首桶为「范围起点 ~ 该周周日」的不完整周；
+   桶标签 = 该桶实际首尾日期，如 11/24~11/30 */
+function weekKey(dstr) {
+    const d = parseDateStr(dstr);
+    const off = (d.getDay() + 6) % 7;   // 周一=0 ... 周日=6
+    d.setDate(d.getDate() - off);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 function buildView() {
     const sDate = document.getElementById("startDate").value;
     const eDate = document.getElementById("endDate").value;
@@ -182,20 +215,29 @@ function buildView() {
         viewRows = pairs.map(([r, i]) => ({ 日期: r["日期"], _idx: i }));
         return;
     }
-    // 月聚合：用量按月累加；底数取当月最后一个有效底数
-    const cols = METRICS[currentKey].cols;
+    // 周/月聚合：用量按桶累加；底数取桶内最后一个有效底数
+    const cols = METRICS[currentKey].cols.slice();
+    if (currentKey === "steam") cols.push(COND_COL, WORK_COL);   // 蒸汽图要用到冷凝水日量与蒸发工作时长（派生曲线）
     const agg = [];
     const map = {};
     pairs.forEach(([r, i]) => {
-        const m = r["日期"].substring(0, 7);
-        if (!map[m]) { map[m] = { 日期: m, _lastIdx: i, usage: {} }; agg.push(map[m]); }
+        const m = granularity === "month" ? r["日期"].substring(0, 7) : weekKey(r["日期"]);
+        if (!map[m]) { map[m] = { 日期: m, _first: r["日期"], _last: r["日期"], _lastIdx: i, usage: {} }; agg.push(map[m]); }
         const g = map[m];
+        g._last = r["日期"];
         if (i > g._lastIdx) g._lastIdx = i;
         cols.forEach(c => {
             const v = USAGE[c][i];
             if (v !== null) g.usage[c] = (g.usage[c] || 0) + v;
         });
     });
+    if (granularity === "week") {
+        agg.forEach(g => {
+            g["日期"] = g._first.replace(/^\d{4}\//, "") + "~" + g._last.replace(/^\d{4}\//, "");
+            delete g._first;
+            delete g._last;
+        });
+    }
     viewRows = agg;
 }
 
@@ -207,7 +249,7 @@ function visibleCols() {
 }
 function cellValRaw(col, row) {
     if (DAILY_COLS.has(col) && mode !== "usage") return null;   // 日量列无表底读数
-    if (granularity === "month") {
+    if (granularity !== "day") {
         return mode === "usage" ? (row.usage[col] !== undefined ? row.usage[col] : null) : EFF[col][row._lastIdx];
     }
     return mode === "usage" ? USAGE[col][row._idx] : EFF[col][row._idx];
@@ -224,7 +266,7 @@ function cellVal(col, row) {
 }
 function cellEst(col, row) {
     // 插值补录日：读数口径（该日读数是补的）与用量口径（用量是分摊的）都要标
-    if (granularity === "month") return false;
+    if (granularity !== "day") return false;
     if (col === "车间总蒸汽") return EST[col][row._idx] || EST["沸腾床蒸汽"][row._idx];
     return EST[col][row._idx];
 }
@@ -352,19 +394,70 @@ function renderChart() {
             const colorIdx = m.cols.indexOf(col);   // 全局配色：同一块表在任何图里颜色一致
             const ser = {
                 name: labelOf(col),
-                type: chartType === "stack" ? "bar" : chartType,
+                type: chartType,
                 data: viewRows.map(r => { const v = cellVal(col, r); return v === null ? null : Math.round(v * 100) / 100; }),
                 itemStyle: { color: CHART_COLORS[colorIdx % CHART_COLORS.length] }
             };
-            if (chartType === "stack") ser.stack = "total";
             if (chartType === "line") { ser.smooth = true; ser.connectNulls = false; ser.areaStyle = { opacity: 0.12 }; }
             return ser;
         });
 
+        // 蒸汽 · 当日用量：追加派生曲线「冷凝水汽耗比」= 蒸发冷凝水 ÷ (60t总汽 + 30t总汽)，走右侧副轴
+        // 表底读数口径下分母无意义，不画；周/月粒度下分子分母都已按桶累加，比值=桶内总量之比
+        let showCond = false;
+        if (gi === 0 && currentKey === "steam" && mode === "usage" && !rawAllData.every(r => !r[COND_COL])) {
+            showCond = true;
+            FULL[COND_NAME] = COND_NAME;
+            seriesList.push({
+                name: COND_NAME,
+                type: "line",
+                yAxisIndex: 1,
+                smooth: true,
+                connectNulls: false,
+                symbolSize: 5,
+                lineStyle: { color: COND_COLOR, width: 2, type: "dashed" },
+                itemStyle: { color: COND_COLOR },
+                data: viewRows.map(r => {
+                    const cond = cellValRaw(COND_COL, r);                 // 冷凝水日量
+                    const s60 = cellValRaw("60t总蒸汽", r);               // 60t 汽日用量
+                    const s30 = cellValRaw("30t总蒸汽", r);               // 30t 汽日用量
+                    if (cond === null || s60 === null || s30 === null) return null;
+                    const denom = (s60 || 0) + (s30 || 0);
+                    // 分母（60t+30t 汽）为 0 时取 0，避免断点
+                    const ratio = denom > 0 ? cond / denom : 0;
+                    return Math.round(ratio * 1000) / 1000;
+                })
+            });
+        }
+
+        // 蒸汽 · 第一张图追加派生曲线「蒸发工作时长」= data_103 当日量（3 班组相加，h）
+        // 与汽量（t）量纲不同，走右侧副轴；表底读数口径下不画
+        let showWork = false;
+        if (gi === 0 && currentKey === "steam" && mode === "usage" && !rawAllData.every(r => !r[WORK_COL])) {
+            showWork = true;
+            FULL[WORK_NAME] = WORK_NAME;
+            seriesList.push({
+                name: WORK_NAME,
+                type: "line",
+                yAxisIndex: 1,
+                smooth: true,
+                connectNulls: false,
+                symbolSize: 5,
+                lineStyle: { color: WORK_COLOR, width: 2, type: "dotted" },
+                itemStyle: { color: WORK_COLOR },
+                data: viewRows.map(r => {
+                    const h = cellValRaw(WORK_COL, r);   // 当日蒸发工作时长（h）
+                    return h === null ? null : Math.round(h * 10) / 10;
+                })
+            });
+        }
+
         document.getElementById("chartTitle" + idx).innerText = g.title;
         document.getElementById("chartSub" + idx).innerText =
-            (granularity === "month" ? "按月" : "按日") + " · " + modeText +
-            (mode === "usage" ? " · 单位 " + m.unit : " · 表上读数（未乘倍率）") + ratioText;
+            (granularity === "month" ? "按月" : (granularity === "week" ? "按周" : "按日")) + " · " + modeText +
+            (mode === "usage" ? " · 单位 " + m.unit : " · 表上读数（未乘倍率）") + ratioText +
+            (showCond ? " · 虚线=冷凝水汽耗比(右轴 " + COND_AXIS_NAME + ")" : "") +
+            (showWork ? " · 点线=蒸发工作时长(右轴 h)" : "");
 
         const option = {
             tooltip: {
@@ -374,8 +467,11 @@ function renderChart() {
                     let html = params[0].axisValue + "<br/>";
                     params.forEach(p => {
                         const v = p.value;
-                        const unitTxt = mode === "usage" ? " " + m.unit : "";
-                        const txt = (v === null || v === undefined) ? "—" : Number(v).toFixed(2) + unitTxt;
+                        const isCond = p.seriesName === COND_NAME;
+                        const isWork = p.seriesName === WORK_NAME;
+                        const unitTxt = isCond ? " " + COND_AXIS_NAME : (isWork ? " h" : (mode === "usage" ? " " + m.unit : ""));
+                        const digits = isWork ? 1 : 2;
+                        const txt = (v === null || v === undefined) ? "—" : Number(v).toFixed(digits) + unitTxt;
                         html += `${p.marker}${FULL[p.seriesName] || p.seriesName}：${txt}<br/>`;
                     });
                     if (mode === "usage") {
@@ -386,10 +482,14 @@ function renderChart() {
             },
             legend: { show: true, top: 0, type: "scroll" },
             xAxis: { type: "category", data: xData, boundaryGap: chartType !== "line", axisLabel: { fontSize: 11 } },
-            yAxis: { type: "value", name: mode === "usage" ? m.unit : "表读数", splitLine: { lineStyle: { color: "#eef1f5" } } },
+            yAxis: (showCond || showWork) ? [
+                { type: "value", name: mode === "usage" ? m.unit : "表读数", splitLine: { lineStyle: { color: "#eef1f5" } } },
+                { type: "value", name: (showCond && showWork) ? "右轴" : (showCond ? COND_AXIS_NAME : "h"), position: "right",
+                  splitLine: { show: false }, axisLabel: { color: COND_COLOR }, nameTextStyle: { color: COND_COLOR } }
+            ] : { type: "value", name: mode === "usage" ? m.unit : "表读数", splitLine: { lineStyle: { color: "#eef1f5" } } },
             dataZoom: [{ type: "slider", show: true, height: 16, bottom: 6, start: 0, end: 100 }],
             series: seriesList,
-            grid: { left: 10, right: 20, top: 28, bottom: 42, containLabel: true }
+            grid: { left: 10, right: (showCond || showWork) ? 42 : 20, top: 28, bottom: 42, containLabel: true }
         };
         chart.setOption(option, true);
     });
@@ -563,6 +663,14 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("btnDay").onclick = () => {
         granularity = "day";
         document.getElementById("btnDay").classList.add("active");
+        document.getElementById("btnWeek").classList.remove("active");
+        document.getElementById("btnMonth").classList.remove("active");
+        render();
+    };
+    document.getElementById("btnWeek").onclick = () => {
+        granularity = "week";
+        document.getElementById("btnWeek").classList.add("active");
+        document.getElementById("btnDay").classList.remove("active");
         document.getElementById("btnMonth").classList.remove("active");
         render();
     };
@@ -570,6 +678,7 @@ window.addEventListener('DOMContentLoaded', () => {
         granularity = "month";
         document.getElementById("btnMonth").classList.add("active");
         document.getElementById("btnDay").classList.remove("active");
+        document.getElementById("btnWeek").classList.remove("active");
         render();
     };
     document.getElementById("btnUsage").onclick = () => {
@@ -586,7 +695,6 @@ window.addEventListener('DOMContentLoaded', () => {
     };
     document.getElementById("btnLine").onclick = () => { chartType = "line"; setActiveChartBtn("btnLine"); render(); };
     document.getElementById("btnBar").onclick = () => { chartType = "bar"; setActiveChartBtn("btnBar"); render(); };
-    document.getElementById("btnStack").onclick = () => { chartType = "stack"; setActiveChartBtn("btnStack"); render(); };
 
     document.querySelectorAll(".metric-group button").forEach(btn => {
         btn.onclick = () => {
@@ -615,7 +723,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function setActiveChartBtn(activeId) {
-    ["btnLine", "btnBar", "btnStack"].forEach(id => {
+    ["btnLine", "btnBar"].forEach(id => {
         document.getElementById(id).classList.toggle("active", id === activeId);
     });
 }
@@ -635,7 +743,7 @@ async function exportExcel() {
         const blob = await resp.blob();
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        const gText = granularity === "month" ? "按月" : "按日";
+        const gText = granularity === "month" ? "按月" : (granularity === "week" ? "按周" : "按日");
         const mText = mode === "usage" ? "日用量" : "底数";
         a.download = `水电汽_${METRICS[currentKey].name}_${start}_至_${end}_${gText}_${mText}.xlsx`;
         document.body.appendChild(a);

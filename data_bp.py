@@ -9,7 +9,7 @@
 """
 import os
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 from io import BytesIO
 from flask import Blueprint, request, render_template, send_file
 from openpyxl import Workbook
@@ -195,6 +195,35 @@ def api_export_output():
                         continue
                     agg[m][f] = float(agg[m].get(f) or 0) + float(r.get(f) or 0)
         filtered = list(agg.values())
+
+    # 2b) 按周聚合（与前端 groupByWeek 逻辑一致：自然周，周一为起点）
+    if granularity == "week":
+        agg = {}
+        for r in filtered:
+            d = dt_of(r["日期"])
+            monday = d - timedelta(days=d.weekday())
+            wk = monday.strftime("%Y/%m/%d")
+            if wk not in agg:
+                b = dict(r)
+                b["日期"] = wk
+                b["_dmin"] = b["_dmax"] = d
+                agg[wk] = b
+            else:
+                b = agg[wk]
+                b["_dmin"] = min(b["_dmin"], d)
+                b["_dmax"] = max(b["_dmax"], d)
+                for f in fields:
+                    if f == "日期":
+                        continue
+                    b[f] = float(b.get(f) or 0) + float(r.get(f) or 0)
+        filtered = []
+        for b in agg.values():   # dict 保持插入序 = 日期序
+            label = f"{b['_dmin'].strftime('%m/%d')}~{b['_dmax'].strftime('%m/%d')}"
+            out = dict(b)
+            out["日期"] = label
+            out.pop("_dmin", None)
+            out.pop("_dmax", None)
+            filtered.append(out)
 
     # 3) openpyxl 生成 xlsx
     wb = Workbook()

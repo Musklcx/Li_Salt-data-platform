@@ -6,7 +6,7 @@
     <title>锂盐车间共享平台 - 人员信息</title>
     <!-- Element UI 主题（墨绿定制版，考勤模块专用 Vue2 + Element UI） -->
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/att/element-ui/index-brand.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119 }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance.css') }}?v=20261118">
     <style>
         body {
@@ -77,7 +77,7 @@
         <div class="nav-tab nav-dropdown">
             现场问题 <span style="font-size:12px;">▼</span>
             <div class="nav-dropdown-menu">
-                <a href="/hazard">30吨蒸发问题汇总</a>
+                <a href="/hazard">车间问题汇总</a>
                 <a href="/saferisks">安全隐患整改</a>
             </div>
         </div>
@@ -87,6 +87,7 @@
                 <a href="/notice">班组工作量</a>
                 <a href="/inventory">期末金属量</a>
                 <a href="/unitcost">辅料包材</a>
+                <a href="/weekly">生产周报</a>
             </div>
         </div>
         <div class="nav-tab nav-dropdown active">

@@ -65,7 +65,7 @@ new Vue({
     }
   },
   methods: {
-    /** 写操作统一门槛: 未解锁一律拦截（与 30吨蒸发问题汇总页同款机制） */
+    /** 写操作统一门槛: 未解锁一律拦截（与 车间问题汇总页同款机制） */
     ensureEdit: function () {
       if (!this.unlocked) {
         this.$message.warning('请先点击右上角「解锁编辑」再操作');

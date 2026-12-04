@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-30吨蒸发问题汇总蓝图
+车间问题汇总蓝图
 --------------------
 - 页面：/hazard
 - 接口：/api/hazard/list、/api/hazard/update、/api/hazard/unlock
@@ -20,7 +20,7 @@ HAZARD_EDIT_PASSWORD = 'admin888'
 @hazard_bp.route('/hazard')
 def page_hazard():
     
-    """30吨蒸发问题汇总页面"""
+    """车间问题汇总页面"""
     return render_template("hazard.html")
 
 

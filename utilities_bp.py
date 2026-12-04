@@ -3,7 +3,7 @@
 水电汽耗蓝图
 --------------
 - 库：data/db_balance.db（balance 表：1 天 1 行，含 14 个水电汽底数列）
-      data/db_day.db（data_103：纯水产出 / 工业水消耗，1 天 3 个班组行，按日相加后使用）
+      data/db_day.db（data_103：纯水产出 / 工业水消耗 / 蒸发冷凝水 / 蒸发工作时长，1 天 3 个班组行，按日相加后使用）
 - 页面：/utilities
 - 接口：/api/utilities/all（日底数全量）、/api/export/utilities（Excel 导出）
 - 口径：14 列均为累计表底读数（底数）。0 = 未抄表。
@@ -15,7 +15,7 @@
 """
 import os
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 from io import BytesIO
 from flask import Blueprint, render_template, request, g, send_file
 from openpyxl import Workbook
@@ -31,7 +31,7 @@ DAY_DB_PATH = os.path.join(BASE_DIR, 'data', 'db_day.db')
 ELEC_COLS = ["车间总电表", "60t高压电表1", "60t高压电表2", "30t高压电表",
              "沸腾床电表", "60t低压电表", "30t低压电表", "104总电表"]
 STEAM_COLS = ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽", "沸腾床蒸汽"]
-WATER_COLS = ["自来水", "工业水"]
+WATER_COLS = ["自来水", "工业水", "纯水表显"]
 ALL_COLS = ELEC_COLS + STEAM_COLS + WATER_COLS
 
 # 用水 tab 额外两列：来自 data_103 的当日量（按天把 3 个班组相加），不插值、不乘倍率
@@ -54,7 +54,8 @@ COL_RATIO = {
 METRICS = {
     "elec":  {"name": "用电", "unit": "kWh", "cols": ELEC_COLS},
     "steam": {"name": "蒸汽", "unit": "t",   "cols": STEAM_COLS},
-    "water": {"name": "用水", "unit": "m³",  "cols": WATER_COLS + DAILY_WATER_COLS},
+    # 页面/导出列顺序：纯水表显（表底读数）放在 纯水产出 与 工业水消耗 之间
+    "water": {"name": "用水", "unit": "m³",  "cols": WATER_COLS[:2] + DAILY_WATER_COLS[:1] + [WATER_COLS[2]] + DAILY_WATER_COLS[1:]},
 }
 
 
@@ -83,9 +84,9 @@ def parse_date(s):
 
 
 def load_daily_water():
-    """data_103 按日汇总（1 天 3 个班组行）：纯水产出 / 工业水消耗 直接是当日量；
+    """data_103 按日汇总（1 天 3 个班组行）：纯水产出 / 工业水消耗 / 蒸发冷凝水 直接是当日量；
     碳酸锂仓库出库按日把 3 个班组相加（单耗分母，2026/11/10 起替代 balance 金属量口径）。
-    返回 {YYYY/MM/DD: {"纯水产出": x, "工业水消耗": y, "碳酸锂出库": z}}；db_day.db 不存在时返回空。"""
+    返回 {YYYY/MM/DD: {"纯水产出": x, "工业水消耗": y, "碳酸锂出库": z, "蒸发冷凝水": c}}；db_day.db 不存在时返回空。"""
     if not os.path.exists(DAY_DB_PATH):
         return {}
     try:
@@ -94,16 +95,19 @@ def load_daily_water():
         return {}
     out = {}
     try:
-        for d, pure, ind, liout in con.execute(
-                "SELECT [日期],[纯水产出],[工业水消耗],[碳酸锂仓库出库] FROM [data_103]"):
+        for d, pure, ind, liout, cond, hours in con.execute(
+                "SELECT [日期],[纯水产出],[工业水消耗],[碳酸锂仓库出库],[蒸发冷凝水],[蒸发工作时长] FROM [data_103]"):
             dt = parse_date(d)
             if dt is None:
                 continue
             k = dt.strftime("%Y/%m/%d")
-            cur = out.setdefault(k, {"纯水产出": 0.0, "工业水消耗": 0.0, "碳酸锂出库": 0.0})
+            cur = out.setdefault(k, {"纯水产出": 0.0, "工业水消耗": 0.0, "碳酸锂出库": 0.0,
+                                     "蒸发冷凝水": 0.0, "蒸发工作时长": 0.0})
             cur["纯水产出"] += float(pure or 0)
             cur["工业水消耗"] += float(ind or 0)
             cur["碳酸锂出库"] += float(liout or 0)
+            cur["蒸发冷凝水"] += float(cond or 0)
+            cur["蒸发工作时长"] += float(hours or 0)
     except sqlite3.Error:
         return {}
     finally:
@@ -133,6 +137,8 @@ def load_rows():
         for c in DAILY_WATER_COLS:
             item[c] = float(w.get(c, 0.0)) if w else 0.0
         item["碳酸锂出库"] = float(w.get("碳酸锂出库", 0.0)) if w else 0.0
+        item["蒸发冷凝水"] = float(w.get("蒸发冷凝水", 0.0)) if w else 0.0
+        item["蒸发工作时长"] = float(w.get("蒸发工作时长", 0.0)) if w else 0.0
         seen.add(item["日期"])
         out.append((d, item))
     # 用水有记录但 balance 尚无该日的行：补一条（抄表列留 0，出库从 data_103 取）
@@ -140,10 +146,11 @@ def load_rows():
         if k in seen:
             continue
         d = parse_date(k)
-        if d is None or (w["纯水产出"] == 0 and w["工业水消耗"] == 0):
+        if d is None or (w["纯水产出"] == 0 and w["工业水消耗"] == 0 and w.get("蒸发冷凝水", 0) == 0):
             continue
         item = {"日期": k, "碳酸锂金属量": 0.0, "碳酸锂出库": float(w.get("碳酸锂出库", 0.0)),
-                "_waterOnly": True}
+                "蒸发冷凝水": float(w.get("蒸发冷凝水", 0.0)),
+                "蒸发工作时长": float(w.get("蒸发工作时长", 0.0)), "_waterOnly": True}
         for c in ALL_COLS:
             item[c] = 0.0
         for c in DAILY_WATER_COLS:
@@ -212,7 +219,7 @@ def api_all():
 
 @utilities_bp.route("/api/export/utilities")
 def api_export():
-    """导出 Excel：key(elec/steam/water) + start/end + granularity(day/month) + mode(usage/reading)"""
+    """导出 Excel：key(elec/steam/water) + start/end + granularity(day/week/month) + mode(usage/reading)"""
     key = request.args.get("key", "elec")
     start = request.args.get("start", "")
     end = request.args.get("end", "")
@@ -250,8 +257,34 @@ def api_export():
             continue
         filtered.append((i, r))
 
+    # 周聚合：自然周（周一为起点）；用量按周累加，底数取该周最后一个有效底数
+    # 标签 = 该周实际首尾日期，与前端 buildView 周口径一致
+    if granularity == "week":
+        agg = {}
+        for i, r in filtered:
+            d = parse_date(r["日期"])
+            monday = d - timedelta(days=d.weekday())
+            wk = monday.strftime("%Y/%m/%d")
+            if wk not in agg:
+                agg[wk] = {"last_idx": i, "usage": {c: 0.0 for c in cols}, "_dmin": d, "_dmax": d}
+            g = agg[wk]
+            g["_dmin"] = min(g["_dmin"], d)
+            g["_dmax"] = max(g["_dmax"], d)
+            if i > g["last_idx"]:
+                g["last_idx"] = i
+            for c in cols:
+                v = usage_map[c][i]
+                if v is not None:
+                    g["usage"][c] += v
+        records = []
+        for wk in sorted(agg):
+            g = agg[wk]
+            rec = {"日期": f"{g['_dmin'].strftime('%m/%d')}~{g['_dmax'].strftime('%m/%d')}"}
+            for c in cols:
+                rec[c] = g["usage"][c] if mode == "usage" else eff_map[c][g["last_idx"]]
+            records.append(rec)
     # 月聚合：用量按月累加；底数取当月最后一个有效底数
-    if granularity == "month":
+    elif granularity == "month":
         agg = {}
         for i, r in filtered:
             m = r["日期"][:7]
@@ -296,7 +329,7 @@ def api_export():
     wb.save(buf)
     buf.seek(0)
     mode_text = "日用量" if mode == "usage" else "底数"
-    g_text = "按月" if granularity == "month" else "按日"
+    g_text = "按月" if granularity == "month" else ("按周" if granularity == "week" else "按日")
     fname = f"水电汽_{METRICS[key]['name']}_{start or 'all'}_{end or 'all'}_{g_text}_{mode_text}.xlsx"
     return send_file(buf, as_attachment=True, download_name=fname,
                      mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

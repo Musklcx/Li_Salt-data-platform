@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>锂盐车间共享平台 - 现场问题</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/element-plus.min.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119 }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119">
     <style>
         /* Element Plus 主色统一为蓝色系（与 data 页内容区一致） */
         :root {
@@ -128,7 +128,7 @@
         <div class="nav-tab nav-dropdown active">
             现场问题 <span style="font-size:12px;">▼</span>
             <div class="nav-dropdown-menu">
-                <a href="/hazard">30吨蒸发问题汇总</a>
+                <a href="/hazard">车间问题汇总</a>
                 <a href="/saferisks">安全隐患整改</a>
             </div>
         </div>
@@ -138,6 +138,7 @@
                 <a href="/notice">班组工作量</a>
                 <a href="/inventory">期末金属量</a>
                 <a href="/unitcost">辅料包材</a>
+                <a href="/weekly">生产周报</a>
             </div>
         </div>
         <div class="nav-tab nav-dropdown">
@@ -163,7 +164,7 @@
     <div id="hazardApp">
         {% raw %}
         <div class="stat-bar">
-            30吨蒸发问题总数：{{ showTableData.length }}
+            车间问题总数：{{ showTableData.length }}
             <span style="margin-left:40px;color:#e74c3c;">未完成：{{ noFinishCount }}</span>
             <span style="margin-left:40px;color:#229451;">已完成：{{ doneCount }}</span>
             <span style="float:right;">
