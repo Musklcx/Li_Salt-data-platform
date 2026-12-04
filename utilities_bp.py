@@ -9,7 +9,9 @@
 - 口径：14 列均为累计表底读数（底数）。0 = 未抄表。
   日用量 = （当日有效底数 − 前日有效底数）× 电表倍率；两个有效底数之间的漏抄日按线性插值均摊，
   首个有效底数日无前值（用量为空）。插值不影响合计（合计只取决于首尾真实底数）。
-  纯水产出 / 工业水消耗 是当日量（非底数），按天累加 3 个班组后直接使用，不插值、不乘倍率。
+  纯水产出 是当日量（非底数），按天累加 3 个班组后直接使用，不插值、不乘倍率。
+  纯水表显 / 工业水表显 是 balance 表的表底读数（倍率 1），用量 = 读数差，与其它表同规则。
+  （data_103 的「工业水消耗」列 2026/12/04 起页面停用，改用工业水表显口径。）
   电表倍率见 COL_RATIO：车间总表 / 60t高压1·2 为 ×4000，30t高压 ×100，其余 ×1；
   蒸汽与水的表本身就是计量单位，倍率为 1。
 """
@@ -24,18 +26,20 @@ utilities_bp = Blueprint('utilities', __name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'data', 'db_balance.db')
-# 纯水产出 / 工业水消耗 两列在 db_day.db 的 data_103（1 天 3 个班组行），是「当日量」不是底数
+# 纯水产出列在 db_day.db 的 data_103（1 天 3 个班组行），是「当日量」不是底数
 DAY_DB_PATH = os.path.join(BASE_DIR, 'data', 'db_day.db')
 
 # 14 个水电汽底数列（与 balance 表列名一致）
 ELEC_COLS = ["车间总电表", "60t高压电表1", "60t高压电表2", "30t高压电表",
              "沸腾床电表", "60t低压电表", "30t低压电表", "104总电表"]
 STEAM_COLS = ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽", "沸腾床蒸汽"]
-WATER_COLS = ["自来水", "工业水", "纯水表显"]
+WATER_COLS = ["自来水", "工业水", "纯水表显", "工业水表显"]
 ALL_COLS = ELEC_COLS + STEAM_COLS + WATER_COLS
 
-# 用水 tab 额外两列：来自 data_103 的当日量（按天把 3 个班组相加），不插值、不乘倍率
-DAILY_WATER_COLS = ["纯水产出", "工业水消耗"]
+# 用水 tab 额外列：纯水产出来自 data_103 的当日量（按天把 3 个班组相加），不插值、不乘倍率。
+# 注：data_103 的「工业水消耗」列 2026/12/04 起页面停用（改用 balance「工业水表显」读数差），
+#     load_daily_water 仍读取该列用于「仅用水记录」补行判定，但不下发给页面。
+DAILY_WATER_COLS = ["纯水产出"]
 
 # 电表倍率：表上读数 × 倍率 = 实际电量（kWh）
 # 库里存的是表上原始读数，倍率只在“读数差 → 用量”这一步乘进去，
@@ -54,8 +58,9 @@ COL_RATIO = {
 METRICS = {
     "elec":  {"name": "用电", "unit": "kWh", "cols": ELEC_COLS},
     "steam": {"name": "蒸汽", "unit": "t",   "cols": STEAM_COLS},
-    # 页面/导出列顺序：纯水表显（表底读数）放在 纯水产出 与 工业水消耗 之间
-    "water": {"name": "用水", "unit": "m³",  "cols": WATER_COLS[:2] + DAILY_WATER_COLS[:1] + [WATER_COLS[2]] + DAILY_WATER_COLS[1:]},
+    # 页面/导出列顺序：自来水、工业水（读数）→ 纯水产出（日量）→ 纯水表显/工业水表显（读数）
+    "water": {"name": "用水", "unit": "m³",
+              "cols": ["自来水", "工业水", "纯水产出", "纯水表显", "工业水表显"]},
 }
 
 
@@ -84,9 +89,10 @@ def parse_date(s):
 
 
 def load_daily_water():
-    """data_103 按日汇总（1 天 3 个班组行）：纯水产出 / 工业水消耗 / 蒸发冷凝水 直接是当日量；
+    """data_103 按日汇总（1 天 3 个班组行）：纯水产出 / 蒸发冷凝水 / 蒸发工作时长 直接是当日量；
     碳酸锂仓库出库按日把 3 个班组相加（单耗分母，2026/11/10 起替代 balance 金属量口径）。
-    返回 {YYYY/MM/DD: {"纯水产出": x, "工业水消耗": y, "碳酸锂出库": z, "蒸发冷凝水": c}}；db_day.db 不存在时返回空。"""
+    「工业水消耗」列继续读取，仅用于「仅用水记录」补行判定，页面已停用该列（改工业水表显）。
+    返回 {YYYY/MM/DD: {"纯水产出": x, "工业水消耗": y, "碳酸锂出库": z, "蒸发冷凝水": c, "蒸发工作时长": h}}；db_day.db 不存在时返回空。"""
     if not os.path.exists(DAY_DB_PATH):
         return {}
     try:
@@ -117,7 +123,7 @@ def load_daily_water():
 
 def load_rows():
     """全量日记录：日期格式化为 YYYY/MM/DD，14 列数值化（NULL→0），按真实日期排序。
-    同时把 data_103 的纯水产出/工业水消耗按日期并入；只有用水记录、还没抄表的日期补一行
+    同时把 data_103 的纯水产出按日期并入；只有用水记录、还没抄表的日期补一行
     （其余列 0），否则刚录的用水数据在页面上看不到。"""
     cols_sql = ",".join(f"[{c}]" for c in ALL_COLS)
     rows = get_db().execute(
@@ -197,7 +203,7 @@ def compute_usage_all(rows):
             else:
                 usage.append((eff[i] - eff[i - 1]) * ratio)
         usage_map[col] = usage
-    # 日量列（纯水产出 / 工业水消耗）：无表底读数，当日量直接就是用
+    # 日量列（纯水产出）：无表底读数，当日量直接就是用
     for col in DAILY_WATER_COLS:
         eff_map[col] = [None] * n
         usage_map[col] = [float(r.get(col) or 0) for r in rows]
@@ -229,7 +235,7 @@ def api_export():
         key = "elec"
     cols = METRICS[key]["cols"]
     if mode != "usage":
-        # 纯水产出 / 工业水消耗 是日量，没有表底读数，底数口径不导出
+        # 纯水产出 是日量，没有表底读数，底数口径不导出
         cols = [c for c in cols if c not in DAILY_WATER_COLS]
     unit = METRICS[key]["unit"]
 

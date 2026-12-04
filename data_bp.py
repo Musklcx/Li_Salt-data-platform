@@ -23,24 +23,26 @@ BALANCE_DB = os.path.join(BASE_DIR, 'data', 'db_balance.db')
 
 
 def load_sale_lithium_map():
-    """balance 表外卖硫酸锂 → {datetime: float}（1 天 1 行，按真实日期对齐 data_103）"""
+    """balance 表外卖硫酸锂 + 硫酸锂含量 → {datetime: (sale, content)}（1 天 1 行，按真实日期对齐 data_103）"""
     out = {}
     try:
         con = sqlite3.connect(BALANCE_DB, timeout=10)
         con.row_factory = sqlite3.Row
         try:
-            for r in con.execute("SELECT [日期], [外卖硫酸锂] FROM [balance]"):
+            for r in con.execute("SELECT [日期], [外卖硫酸锂], [硫酸锂含量] FROM [balance]"):
                 dt = parse_raw_date(r["日期"])
                 if dt is None:
                     continue
-                try:
-                    out[dt] = float(r["外卖硫酸锂"] or 0)
-                except (TypeError, ValueError):
-                    out[dt] = 0.0
+                def fnum(v):
+                    try:
+                        return float(v or 0)
+                    except (TypeError, ValueError):
+                        return 0.0
+                out[dt] = (fnum(r["外卖硫酸锂"]), fnum(r["硫酸锂含量"]))
         finally:
             con.close()
     except sqlite3.Error:
-        pass  # db_balance.db 不可用时外卖硫酸锂按 0 处理，不影响其他指标
+        pass  # db_balance.db 不可用时按 0 处理，不影响其他指标
     return out
 
 
@@ -116,6 +118,7 @@ def get_all_rows():
     res = []
     for item in temp:
         raw_row = item["raw"]
+        sale, content = sale_map.get(item["dt_obj"], (0, 0))
         out = {
             "日期": format_date(raw_row["raw_date"]),
             "碳酸锂仓库出库": raw_row["碳酸锂仓库出库"],
@@ -128,7 +131,9 @@ def get_all_rows():
             "碳酸钠车间消耗": raw_row["碳酸钠车间消耗"],
             "碳酸钠仓库出库": raw_row["碳酸钠仓库出库"],
             "外排水量": raw_row["外排水量"],
-            "外卖硫酸锂": sale_map.get(item["dt_obj"], 0)
+            "外卖硫酸锂": sale,
+            "硫酸锂含量": content,
+            "外卖锂含量": sale * content / 100.0   # 外卖硫酸锂(t) × 含量(%) ÷ 100 = 锂量(t)
         }
         res.append(out)
     return res
@@ -144,8 +149,8 @@ EXPORT_COLUMNS = {
                         ["日期", "碳酸钠车间消耗", "碳酸钠仓库出库"]),
     "drain": (["日期", "外排水量"],
               ["日期", "外排水量"]),
-    "lithiumSale": (["日期", "外卖硫酸锂"],
-                    ["日期", "外卖硫酸锂"]),
+    "lithiumSale": (["日期", "外卖硫酸锂", "硫酸锂含量(%)", "外卖锂含量"],
+                    ["日期", "外卖硫酸锂", "硫酸锂含量", "外卖锂含量"]),
 }
 
 
@@ -191,8 +196,8 @@ def api_export_output():
                 agg[m]["日期"] = m
             else:
                 for f in fields:
-                    if f == "日期":
-                        continue
+                    if f in ("日期", "硫酸锂含量"):
+                        continue  # 含量是百分比，不累加，聚合后按加权重算
                     agg[m][f] = float(agg[m].get(f) or 0) + float(r.get(f) or 0)
         filtered = list(agg.values())
 
@@ -213,8 +218,8 @@ def api_export_output():
                 b["_dmin"] = min(b["_dmin"], d)
                 b["_dmax"] = max(b["_dmax"], d)
                 for f in fields:
-                    if f == "日期":
-                        continue
+                    if f in ("日期", "硫酸锂含量"):
+                        continue  # 含量是百分比，不累加，聚合后按加权重算
                     b[f] = float(b.get(f) or 0) + float(r.get(f) or 0)
         filtered = []
         for b in agg.values():   # dict 保持插入序 = 日期序
@@ -224,6 +229,13 @@ def api_export_output():
             out.pop("_dmin", None)
             out.pop("_dmax", None)
             filtered.append(out)
+
+    # 2c) 周/月聚合后按加权口径重算硫酸锂含量 = 外卖锂含量 ÷ 外卖硫酸锂 × 100
+    if granularity in ("month", "week") and "硫酸锂含量" in fields:
+        for r in filtered:
+            sale = float(r.get("外卖硫酸锂") or 0)
+            li = float(r.get("外卖锂含量") or 0)
+            r["硫酸锂含量"] = (li / sale * 100.0) if sale else 0.0
 
     # 3) openpyxl 生成 xlsx
     wb = Workbook()

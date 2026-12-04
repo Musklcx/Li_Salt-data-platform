@@ -22,12 +22,13 @@ const ELEC_TOTAL_COLS = ["车间总电表", "60t高压电表1", "60t高压电表
 /* 合计汽量 = 车间总蒸汽 + 60t总蒸汽 + 30t总蒸汽 */
 const STEAM_TOTAL_COLS = ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽"];
 
-/* 合计用量 = 自来水 + 工业水 + 工业水消耗（纯水产出是产出，不计入消耗合计） */
-const WATER_TOTAL_COLS = ["自来水", "工业水", "工业水消耗"];
+/* 合计用量 = 自来水 + 工业水 + 工业水表显用量（纯水外输/纯水表显是产出侧，不计入消耗合计） */
+const WATER_TOTAL_COLS = ["自来水", "工业水", "工业水表显"];
 
-/* 日量列：来自 data_103 的当日量（纯水产出 / 工业水消耗），不是表底读数
-   → 不插值、不乘倍率；「表底读数」口径下不展示（没有读数可看） */
-const DAILY_COLS = new Set(["纯水产出", "工业水消耗"]);
+/* 日量列：来自 data_103 的当日量（前端显示名「纯水外输」），不是表底读数
+   → 不插值、不乘倍率；「表底读数」口径下不展示（没有读数可看）
+   注：「工业水消耗」（data_103 日量）2026/12/04 起页面停用，改用 balance「工业水表显」读数差 */
+const DAILY_COLS = new Set(["纯水产出"]);
 
 /* 蒸发冷凝水：来自 data_103 的当日量（3 班组相加），仅用于蒸汽图派生比值曲线
    → 比值 = 蒸发冷凝水 ÷ (60t总蒸汽 + 30t总蒸汽) 日用量，量纲不同故走右侧副轴 */
@@ -64,8 +65,8 @@ const METRICS = {
     },
     water: {
         name: "用水", unit: "m³",
-        cols: ["自来水", "工业水", "纯水产出", "纯水表显", "工业水消耗"],
-        groups: [{ title: "用水趋势", cols: ["自来水", "工业水", "纯水产出", "纯水表显", "工业水消耗"] }]
+        cols: ["自来水", "工业水", "纯水产出", "纯水表显", "工业水表显"],
+        groups: [{ title: "用水趋势", cols: ["自来水", "工业水", "纯水产出", "纯水表显", "工业水表显"] }]
     }
 };
 
@@ -84,15 +85,15 @@ const LABELS = {
     "30t低压电表": "30t低压", "104总电表": "104总表",
     "车间总蒸汽": "碳酸锂汽", "60t总蒸汽": "60t总汽", "30t总蒸汽": "30t总汽",
     "沸腾床蒸汽": "沸腾床", "自来水": "自来水", "工业水": "工业水",
-    "纯水产出": "纯水产出", "工业水消耗": "工业水消耗"
+    "纯水产出": "纯水外输", "纯水表显": "纯水表显", "工业水表显": "工业水表显"
 };
 /* 派生列的表头悬停说明 */
 const DERIVED_TIP = {
     "__total": "合计电量 = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压",
     "车间总蒸汽": "碳酸锂汽 = 车间总蒸汽 − 沸腾床蒸汽",
-    "纯水产出": "纯水产出：当日量（data_103 三个班组相加），不是表底读数；对应表底读数见「纯水表显」",
-    "纯水表显": "纯水表显：纯水表的表底读数（倍率 ×1），用量 = 读数差；与「纯水产出」当日量口径不同",
-    "工业水消耗": "工业水消耗：当日量（data_103 三个班组相加），不是表底读数"
+    "纯水产出": "纯水外输：当日量（data_103 三个班组相加），不是表底读数；对应表底读数见「纯水表显」",
+    "纯水表显": "纯水表显：纯水表的表底读数（倍率 ×1），用量 = 读数差；与「纯水外输」当日量口径不同",
+    "工业水表显": "工业水表显：工业水表的表底读数（倍率 ×1），用量 = 读数差（2026/12/04 起替代 data_103「工业水消耗」日量口径）"
 };
 const labelOf = c => LABELS[c] || c;
 const ratioOf = c => RATIO[c] || 1;
@@ -122,7 +123,7 @@ function getTodayStr() {
 /* ===== 底数插值 + 日用量预计算（全量序列上做，保证跨筛选边界的缺口也能补齐） ===== */
 function computeDerived() {
     EFF = {}; USAGE = {}; EST = {};
-    // 蒸发冷凝水：data_103 当日量，不插值不乘倍率（与纯水产出同款）
+    // 蒸发冷凝水：data_103 当日量，不插值不乘倍率（与纯水外输同款）
     EFF[COND_COL] = rawAllData.map(() => null);
     EST[COND_COL] = rawAllData.map(() => false);
     USAGE[COND_COL] = rawAllData.map(r => Number(r[COND_COL] || 0));
@@ -278,7 +279,7 @@ function renderKpiCards() {
     const fmt = v => Number(v || 0).toFixed(2);
     const isElec = currentKey === "elec";
     const isSteam = currentKey === "steam";
-    // 用电=合计电量口径；蒸汽=合计汽量口径；用水=三路消耗相加（纯水产出是产出，不计入）
+    // 用电=合计电量口径；蒸汽=合计汽量口径；用水=三路消耗相加（纯水外输是产出，不计入）
     const totalCols = isElec ? ELEC_TOTAL_COLS : (isSteam ? STEAM_TOTAL_COLS : (currentKey === "water" ? WATER_TOTAL_COLS : m.cols));
     $("kpiRange").innerText = `${$("startDate").value} ~ ${$("endDate").value}`;
     $("curMetricName").innerText = m.name;
@@ -291,7 +292,7 @@ function renderKpiCards() {
         ? "合计电量 = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压"
         : (isSteam
             ? "合计汽量 = 车间总蒸汽 + 60t总蒸汽 + 30t总蒸汽"
-            : "合计用量 = 自来水 + 工业水 + 工业水消耗");
+            : "合计用量 = 自来水 + 工业水 + 工业水表显用量");
 
     if (viewRows.length === 0) {
         $("kpiSumValue").innerText = "0.00";
@@ -330,13 +331,13 @@ function renderKpiCards() {
     $("kpiUnitMainRow").style.display = "";    // 默认行（电/汽）
     $("kpiUnitInlineRow").style.display = "none"; // 横排行（仅用水 tab）
     if (currentKey === "water") {
-        // 纯水产出 / 工业水消耗 都是当日量，区间内直接累加
+        // 制水率分子分母统一用 balance 表显读数差：纯水表显 ÷ 工业水表显
         $("kpiUnitLabel").innerText = "合计制水 / 制水率";
-        $("kpiUnitCard").title = "合计 = 区间纯水产出合计；制水率 = 区间纯水产出 ÷ 区间工业水消耗";
+        $("kpiUnitCard").title = "合计 = 区间纯水表显用量；制水率 = 区间纯水表显用量 ÷ 区间工业水表显用量";
         let pure = 0, ind = 0;
         filterByDate(rawAllData, $("startDate").value, $("endDate").value).forEach(([r, i]) => {
-            pure += USAGE["纯水产出"][i] || 0;
-            ind += USAGE["工业水消耗"][i] || 0;
+            pure += USAGE["纯水表显"][i] || 0;
+            ind += USAGE["工业水表显"][i] || 0;
         });
         $("kpiUnitMainRow").style.display = "none";
         $("kpiUnitInlineRow").style.display = "";
@@ -383,9 +384,9 @@ function renderChart() {
         // 表底读数口径下日量列无意义，不画
         const cols = mode === "usage" ? g.cols : g.cols.filter(c => !DAILY_COLS.has(c));
 
-        // 短名 → 全名（tooltip 里显示完整表名）
+        // 短名 → 全名（tooltip 里显示完整表名）；纯水产出前端显示为「纯水外输」，tooltip 同步
         const FULL = {};
-        cols.forEach(c => FULL[labelOf(c)] = c);
+        cols.forEach(c => FULL[labelOf(c)] = (c === "纯水产出" ? "纯水外输" : c));
 
         const ratioCols = cols.filter(c => ratioOf(c) !== 1);
         const ratioText = ratioCols.length ? "（已乘倍率：" + ratioCols.map(c => labelOf(c) + "×" + ratioOf(c)).join("、") + "）" : "";
@@ -519,11 +520,11 @@ const TOTAL_LABELS = { elec: "合计电量", steam: "合计汽量", water: "合�
 const TOTAL_TIPS = {
     elec: "合计电量 = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压",
     steam: "合计汽量 = 碳酸锂汽 + 60t总汽 + 30t总汽 + 沸腾床（等于 车间总蒸汽 + 60t总汽 + 30t总汽）",
-    water: "合计用量 = 自来水 + 工业水 + 工业水消耗"
+    water: "合计用量 = 自来水 + 工业水 + 工业水表显用量"
 };
 function totalColsOf() {
     if (currentKey === "elec") return ELEC_TOTAL_COLS;   // 用电只加 4 块高压/总表
-    if (currentKey === "water") return WATER_TOTAL_COLS; // 用水三路相加（纯水产出是产出，不计入）
+    if (currentKey === "water") return WATER_TOTAL_COLS; // 用水三路相加（纯水外输是产出，不计入）
     return METRICS[currentKey].cols;                     // 蒸汽：表内逐列累加
 }
 function hasTotalCol() { return mode === "usage"; }

@@ -41,7 +41,9 @@ const tableLayoutMap = {
     ],
     lithiumSale: [
         { title: "日期", field: "日期" },
-        { title: "外卖硫酸锂", field: "外卖硫酸锂" }
+        { title: "外卖硫酸锂", field: "外卖硫酸锂" },
+        { title: "硫酸锂含量(%)", field: "硫酸锂含量" },
+        { title: "外卖锂含量", field: "外卖锂含量" }
     ],
     drain: [
         { title: "日期", field: "日期" },
@@ -66,7 +68,9 @@ const seriesConfig = {
         { field: "碳酸钠仓库出库", name: "碳酸钠仓库出库" }
     ],
     lithiumSale: [
-        { field: "外卖硫酸锂", name: "外卖硫酸锂" }
+        { field: "外卖硫酸锂", name: "外卖硫酸锂" },
+        { field: "外卖锂含量", name: "外卖锂含量" },
+        { field: "硫酸锂含量", name: "硫酸锂含量(%)", yAxisIndex: 1 }
     ],
     drain: [
         { field: "外排水量", name: "外排水量" }
@@ -166,13 +170,15 @@ function groupByWeek(list) {
                 "碳酸钠车间消耗": 0,
                 "碳酸钠仓库出库": 0,
                 "外卖硫酸锂": 0,
+                "硫酸锂含量": 0,
+                "外卖锂含量": 0,
                 "外排水量": 0
             };
         } else {
             map[key]["_last"] = row["日期"];
         }
         for (const f of ["碳酸锂仓库出库", "碳酸锂车间产出", "硫酸钠", "硫酸钠干料", "硫酸钠湿料",
-            "硫酸钠杂质料", "硫酸钠落地料", "碳酸钠车间消耗", "碳酸钠仓库出库", "外卖硫酸锂", "外排水量"]) {
+            "硫酸钠杂质料", "硫酸钠落地料", "碳酸钠车间消耗", "碳酸钠仓库出库", "外卖硫酸锂", "外卖锂含量", "外排水量"]) {
             map[key][f] += Number(row[f] || 0);
         }
     });
@@ -204,11 +210,13 @@ function aggregateBy(list, keyFn) {
                 "碳酸钠车间消耗": 0,
                 "碳酸钠仓库出库": 0,
                 "外卖硫酸锂": 0,
+                "硫酸锂含量": 0,
+                "外卖锂含量": 0,
                 "外排水量": 0
             }
         }
         for (const f of ["碳酸锂仓库出库", "碳酸锂车间产出", "硫酸钠", "硫酸钠干料", "硫酸钠湿料",
-            "硫酸钠杂质料", "硫酸钠落地料", "碳酸钠车间消耗", "碳酸钠仓库出库", "外卖硫酸锂", "外排水量"]) {
+            "硫酸钠杂质料", "硫酸钠落地料", "碳酸钠车间消耗", "碳酸钠仓库出库", "外卖硫酸锂", "外卖锂含量", "外排水量"]) {
             map[y][f] += Number(row[f] || 0);
         }
     })
@@ -299,10 +307,13 @@ function renderKpiCards(data) {
     }
 
     if (currentKey === "lithiumSale") {
-        // 硫锂（外卖硫酸锂）：只显示总值
+        // 硫锂：A=外卖硫酸锂合计，B=外卖锂含量合计（外卖硫酸锂×含量÷100）
         $("kpiALabel").innerText = "外卖硫酸锂合计";
         $("kpiAValue").innerHTML = fmt(sum("外卖硫酸锂")) + "<small>t</small>";
         $("kpiACard").style.display = "block";
+        $("kpiBLabel").innerText = "外卖锂含量合计";
+        $("kpiBValue").innerHTML = fmt(sum("外卖锂含量")) + "<small>t</small>";
+        $("kpiBCard").style.display = "block";
         return;
     }
 
@@ -474,6 +485,12 @@ function renderTable() {
             const total = rule ? list.reduce((s, r) => s + rule(r), 0) : 0;
             const cls = Math.abs(total) < 0.0001 ? "" : (total < 0 ? "tf-neg" : "tf-pos");
             footHtml += `<td class="col-sep ${cls}">${total > 0 ? "+" : ""}${total.toFixed(2)}</td>`;
+        } else if (cfg.field === "硫酸锂含量") {
+            // 含量是百分比，合计行按外卖硫酸锂加权平均：Σ外卖锂含量 ÷ Σ外卖硫酸锂 × 100
+            const sale = list.reduce((s, r) => s + Number(r["外卖硫酸锂"] || 0), 0);
+            const li = list.reduce((s, r) => s + Number(r["外卖锂含量"] || 0), 0);
+            const avg = sale > 0 ? li / sale * 100 : 0;
+            footHtml += `<td>${avg.toFixed(2)}</td>`;
         } else {
             const total = list.reduce((s, r) => s + Number(r[cfg.field] || 0), 0);
             footHtml += `<td>${total.toFixed(2)}</td>`;
@@ -508,6 +525,15 @@ function render() {
         data = groupByWeek(data);
     }
 
+    // 周/月聚合后：含量是百分比不能累加，按加权重算 = 外卖锂含量 ÷ 外卖硫酸锂 × 100
+    if (currentKey === "lithiumSale" && granularity !== "day") {
+        data.forEach(r => {
+            const sale = Number(r["外卖硫酸锂"] || 0);
+            const li = Number(r["外卖锂含量"] || 0);
+            r["硫酸锂含量"] = sale > 0 ? li / sale * 100 : 0;
+        });
+    }
+
     viewData = data;
     renderKpiCards(data);
     renderPlanCard();   // 异步，不阻塞图表
@@ -526,6 +552,7 @@ function render() {
             data: data.map(d => Number(d[cfg.field] || 0)),
             itemStyle: { color: CHART_COLORS[idx % CHART_COLORS.length] }
         }
+        if (cfg.yAxisIndex != null) ser.yAxisIndex = cfg.yAxisIndex;
         if (chartType === "line") {
             ser.smooth = true;
             ser.areaStyle = { opacity: 0.15 };
@@ -580,7 +607,11 @@ function render() {
         },
         legend: { show: true, top: 0 },
         xAxis: { type: "category", data: xAxisData, boundaryGap: chartType !== "line", axisLabel: { fontSize: 11 } },
-        yAxis: { type: "value", name: "产量/消耗", splitLine: { lineStyle: { color: "#eef1f5" } } },
+        yAxis: currentKey === "lithiumSale" ? [
+            { type: "value", name: "t", splitLine: { lineStyle: { color: "#eef1f5" } } },
+            { type: "value", name: "含量(%)", position: "right", splitLine: { show: false },
+              axisLabel: { formatter: "{value}%" } }
+        ] : { type: "value", name: "产量/消耗", splitLine: { lineStyle: { color: "#eef1f5" } } },
         dataZoom: [
             { type: "slider", show: true, height: 20, bottom: 10, start: 0, end: 100 }
         ],
