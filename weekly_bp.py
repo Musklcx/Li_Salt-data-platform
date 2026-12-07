@@ -13,8 +13,10 @@
   标签显示该桶实际首尾日期（如 11/27~11/30）。
 - 电 / 汽日用量：底数差 × 倍率 + 漏抄日线性插值（与 utilities 页同一套逻辑）；
   周用量 = 周内逐日用量相加。
-- 周吨锂电耗 = 周「车间总电表」用量(kWh) ÷ 周碳酸锂车间产出量(t)
-- 周吨锂汽耗 = 周「车间总蒸汽」用量(t) ÷ 同上
+- 周吨锂电耗 = 周「合计电量」用量(kWh) ÷ 周碳酸锂车间产出量(t)
+  合计电量 = 车间总电表 + 60t高压电表1 + 60t高压电表2 + 30t高压电表（逐表用量相加）
+- 周吨锂汽耗 = 周「合计汽量」用量(t) ÷ 同上
+  合计汽量 = 车间总蒸汽 + 60t总蒸汽 + 30t总蒸汽（原表总汽，含沸腾床）
 - 周辅料单耗 = 周消耗（硫酸×1.84、液碱×1.35 体积折吨；除氟剂、碳酸钠直取）
   ÷ 同上
 - 分母统一：data_103「碳酸锂车间产出」按日汇总 3 班组（碳酸锂质量吨位）。
@@ -41,8 +43,9 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_BALANCE = os.path.join(BASE_DIR, 'data', 'db_balance.db')
 DB_DAY = os.path.join(BASE_DIR, 'data', 'db_day.db')
 
-ELEC_COL = "车间总电表"     # 吨锂电耗分子
-STEAM_COL = "车间总蒸汽"    # 吨汽耗分子
+# 电/汽分子：合计口径（与 utilities 页一致）。逐表算用量后相加，倍率按 COL_RATIO
+ELEC_TOTAL_COLS = ["车间总电表", "60t高压电表1", "60t高压电表2", "30t高压电表"]
+STEAM_TOTAL_COLS = ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽"]
 
 # 辅料：库列 → 页面名（换算系数只影响消耗量/单耗，不改库）
 AUX = {
@@ -91,36 +94,43 @@ def fmt_md(d):
 
 # ---------- 数据读取 ----------
 def load_usage_daily():
-    """balance 表 → {date: {"elec": kWh, "steam": t}}（日用量，已乘倍率、含插值）"""
+    """balance 表 → {date: {"elec": kWh, "steam": t}}（日用量，合计口径：多表逐列算用量后相加）
+
+    elec = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压（各表独立插值、乘倍率后相加）
+    steam = 车间总蒸汽 + 60t总蒸汽 + 30t总蒸汽（原表总汽，含沸腾床）
+    """
     if not os.path.exists(DB_BALANCE):
         return {}
+    groups = [("elec", ELEC_TOTAL_COLS), ("steam", STEAM_TOTAL_COLS)]
+    all_cols = list(dict.fromkeys(ELEC_TOTAL_COLS + STEAM_TOTAL_COLS))
     con = sqlite3.connect(f"file:{DB_BALANCE}?mode=ro", uri=True)
     try:
         rows = con.execute(
-            f"SELECT [日期],[{ELEC_COL}],[{STEAM_COL}] FROM [balance]"
+            "SELECT [日期],%s FROM [balance]" % ",".join(f"[{c}]" for c in all_cols)
         ).fetchall()
     finally:
         con.close()
+
+    # 按日期排序，each row = (dt, {列名: 原始读数})
     days = []
-    for d, e, s in rows:
-        dt = parse_date(d)
+    for r in rows:
+        dt = parse_date(r[0])
         if dt is None:
             continue
-        days.append((dt, float(e or 0), float(s or 0)))
+        days.append((dt, {c: num(r[1 + i]) for i, c in enumerate(all_cols)}))
     days.sort(key=lambda x: x[0])
 
     out = {}
-    for col_idx, key, ratio in ((1, "elec", COL_RATIO.get(ELEC_COL, 1)),
-                                (2, "steam", COL_RATIO.get(STEAM_COL, 1))):
-        raw = [r[col_idx] for r in days]
-        eff, _ = compute_eff(raw)
-        for i, dt in enumerate(x[0] for x in days):
-            if eff[i] == 0:
-                continue
-            if i == 0 or eff[i - 1] == 0:
-                continue  # 无前值，无当日用量
-            out.setdefault(dt, {})[key] = out.get(dt, {}).get(key, 0) + \
-                (eff[i] - eff[i - 1]) * ratio
+    for key, cols in groups:
+        for col in cols:
+            raw = [vals[col] for _, vals in days]
+            eff, _ = compute_eff(raw)
+            ratio = COL_RATIO.get(col, 1)
+            for i, (dt, _) in enumerate(days):
+                if eff[i] == 0 or i == 0 or eff[i - 1] == 0:
+                    continue  # 无前值/未启用，无当日用量
+                out.setdefault(dt, {})[key] = out.get(dt, {}).get(key, 0) + \
+                    (eff[i] - eff[i - 1]) * ratio
     return out
 
 

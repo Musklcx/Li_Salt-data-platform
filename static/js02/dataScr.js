@@ -69,7 +69,6 @@ const seriesConfig = {
     ],
     lithiumSale: [
         { field: "外卖硫酸锂", name: "外卖硫酸锂" },
-        { field: "外卖锂含量", name: "外卖锂含量" },
         { field: "硫酸锂含量", name: "硫酸锂含量(%)", yAxisIndex: 1 }
     ],
     drain: [

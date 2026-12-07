@@ -202,7 +202,7 @@
                     <td class="fml-loc">static/js02/noticeScr.js<br>notice_bp.py</td>
                 </tr>
                 <tr>
-                    <td class="fml-mod" rowspan="2">数据对比<br><span class="fml-sub">/data</span></td>
+                    <td class="fml-mod" rowspan="4">数据对比<br><span class="fml-sub">/data</span></td>
                     <td>数值展示</td>
                     <td><span class="fml-cell">round(数值, 2)</span></td>
                     <td>页面返回的数值列统一保留 2 位小数。</td>
@@ -215,17 +215,78 @@
                     <td class="fml-loc">check_report.py</td>
                 </tr>
                 <tr>
-                    <td class="fml-mod" rowspan="2">水电汽耗<br><span class="fml-sub">/utilities</span></td>
+                    <td>外卖锂含量</td>
+                    <td><span class="fml-cell">锂量 = 外卖硫酸锂 × 硫酸锂含量 ÷ 100</span></td>
+                    <td>硫酸锂页：balance 表「外卖硫酸锂」×「硫酸锂含量(%)」÷100，按日算锂量；表格与 KPI 卡片展示。</td>
+                    <td class="fml-loc">data_bp.py<br>get_all_rows()</td>
+                </tr>
+                <tr>
+                    <td>含量加权</td>
+                    <td><span class="fml-cell">含量 = Σ外卖锂含量 ÷ Σ外卖硫酸锂 × 100</span></td>
+                    <td>含量是百分比，周/月/合计不能简单相加，按外卖硫酸锂加权重算（0.89%+0.92% → 0.91%）；表格合计行同步特判。</td>
+                    <td class="fml-loc">data_bp.py<br>dataScr.js</td>
+                </tr>
+                <tr>
+                    <td class="fml-mod" rowspan="6">水电汽耗<br><span class="fml-sub">/utilities</span></td>
                     <td>日用量</td>
                     <td><span class="fml-cell">日用量 = (当日底数 − 前日底数) × 倍率</span></td>
-                    <td>14 列均为累计表底读数；漏抄日按线性插值均摊（不影响合计，合计只取决于首尾真实底数）；倍率：60t 高压 ×4000、30t 高压 ×100、其余 ×1；纯水/工业水为当日量直接累加。</td>
+                    <td>表底读数类列漏抄日按线性插值均摊（不影响合计，合计只取决于首尾真实底数）；倍率：60t 高压 ×4000、30t 高压 ×100、其余 ×1。纯水外输、蒸发冷凝水、蒸发工作时长为当日量（data_103 三班组相加），不插值不乘倍率。</td>
                     <td class="fml-loc">utilities_bp.py<br>COL_RATIO</td>
                 </tr>
                 <tr>
+                    <td>合计用量</td>
+                    <td><span class="fml-cell">电 = 4 表相加 / 汽 = 3 表相加 / 水 = 自来水+工业水+工业水表显</span></td>
+                    <td>合计电量 = 车间总电表+60t高压1+60t高压2+30t高压；合计汽量 = 车间总蒸汽+60t总蒸汽+30t总蒸汽（含沸腾床）；合计用水量三路消耗相加，纯水外输/纯水表显是产出侧不计入。各列独立插值算用量后再相加。</td>
+                    <td class="fml-loc">utilitiesScr.js<br>*_TOTAL_COLS</td>
+                </tr>
+                <tr>
                     <td>吨锂电耗/汽耗</td>
-                    <td><span class="fml-cell">吨锂耗量 = 月累计 ÷ 月碳酸锂出库量</span></td>
-                    <td>分母与辅料单耗同口径（碳酸锂质量吨位，不用金属锂折算）。</td>
-                    <td class="fml-loc">前端 utilitiesScr.js</td>
+                    <td><span class="fml-cell">吨锂耗量 = 区间合计电量/汽量 ÷ 区间碳酸锂出库量</span></td>
+                    <td>分子用合计口径；分母为 data_103 碳酸锂仓库出库（质量吨位，不用金属锂折算），与周报「车间产出」口径不同。</td>
+                    <td class="fml-loc">utilitiesScr.js</td>
+                </tr>
+                <tr>
+                    <td>制水率</td>
+                    <td><span class="fml-cell">制水率 = 区间纯水表显用量 ÷ 区间工业水表显用量</span></td>
+                    <td>用水页专用卡：分子分母统一取 balance 表显读数差（底数差×倍率），2026/12/04 起由「纯水外输÷工业水消耗」改为表显口径。</td>
+                    <td class="fml-loc">utilitiesScr.js<br>renderKpiCards()</td>
+                </tr>
+                <tr>
+                    <td>冷凝水汽耗比</td>
+                    <td><span class="fml-cell">汽耗比 = 蒸发冷凝水 ÷ (60t总蒸汽 + 30t总蒸汽)</span></td>
+                    <td>蒸汽趋势派生曲线（右轴 m³/t，紫色虚线）：分子分母均取当日量；分母为 0 时取 0 避免断点。2026/12/03 新增。</td>
+                    <td class="fml-loc">utilitiesScr.js<br>renderChart()</td>
+                </tr>
+                <tr>
+                    <td>蒸发工作时长</td>
+                    <td><span class="fml-cell">当日工时 = Σ 三班组「蒸发工作时长」(h)</span></td>
+                    <td>蒸汽趋势派生曲线（右轴 h，红色点线）：data_103 当日量直接相加，不插值不乘倍率；周/月粒度按桶累加。2026/12/03 新增。</td>
+                    <td class="fml-loc">utilitiesScr.js<br>renderChart()</td>
+                </tr>
+                <tr>
+                    <td class="fml-mod" rowspan="4">生产周报<br><span class="fml-sub">/weekly</span></td>
+                    <td>单耗分母</td>
+                    <td><span class="fml-cell">周分母 = Σ 当周「碳酸锂车间产出」</span></td>
+                    <td>周报专用口径（2026/12/03 起）：按日汇总 data_103 三班组车间产出，非仓库出库；与 utilities / unitcost 的出库口径不同，故周报数值会偏高。</td>
+                    <td class="fml-loc">weekly_bp.py<br>LI_OUT_COL</td>
+                </tr>
+                <tr>
+                    <td>周电耗/汽耗</td>
+                    <td><span class="fml-cell">周电耗 = 周合计电量 ÷ 周车间产出<br>周汽耗 = 周合计汽量 ÷ 周车间产出</span></td>
+                    <td>分子同 utilities 合计口径（电 4 表、汽 3 表，逐表插值×倍率后按日累加成周）；第 49 周电量 276520.40、汽量 552.00。</td>
+                    <td class="fml-loc">weekly_bp.py<br>load_usage_daily()</td>
+                </tr>
+                <tr>
+                    <td>周辅料单耗</td>
+                    <td><span class="fml-cell">单耗 = 周消耗(硫酸×1.84、液碱×1.35 折吨) ÷ 周车间产出</span></td>
+                    <td>硫酸钠包装的分母为硫酸钠产量，其余物料除车间产出；除氟剂、碳酸钠直接取量。</td>
+                    <td class="fml-loc">weekly_bp.py<br>AUX</td>
+                </tr>
+                <tr>
+                    <td>状态判定</td>
+                    <td><span class="fml-cell">较前 4 周均值(不含本周)：+25% 超耗 / +10% 偏高 / −10% 节约</span></td>
+                    <td>基准取当周之前 4 周均值（不含本周）；消耗量为 0 按「未录入」、电汽无数据按「未抄表」，均不参与对比与判定。</td>
+                    <td class="fml-loc">weeklyScr.js<br>renderTable()</td>
                 </tr>
                 <tr>
                     <td class="fml-mod" rowspan="5">辅料包材<br><span class="fml-sub">/unitcost</span></td>
@@ -280,7 +341,7 @@
             </tbody>
         </table>
     </div>
-    <div style="font-size:12px;color:#9ca3af;margin:-16px 0 22px;">注：本表为代码口径的静态梳理（共 16 项公式/规则），公式口径变化时需手动更新本表；数据行本身不随数据库变动。</div>
+    <div style="font-size:12px;color:#9ca3af;margin:-16px 0 22px;">注：本表为代码口径的静态梳理（共 26 项公式/规则），公式口径变化时需手动更新本表；数据行本身不随数据库变动。</div>
 </div>
 
 <!-- 重置密码弹窗 -->
