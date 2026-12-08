@@ -99,7 +99,7 @@
         const today = new Date();
         const off = (today.getDay() + 6) % 7;      // 周一=0
         const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - off);
-        const start = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - 7 * 11);
+        const start = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - 7 * 7);  // 本周起往前推 7 周，共 8 个周
         const f = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
         return { start: f(start), end: f(today) };
     }
