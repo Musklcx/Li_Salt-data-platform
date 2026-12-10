@@ -24,6 +24,7 @@ os.makedirs(LOG_DIR, exist_ok=True)
 
 APP_LOG = os.path.join(LOG_DIR, 'app.log')       # 访问日志（轮转后 app.log.2026-10-09）
 ERROR_LOG = os.path.join(LOG_DIR, 'error.log')   # 错误日志
+NAS_LOG = os.path.join(LOG_DIR, 'nas_sync.log')  # NAS 化验数据每日更新日志
 
 # 运行统计（内存态）：今日请求数、启动时间
 _STATS = {
@@ -35,6 +36,7 @@ _STATS = {
 
 _access_logger = None
 _error_logger = None
+_nas_logger = None
 
 
 def _build_logger(name, filename):
@@ -108,6 +110,24 @@ def log_access(msg):
 def log_error(msg):
     if _error_logger:
         _error_logger.error(msg)
+
+
+def log_nas_sync(msg, level='INFO'):
+    """写 NAS 同步日志；可由定时任务进程独立调用，不依赖 Flask 请求上下文。"""
+    global _nas_logger
+    if _nas_logger is None:
+        _nas_logger = logging.getLogger('workweb.nas_sync')
+        _nas_logger.setLevel(logging.INFO)
+        if not _nas_logger.handlers:
+            fh = TimedRotatingFileHandler(NAS_LOG, when='midnight', backupCount=30, encoding='utf-8')
+            fh.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(message)s',
+                                              datefmt='%Y-%m-%d %H:%M:%S'))
+            sh = logging.StreamHandler()
+            sh.setFormatter(fh.formatter)
+            _nas_logger.addHandler(fh)
+            _nas_logger.addHandler(sh)
+        _nas_logger.propagate = False
+    _nas_logger.log(getattr(logging, str(level).upper(), logging.INFO), msg)
 
 
 def get_stats():

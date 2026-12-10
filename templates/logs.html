@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -71,9 +71,10 @@
     <!-- 顶部导航 -->
     <div class="top-nav">
         <div class="nav-tab nav-dropdown">
-            数据对比 <span style="font-size:12px;">▼</span>
+            生产数据 <span style="font-size:12px;">▼</span>
             <div class="nav-dropdown-menu">
                 <a href="/data">数据对比</a>
+                <a href="/assay">化验数据</a>
                 <a href="/utilities">水电汽耗</a>
             </div>
         </div>
@@ -143,6 +144,15 @@
         </div>
     </div>
 
+    <!-- NAS 化验数据更新日志 -->
+    <div class="log-panel">
+        <div class="panel-head">
+            <span>NAS 化验数据更新（logs/nas_sync.log）</span>
+            <button class="refresh-btn" id="refreshNas">刷新</button>
+        </div>
+        <pre id="nasLog"><div class="empty-tip">加载中…</div></pre>
+    </div>
+
     <!-- 请求日志 -->
     <div class="log-panel">
         <div class="panel-head">
@@ -207,6 +217,11 @@
 
     async function loadLogs() {
         try {
+            var n = await request.get('/api/logs/nas?limit=100');
+            var nl = document.getElementById('nasLog');
+            nl.innerHTML = n.lines.length ? esc(n.lines.join('\n')) : '<div class="empty-tip">暂无 NAS 更新日志</div>';
+        } catch (e) { document.getElementById('nasLog').textContent = '加载失败：' + e.message; }
+        try {
             var a = await request.get('/api/logs/access?limit=200');
             var al = document.getElementById('accessLog');
             al.innerHTML = a.lines.length ? esc(a.lines.join('\n')) : '<div class="empty-tip">暂无请求日志</div>';
@@ -218,6 +233,7 @@
         } catch (e) { document.getElementById('errorLog').textContent = '加载失败：' + e.message; }
     }
 
+    document.getElementById('refreshNas').addEventListener('click', loadLogs);
     document.getElementById('refreshAccess').addEventListener('click', loadLogs);
     document.getElementById('refreshError').addEventListener('click', loadLogs);
     loadHealth();

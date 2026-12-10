@@ -20,6 +20,7 @@ from flask import Flask, jsonify, render_template, redirect, request, g
 from auth import auth_bp, init_auth_db, resolve_user
 from inventory_bp import inventory_bp, init_inventory_db
 from data_bp import data_bp
+from assay_bp import assay_bp
 from hazard_bp import hazard_bp
 from notice_bp import notice_bp
 from download_bp import download_bp
@@ -69,6 +70,7 @@ app.config['VERIFY_CODE_RESEND'] = 60
 app.register_blueprint(auth_bp)
 app.register_blueprint(inventory_bp)
 app.register_blueprint(data_bp)
+app.register_blueprint(assay_bp)
 app.register_blueprint(hazard_bp)
 app.register_blueprint(notice_bp)
 app.register_blueprint(download_bp)

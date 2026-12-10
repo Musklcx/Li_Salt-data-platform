@@ -2,7 +2,7 @@
 """
 每日自动备份脚本
 ----------------
-- 备份对象：data/ 下 3 个 SQLite 库（users.db / db_day.db / db_balance.db）
+- 备份对象：data/ 下 4 个 SQLite 库（users.db / db_day.db / db_balance.db / attendance.db）
 - 备份位置：D:\\MyWork\\Flask\\Backup\\workweb\\<日期>\\  （外部目录，不随项目打包、不被 git 追踪）
 - 保留策略：只保留最近 30 天的备份，更早的自动清理
 - 使用：手动运行  .venv\\Scripts\\python.exe backup.py
@@ -17,7 +17,7 @@ DB_DIR = os.path.join(BASE, 'data')
 BACKUP_ROOT = r'D:\MyWork\Flask\Backup\workweb'   # ← 备份位置（可自行修改）
 KEEP = 30                                          # ← 保留天数（可自行修改）
 
-DBS = ['users.db', 'db_day.db', 'db_balance.db']
+DBS = ['users.db', 'db_day.db', 'db_balance.db', 'attendance.db']
 
 
 def main():

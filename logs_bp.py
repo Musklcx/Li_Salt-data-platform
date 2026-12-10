@@ -10,7 +10,7 @@ import os
 import sqlite3
 from flask import Blueprint, request, render_template
 from resp import ok, fail
-from logger import APP_LOG, ERROR_LOG, get_stats, read_log_file
+from logger import APP_LOG, ERROR_LOG, NAS_LOG, get_stats, read_log_file
 
 logs_bp = Blueprint('logs', __name__)
 
@@ -19,6 +19,7 @@ DB_PATHS = {
     'users.db': os.path.join(BASE_DIR, 'data', 'users.db'),
     'db_day.db': os.path.join(BASE_DIR, 'data', 'db_day.db'),
     'db_balance.db': os.path.join(BASE_DIR, 'data', 'db_balance.db'),
+    'attendance.db': os.path.join(BASE_DIR, 'data', 'attendance.db'),
 }
 BACKUP_ROOT = r'D:\MyWork\Flask\Backup\workweb'
 
@@ -43,12 +44,20 @@ def api_logs_error():
     return ok({'lines': lines, 'file': os.path.basename(ERROR_LOG)})
 
 
+@logs_bp.route('/api/logs/nas')
+def api_logs_nas():
+    """NAS 化验数据每日更新日志。"""
+    limit = min(int(request.args.get('limit', 100)), 500)
+    lines = read_log_file(NAS_LOG, limit)
+    return ok({'lines': lines, 'file': os.path.basename(NAS_LOG)})
+
+
 @logs_bp.route('/api/health')
 def api_health():
-    """健康检查：服务状态 / 运行时长 / 今日请求与错误 / 三个库连通性 / 最近备份"""
+    """健康检查：服务状态 / 运行时长 / 今日请求与错误 / 四个库连通性 / 最近备份"""
     stats = get_stats()
 
-    # 三个数据库连通性
+    # 四个数据库连通性（含考勤库 attendance.db）
     db_status = {}
     for name, path in DB_PATHS.items():
         ok_flag = False
