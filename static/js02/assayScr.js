@@ -151,10 +151,15 @@
         var li = avg(rows.map(function (r) { return num(r["碳酸锂含量"]); }));
         var water = avg(rows.map(function (r) { return num(r["水分"]); }));
         var metal = sum(rows.map(function (r) { return num(r["锂金属锂"]); }));
+        var pass = rows.filter(isPass).length;
 
         $("kpiLi").innerHTML = li === null ? "-" : fmt(li, 2) + "<small>%</small>";
         $("kpiWater").innerHTML = water === null ? "-" : fmt(water, 3) + "<small>%</small>";
         $("kpiMetal").innerHTML = metal === null ? "-" : fmt(metal, 2) + "<small>吨</small>";
+        var passRate = rows.length ? pass / rows.length * 100 : null;
+        $("passFill").style.width = (passRate === null ? 0 : Math.min(passRate, 100)) + "%";
+        $("passPct").innerText = passRate === null ? "-" : fmt(passRate, 0) + "%";
+        $("passFoot").innerText = "合格 " + pass + " 批 · 总计 " + rows.length + " 批";
     }
 
     /* ---------- 趋势图 ---------- */
