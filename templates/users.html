@@ -242,8 +242,8 @@
                 </tr>
                 <tr>
                     <td>吨锂电耗/汽耗</td>
-                    <td><span class="fml-cell">吨锂耗量 = 区间合计电量/汽量 ÷ 区间碳酸锂出库量</span></td>
-                    <td>分子用合计口径；分母为 data_103 碳酸锂仓库出库（质量吨位，不用金属锂折算），与周报「车间产出」口径不同。</td>
+                    <td><span class="fml-cell">吨锂电耗 = 区间合计电量 ÷ 区间碳酸锂仓库出库量<br>吨锂汽耗 = 区间合计汽量 ÷ 区间碳酸锂仓库出库量</span></td>
+                    <td>分子用合计口径；分母为 data_103「碳酸锂仓库出库」按日汇总三班组（质量吨位，不用金属锂折算），与周报「碳酸锂车间产出」口径不同，和微信小程序一致。</td>
                     <td class="fml-loc">utilitiesScr.js</td>
                 </tr>
                 <tr>
@@ -267,8 +267,8 @@
                 <tr>
                     <td class="fml-mod" rowspan="4">生产周报<br><span class="fml-sub">/weekly</span></td>
                     <td>单耗分母</td>
-                    <td><span class="fml-cell">周分母 = Σ 当周「碳酸锂车间产出」</span></td>
-                    <td>周报专用口径（2026/12/03 起）：按日汇总 data_103 三班组车间产出，非仓库出库；与 utilities / unitcost 的出库口径不同，故周报数值会偏高。</td>
+                    <td><span class="fml-cell">周分母 = Σ 当周三班组「碳酸锂车间产出」</span></td>
+                    <td>周报专用口径（2026/12/03 起）：按日汇总 data_103 三班组「碳酸锂车间产出」，非仓库出库；与 utilities / unitcost 的出库口径不同，电耗、汽耗和辅料单耗均使用该分母。</td>
                     <td class="fml-loc">weekly_bp.py<br>LI_OUT_COL</td>
                 </tr>
                 <tr>
@@ -280,7 +280,7 @@
                 <tr>
                     <td>周辅料单耗</td>
                     <td><span class="fml-cell">单耗 = 周消耗(硫酸×1.84、液碱×1.35 折吨) ÷ 周车间产出</span></td>
-                    <td>硫酸钠包装的分母为硫酸钠产量，其余物料除车间产出；除氟剂、碳酸钠直接取量。</td>
+                    <td>周报辅料统一以周车间产出为分母；硫酸×1.84、液碱×1.35 折吨，除氟剂与碳酸钠直接取量。</td>
                     <td class="fml-loc">weekly_bp.py<br>AUX</td>
                 </tr>
                 <tr>

@@ -360,7 +360,12 @@ def me():
 @auth_bp.route('/users')
 def users_page():
     """用户管理页面（管理员）"""
-    return render_template('users.html')
+    # 公式统计会随代码口径调整，禁止浏览器缓存旧 HTML，避免看到错位/过期公式。
+    return render_template('users.html'), 200, {
+        "Cache-Control": "no-store, max-age=0",
+        "Pragma": "no-cache",
+        "Expires": "0",
+    }
 
 
 @auth_bp.get('/api/users')
