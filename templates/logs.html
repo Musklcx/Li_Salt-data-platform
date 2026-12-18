@@ -10,10 +10,10 @@
         * { box-sizing: border-box; }
         body { margin: 0; }
         /* 顶部导航样式（与 data 等页面一致） */
-        .top-nav { display: flex; gap: 2px; margin-bottom: 12px; }
+        .top-nav { display: flex; gap: 2px; flex: none; flex-wrap: wrap; margin-bottom: 12px; }
         .nav-tab {
-            padding: 12px 28px; background: #eee; color: #333;
-            text-decoration: none; font-size: 16px;
+            padding: 11px 26px; background: #eee; color: #333;
+            text-decoration: none; font-size: 15px;
             display: inline-block; cursor: pointer;
         }
         .nav-tab.active { background: #e74c3c; color: #fff; }
@@ -63,11 +63,33 @@
             background: #fff; border: none; font-family: Consolas, monospace;
             white-space: pre-wrap; word-break: break-all;
         }
+        .log-panel .panel-head .clear-btn {
+            background: rgba(255,255,255,.25); color: #fff; border: none;
+            border-radius: 6px; padding: 4px 14px; font-size: 12px; cursor: pointer;
+        }
+        .log-panel .panel-head .clear-btn:hover { background: rgba(255,255,255,.45); }
+        .head-actions { display: flex; gap: 8px; align-items: center; }
+        .cleanup-bar {
+            background: #fff; border: 1px solid #e4e3dd; border-radius: 10px;
+            padding: 12px 16px; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+        .cleanup-bar .ttl { font-weight: 600; color: #205493; }
+        .cleanup-bar .desc { font-size: 12px; color: #6B7280; }
+        .cleanup-bar select {
+            padding: 4px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 12px;
+        }
+        .cleanup-bar .clr-btn {
+            background: #eef1f5; color: #4b5563; border: 1px solid #d8dde5;
+            border-radius: 6px; padding: 6px 16px; font-size: 13px; cursor: pointer;
+        }
+        .cleanup-bar .clr-btn:hover { background: #e2e7ee; }
+        .cleanup-bar .res { font-size: 12px; color: #389e0d; }
         .empty-tip { padding: 30px; text-align: center; color: #9ca3af; }
     </style>
 </head>
 <body>
-<div style="padding:16px;">
+<div style="padding:12px 16px;">
     <!-- 顶部导航 -->
     <div class="top-nav">
         <div class="nav-tab nav-dropdown">
@@ -104,12 +126,12 @@
         </div>
         <a href="/download" class="nav-tab">下载专区</a>
 
-        <div class="nav-tab nav-dropdown">
+        <div class="nav-tab nav-dropdown active">
             系统管理 <span style="font-size:12px;">▼</span>
             <div class="nav-dropdown-menu">
                 <a href="/users">用户管理</a>
                 <a href="/docs">接口文档</a>
-                <a href="/logs">运行日志</a>
+                <a href="/logs" class="on">运行日志</a>
             </div>
         </div>
     </div>
@@ -144,11 +166,53 @@
         </div>
     </div>
 
+    <!-- 日志清理工具条 -->
+    <div class="cleanup-bar">
+        <span class="ttl">日志清理</span>
+        <span class="desc">清理超过保留期的历史日志，当前正在使用的日志不受影响</span>
+        <label class="desc">保留
+            <select id="cleanupDays">
+                <option value="7">7 天</option>
+                <option value="15">15 天</option>
+                <option value="30" selected>30 天</option>
+                <option value="60">60 天</option>
+                <option value="90">90 天</option>
+            </select>
+        </label>
+        <button class="clr-btn" id="btnCleanup">清理过期日志</button>
+        <span class="res" id="cleanupResult"></span>
+    </div>
+
+    <!-- 备份与维护日志 -->
+    <div class="log-panel">
+        <div class="panel-head">
+            <span>数据库备份（logs/backup.log）</span>
+            <div class="head-actions">
+                <button class="clear-btn" data-clear="backup">清空</button>
+                <button class="refresh-btn" id="refreshBackup">刷新</button>
+            </div>
+        </div>
+        <pre id="backupLog"><div class="empty-tip">加载中…</div></pre>
+    </div>
+    <div class="log-panel">
+        <div class="panel-head">
+            <span>日志维护（logs/maintenance.log）</span>
+            <div class="head-actions">
+                <button class="clear-btn" data-clear="maintenance">清空</button>
+                <button class="refresh-btn" id="refreshMaintenance">刷新</button>
+            </div>
+        </div>
+        <pre id="maintenanceLog"><div class="empty-tip">加载中…</div></pre>
+    </div>
+
     <!-- NAS 化验数据更新日志 -->
     <div class="log-panel">
         <div class="panel-head">
             <span>NAS 化验数据更新（logs/nas_sync.log）</span>
-            <button class="refresh-btn" id="refreshNas">刷新</button>
+            <div class="head-actions">
+                <button class="clear-btn" data-clear="nas">清空</button>
+                <button class="refresh-btn" id="refreshNas">刷新</button>
+            </div>
         </div>
         <pre id="nasLog"><div class="empty-tip">加载中…</div></pre>
     </div>
@@ -157,7 +221,10 @@
     <div class="log-panel">
         <div class="panel-head">
             <span>请求日志（logs/app.log）</span>
-            <button class="refresh-btn" id="refreshAccess">刷新</button>
+            <div class="head-actions">
+                <button class="clear-btn" data-clear="access">清空</button>
+                <button class="refresh-btn" id="refreshAccess">刷新</button>
+            </div>
         </div>
         <pre id="accessLog"><div class="empty-tip">加载中…</div></pre>
     </div>
@@ -166,7 +233,10 @@
     <div class="log-panel">
         <div class="panel-head">
             <span>错误日志（logs/error.log）</span>
-            <button class="refresh-btn" id="refreshError">刷新</button>
+            <div class="head-actions">
+                <button class="clear-btn" data-clear="error">清空</button>
+                <button class="refresh-btn" id="refreshError">刷新</button>
+            </div>
         </div>
         <pre id="errorLog"><div class="empty-tip">加载中…</div></pre>
     </div>
@@ -217,6 +287,16 @@
 
     async function loadLogs() {
         try {
+            var b = await request.get('/api/logs/backup?limit=100');
+            var bl = document.getElementById('backupLog');
+            bl.innerHTML = b.lines.length ? esc(b.lines.join('\n')) : '<div class="empty-tip">暂无备份日志</div>';
+        } catch (e) { document.getElementById('backupLog').textContent = '加载失败：' + e.message; }
+        try {
+            var m = await request.get('/api/logs/maintenance?limit=100');
+            var ml = document.getElementById('maintenanceLog');
+            ml.innerHTML = m.lines.length ? esc(m.lines.join('\n')) : '<div class="empty-tip">暂无维护日志</div>';
+        } catch (e) { document.getElementById('maintenanceLog').textContent = '加载失败：' + e.message; }
+        try {
             var n = await request.get('/api/logs/nas?limit=100');
             var nl = document.getElementById('nasLog');
             nl.innerHTML = n.lines.length ? esc(n.lines.join('\n')) : '<div class="empty-tip">暂无 NAS 更新日志</div>';
@@ -233,9 +313,36 @@
         } catch (e) { document.getElementById('errorLog').textContent = '加载失败：' + e.message; }
     }
 
+    document.getElementById('refreshBackup').addEventListener('click', loadLogs);
+    document.getElementById('refreshMaintenance').addEventListener('click', loadLogs);
     document.getElementById('refreshNas').addEventListener('click', loadLogs);
     document.getElementById('refreshAccess').addEventListener('click', loadLogs);
     document.getElementById('refreshError').addEventListener('click', loadLogs);
+
+    // 清空单个日志（带二次确认）
+    document.querySelectorAll('[data-clear]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+            var key = btn.getAttribute('data-clear');
+            if (!window.confirm('确定清空该日志吗？\n将清空当前内容并删除其历史轮转文件，此操作不可恢复。\n清空后新的记录仍会继续写入。')) return;
+            try {
+                var r = await request.post('/api/logs/clear', { key: key });
+                window.alert('已清空：' + r.active + '\n删除历史轮转文件 ' + r.removed_rotated.length + ' 个');
+                loadLogs();
+            } catch (e) { window.alert('清空失败：' + e.message); }
+        });
+    });
+
+    // 清理过期日志（带二次确认）
+    document.getElementById('btnCleanup').addEventListener('click', async function () {
+        var days = parseInt(document.getElementById('cleanupDays').value, 10) || 30;
+        if (!window.confirm('确定清理超过 ' + days + ' 天的历史日志吗？\n当前正在使用的日志不会被删除。')) return;
+        try {
+            var r = await request.post('/api/logs/cleanup', { keep_days: days });
+            document.getElementById('cleanupResult').textContent = '已删除 ' + r.count + ' 个过期文件';
+            loadLogs();
+        } catch (e) { window.alert('清理失败：' + e.message); }
+    });
+
     loadHealth();
     loadLogs();
     // 每 15 秒自动刷新

@@ -25,6 +25,8 @@ os.makedirs(LOG_DIR, exist_ok=True)
 APP_LOG = os.path.join(LOG_DIR, 'app.log')       # 访问日志（轮转后 app.log.2026-10-09）
 ERROR_LOG = os.path.join(LOG_DIR, 'error.log')   # 错误日志
 NAS_LOG = os.path.join(LOG_DIR, 'nas_sync.log')  # NAS 化验数据每日更新日志
+BACKUP_LOG = os.path.join(LOG_DIR, 'backup.log')  # 数据库备份日志
+MAINTENANCE_LOG = os.path.join(LOG_DIR, 'maintenance.log')  # 日志清理维护记录
 
 # 运行统计（内存态）：今日请求数、启动时间
 _STATS = {

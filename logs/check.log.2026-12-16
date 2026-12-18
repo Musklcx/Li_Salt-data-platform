@@ -1,0 +1,853 @@
+2026-10-12 15:53:52,767 [INFO] 已生成：C:\Users\Administrator\Desktop\数据核对_10-11.txt
+2026-10-12 15:53:52,767 [INFO] 已生成：C:\Users\Administrator\Desktop\数据核对_10-11.png
+2026-10-12 15:55:00,089 [INFO] 已生成：C:/Users/Administrator/Desktop\数据核对_10-11.png
+2026-10-12 16:04:11,369 [INFO] Serving on http://0.0.0.0:5000
+2026-10-12 16:13:08,587 [INFO] 已生成：C:/Users/Administrator/Desktop\数据核对_10-11.png
+2026-10-12 16:13:10,632 [INFO] Serving on http://0.0.0.0:5000
+2026-10-12 16:15:04,707 [INFO] 已生成：C:/Users/Administrator/Desktop\数据核对_10-11.png
+2026-10-12 16:15:16,601 [INFO] 已生成：C:/Users/Administrator/Desktop\数据核对_10-11.png
+2026-10-12 16:15:46,017 [INFO] 已生成：C:/Users/Administrator/Desktop\数据核对_10-11.png
+2026-10-12 16:18:03,072 [INFO] 已生成：C:/Users/Administrator/Desktop\数据核对_10-11.png
+2026-10-12 16:18:31,534 [INFO] Serving on http://0.0.0.0:5000
+2026-10-12 16:24:03,631 [INFO] Serving on http://0.0.0.0:5000
+2026-10-13 07:55:54,332 [INFO] Serving on http://0.0.0.0:5000
+2026-10-14 15:14:39,602 [INFO] Serving on http://0.0.0.0:5000
+2026-10-14 15:15:29,772 [INFO] Serving on http://0.0.0.0:5000
+2026-10-14 15:16:30,023 [INFO] Serving on http://0.0.0.0:5000
+2026-10-14 15:37:46,853 [INFO] Serving on http://0.0.0.0:5000
+2026-10-14 15:42:28,751 [INFO] Serving on http://0.0.0.0:5000
+2026-10-14 16:12:24,282 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 08:00:23,751 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 08:24:07,945 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 10:09:53,785 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 10:51:45,737 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 13:50:29,706 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 17:17:10,250 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 17:26:32,111 [INFO] Serving on http://0.0.0.0:5000
+2026-10-15 17:31:44,918 [INFO] Serving on http://0.0.0.0:5000
+2026-10-16 07:55:52,917 [INFO] Serving on http://0.0.0.0:5000
+2026-10-16 08:29:10,877 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 07:53:20,240 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 11:25:56,020 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 11:49:43,640 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 14:11:05,888 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 14:26:09,368 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 14:26:34,954 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 16:33:15,282 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 16:45:46,609 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 17:03:35,933 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 17:11:22,268 [INFO] Serving on http://0.0.0.0:5000
+2026-10-17 17:15:38,058 [INFO] Serving on http://0.0.0.0:5000
+2026-10-19 07:50:49,007 [INFO] Serving on http://0.0.0.0:5000
+2026-10-19 14:15:29,803 [INFO] Serving on http://0.0.0.0:5000
+2026-10-19 15:31:42,932 [INFO] Serving on http://0.0.0.0:5000
+2026-10-20 07:57:29,047 [INFO] Serving on http://0.0.0.0:5000
+2026-10-21 07:50:44,988 [INFO] Serving on http://0.0.0.0:5000
+2026-10-22 13:28:10,504 [INFO] Serving on http://0.0.0.0:5000
+2026-10-23 07:52:09,409 [INFO] Serving on http://0.0.0.0:5000
+2026-10-25 07:50:01,835 [INFO] Serving on http://0.0.0.0:5000
+2026-10-25 10:46:59,425 [INFO] Serving on http://0.0.0.0:5000
+2026-10-25 11:03:42,231 [INFO] Serving on http://0.0.0.0:5000
+2026-10-25 16:56:29,636 [INFO] Serving on http://0.0.0.0:5000
+2026-10-26 07:41:17,965 [INFO] Serving on http://0.0.0.0:5000
+2026-10-26 17:28:16,362 [INFO] 已生成：C:/Users/Administrator/Desktop\数据核对_10-25.png
+2026-10-26 17:28:28,183 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-10-26 17:28:28,183 [INFO] Press CTRL+C to quit
+2026-10-26 17:28:53,212 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-10-26 17:28:53,212 [INFO] Press CTRL+C to quit
+2026-10-26 17:29:12,004 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-10-26 17:29:12,005 [INFO] Press CTRL+C to quit
+2026-10-26 17:29:43,121 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 07:45:28,118 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 07:54:05,774 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 07:56:18,777 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 07:58:07,830 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 08:30:06,749 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 09:41:02,072 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 11:31:52,095 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 11:41:28,021 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 11:48:59,813 [INFO] Serving on http://0.0.0.0:5000
+2026-10-27 11:55:15,273 [INFO] Serving on http://0.0.0.0:5000
+2026-10-28 07:00:18,917 [INFO] Serving on http://0.0.0.0:5000
+2026-10-28 08:02:14,060 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 07:00:21,921 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 10:05:40,195 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 10:25:39,872 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 11:10:23,216 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 11:57:54,377 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 13:56:18,094 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 14:49:29,180 [INFO] Serving on http://0.0.0.0:5000
+2026-10-29 16:19:44,083 [INFO] Serving on http://0.0.0.0:5000
+2026-10-30 07:00:19,666 [INFO] Serving on http://0.0.0.0:5000
+2026-10-30 13:26:50,069 [INFO] Serving on http://0.0.0.0:5000
+2026-10-31 07:00:18,759 [INFO] Serving on http://0.0.0.0:5000
+2026-11-01 07:00:22,939 [INFO] Serving on http://0.0.0.0:5000
+2026-11-01 17:01:24,945 [ERROR] Exception on /api/state [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 268, in api_state
+    bal = aggregate_balance(db, month)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 182, in aggregate_balance
+    w_vol = float(row['投入气浮量白'] or 0)
+                  ~~~^^^^^^^^^^^^^^^^^^
+IndexError: No item with that key
+2026-11-01 17:01:29,958 [ERROR] Exception on /api/state [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 268, in api_state
+    bal = aggregate_balance(db, month)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 182, in aggregate_balance
+    w_vol = float(row['投入气浮量白'] or 0)
+                  ~~~^^^^^^^^^^^^^^^^^^
+IndexError: No item with that key
+2026-11-01 17:01:34,245 [ERROR] Exception on /api/state [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 268, in api_state
+    bal = aggregate_balance(db, month)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 182, in aggregate_balance
+    w_vol = float(row['投入气浮量白'] or 0)
+                  ~~~^^^^^^^^^^^^^^^^^^
+IndexError: No item with that key
+2026-11-01 17:01:47,583 [ERROR] Exception on /api/state [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 268, in api_state
+    bal = aggregate_balance(db, month)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 182, in aggregate_balance
+    w_vol = float(row['投入气浮量白'] or 0)
+                  ~~~^^^^^^^^^^^^^^^^^^
+IndexError: No item with that key
+2026-11-01 17:13:56,064 [ERROR] Exception on /api/state [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 268, in api_state
+    bal = aggregate_balance(db, month)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\inventory_bp.py", line 182, in aggregate_balance
+    w_vol = float(row['投入气浮量白'] or 0)
+                  ~~~^^^^^^^^^^^^^^^^^^
+IndexError: No item with that key
+2026-11-01 17:20:04,716 [INFO] Serving on http://0.0.0.0:5000
+2026-11-01 17:24:14,027 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5011
+2026-11-01 17:24:14,027 [INFO] Press CTRL+C to quit
+2026-11-01 17:24:16,564 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:16] "GET /unitcost HTTP/1.1" 200 -
+2026-11-01 17:24:24,974 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5011
+2026-11-01 17:24:24,974 [INFO] Press CTRL+C to quit
+2026-11-01 17:24:30,588 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:30] "GET /unitcost HTTP/1.1" 200 -
+2026-11-01 17:24:31,136 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /unitcost HTTP/1.1" 200 -
+2026-11-01 17:24:31,151 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-11-01 17:24:31,151 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-11-01 17:24:31,153 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-11-01 17:24:31,154 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-11-01 17:24:31,155 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-11-01 17:24:31,161 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/css/ui-unify.css HTTP/1.1" 200 -
+2026-11-01 17:24:31,164 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-11-01 17:24:31,165 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-11-01 17:24:31,169 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-11-01 17:24:31,180 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-11-01 17:24:31,181 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/js02/unitcostScr.js HTTP/1.1" 200 -
+2026-11-01 17:24:31,183 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-11-01 17:24:31,280 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /api/me HTTP/1.1" 401 -
+2026-11-01 17:24:31,310 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /api/unitcost/all HTTP/1.1" 200 -
+2026-11-01 17:24:31,313 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:31] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-01 17:24:56,513 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /unitcost HTTP/1.1" 200 -
+2026-11-01 17:24:56,529 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-11-01 17:24:56,530 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-11-01 17:24:56,530 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-11-01 17:24:56,531 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-11-01 17:24:56,534 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-11-01 17:24:56,540 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/css/ui-unify.css HTTP/1.1" 200 -
+2026-11-01 17:24:56,542 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-11-01 17:24:56,544 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-11-01 17:24:56,545 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-11-01 17:24:56,555 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-11-01 17:24:56,556 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/js02/unitcostScr.js HTTP/1.1" 200 -
+2026-11-01 17:24:56,560 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-11-01 17:24:56,668 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /api/me HTTP/1.1" 401 -
+2026-11-01 17:24:56,671 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-01 17:24:56,689 [INFO] 127.0.0.1 - - [01/Nov/2026 17:24:56] "GET /api/unitcost/all HTTP/1.1" 200 -
+2026-11-01 17:27:10,652 [INFO] Serving on http://0.0.0.0:5000
+2026-11-02 07:00:22,618 [INFO] Serving on http://0.0.0.0:5000
+2026-11-02 10:59:12,452 [INFO] Serving on http://0.0.0.0:5000
+2026-11-02 11:13:38,035 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5012
+2026-11-02 11:13:38,035 [INFO] Press CTRL+C to quit
+2026-11-02 11:13:44,106 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /unitcost HTTP/1.1" 200 -
+2026-11-02 11:13:44,817 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /unitcost HTTP/1.1" 200 -
+2026-11-02 11:13:44,834 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-11-02 11:13:44,834 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-11-02 11:13:44,835 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-11-02 11:13:44,835 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-11-02 11:13:44,837 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-11-02 11:13:44,841 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/css/ui-unify.css HTTP/1.1" 200 -
+2026-11-02 11:13:44,842 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-11-02 11:13:44,843 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-11-02 11:13:44,850 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-11-02 11:13:44,853 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-11-02 11:13:44,857 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/js02/unitcostScr.js HTTP/1.1" 200 -
+2026-11-02 11:13:44,860 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-11-02 11:13:44,965 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /api/me HTTP/1.1" 401 -
+2026-11-02 11:13:44,980 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /api/unitcost/all HTTP/1.1" 200 -
+2026-11-02 11:13:44,983 [INFO] 127.0.0.1 - - [02/Nov/2026 11:13:44] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-02 11:14:17,953 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /unitcost HTTP/1.1" 200 -
+2026-11-02 11:14:17,971 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-11-02 11:14:17,972 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-11-02 11:14:17,972 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-11-02 11:14:17,973 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-11-02 11:14:17,974 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-11-02 11:14:17,975 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/css/ui-unify.css HTTP/1.1" 200 -
+2026-11-02 11:14:17,982 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-11-02 11:14:17,987 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-11-02 11:14:17,988 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-11-02 11:14:17,991 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-11-02 11:14:17,998 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/js02/unitcostScr.js HTTP/1.1" 200 -
+2026-11-02 11:14:17,999 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:17] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-11-02 11:14:18,106 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:18] "GET /api/me HTTP/1.1" 401 -
+2026-11-02 11:14:18,112 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:18] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-02 11:14:18,122 [INFO] 127.0.0.1 - - [02/Nov/2026 11:14:18] "GET /api/unitcost/all HTTP/1.1" 200 -
+2026-11-02 11:20:56,879 [INFO] Serving on http://0.0.0.0:5000
+2026-11-02 12:04:30,169 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5013
+2026-11-02 12:04:30,169 [INFO] Press CTRL+C to quit
+2026-11-02 12:04:48,727 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /utilities HTTP/1.1" 200 -
+2026-11-02 12:04:48,739 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-11-02 12:04:48,740 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-11-02 12:04:48,740 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-11-02 12:04:48,741 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-11-02 12:04:48,741 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-11-02 12:04:48,744 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/css/ui-unify.css HTTP/1.1" 200 -
+2026-11-02 12:04:48,746 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-11-02 12:04:48,748 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-11-02 12:04:48,750 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-11-02 12:04:48,756 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-11-02 12:04:48,764 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/js02/utilitiesScr.js HTTP/1.1" 200 -
+2026-11-02 12:04:48,764 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-11-02 12:04:48,830 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /api/me HTTP/1.1" 401 -
+2026-11-02 12:04:48,844 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-02 12:04:48,852 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:48] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-11-02 12:04:49,706 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /unitcost HTTP/1.1" 200 -
+2026-11-02 12:04:49,722 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-11-02 12:04:49,722 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-11-02 12:04:49,725 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-11-02 12:04:49,726 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-11-02 12:04:49,732 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-11-02 12:04:49,732 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/css/ui-unify.css HTTP/1.1" 200 -
+2026-11-02 12:04:49,734 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-11-02 12:04:49,736 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-11-02 12:04:49,737 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-11-02 12:04:49,751 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-11-02 12:04:49,751 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/js02/unitcostScr.js HTTP/1.1" 200 -
+2026-11-02 12:04:49,752 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-11-02 12:04:49,847 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /api/me HTTP/1.1" 401 -
+2026-11-02 12:04:49,850 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-02 12:04:49,861 [INFO] 127.0.0.1 - - [02/Nov/2026 12:04:49] "GET /api/unitcost/all HTTP/1.1" 200 -
+2026-11-02 12:18:05,997 [INFO] Serving on http://0.0.0.0:5000
+2026-11-02 15:29:39,919 [INFO] Serving on http://0.0.0.0:5000
+2026-11-03 07:00:19,555 [INFO] Serving on http://0.0.0.0:5000
+2026-11-03 10:17:37,244 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5014
+2026-11-03 10:17:37,245 [INFO] Press CTRL+C to quit
+2026-11-03 10:17:43,387 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:43] "GET /utilities HTTP/1.1" 200 -
+2026-11-03 10:17:44,068 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /utilities HTTP/1.1" 200 -
+2026-11-03 10:17:44,082 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-11-03 10:17:44,083 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-11-03 10:17:44,083 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-11-03 10:17:44,085 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-11-03 10:17:44,086 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-11-03 10:17:44,090 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/css/ui-unify.css HTTP/1.1" 200 -
+2026-11-03 10:17:44,091 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-11-03 10:17:44,091 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-11-03 10:17:44,096 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-11-03 10:17:44,098 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-11-03 10:17:44,103 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/js02/utilitiesScr.js HTTP/1.1" 200 -
+2026-11-03 10:17:44,103 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-11-03 10:17:44,175 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /api/me HTTP/1.1" 401 -
+2026-11-03 10:17:44,184 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-03 10:17:44,217 [INFO] 127.0.0.1 - - [03/Nov/2026 10:17:44] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-11-03 10:21:39,205 [INFO] Serving on http://0.0.0.0:5000
+2026-11-03 11:44:48,810 [INFO] Serving on http://0.0.0.0:5000
+2026-11-03 13:52:46,232 [INFO] Serving on http://0.0.0.0:5000
+2026-11-03 14:09:21,257 [INFO] Serving on http://0.0.0.0:5000
+2026-11-04 07:00:21,317 [INFO] Serving on http://0.0.0.0:5000
+2026-11-04 14:02:12,647 [INFO] Serving on http://0.0.0.0:5000
+2026-11-05 07:00:22,263 [INFO] Serving on http://0.0.0.0:5000
+2026-11-06 07:00:22,425 [INFO] Serving on http://0.0.0.0:5000
+2026-11-06 09:51:56,954 [INFO] Serving on http://0.0.0.0:5000
+2026-11-06 10:28:26,119 [INFO] Serving on http://0.0.0.0:5000
+2026-11-06 11:45:15,769 [INFO] Serving on http://0.0.0.0:5000
+2026-11-06 11:45:33,493 [INFO] Serving on http://0.0.0.0:5000
+2026-11-06 16:44:41,532 [INFO] Serving on http://0.0.0.0:5000
+2026-11-07 07:00:21,846 [INFO] Serving on http://0.0.0.0:5000
+2026-11-08 07:00:18,664 [INFO] Serving on http://0.0.0.0:5000
+2026-11-09 07:00:21,624 [INFO] Serving on http://0.0.0.0:5000
+2026-11-09 15:32:43,568 [INFO] Serving on http://0.0.0.0:5000
+2026-11-10 07:00:20,841 [INFO] Serving on http://0.0.0.0:5000
+2026-11-10 17:26:13,866 [INFO] Serving on http://0.0.0.0:5000
+2026-11-11 07:00:21,814 [INFO] Serving on http://0.0.0.0:5000
+2026-11-12 07:00:21,940 [INFO] Serving on http://0.0.0.0:5000
+2026-11-12 12:04:23,480 [INFO] Serving on http://0.0.0.0:5000
+2026-11-13 07:00:19,470 [INFO] Serving on http://0.0.0.0:5000
+2026-11-15 08:10:51,689 [INFO] Serving on http://0.0.0.0:5000
+2026-11-16 07:00:19,628 [INFO] Serving on http://0.0.0.0:5000
+2026-11-16 17:16:51,689 [INFO] Serving on http://0.0.0.0:5000
+2026-11-17 07:00:19,126 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 07:00:20,882 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 11:16:38,213 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 11:28:29,968 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 11:44:10,631 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 11:58:27,368 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 12:02:38,505 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 16:19:22,134 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 16:47:18,231 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 16:48:35,718 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 16:53:34,997 [INFO] Serving on http://0.0.0.0:5000
+2026-11-18 17:17:13,057 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 07:00:22,370 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 10:27:37,297 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 10:34:00,692 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 10:42:33,578 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 10:47:40,700 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 10:49:30,247 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 10:51:32,942 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 10:56:36,531 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 11:02:42,113 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 11:03:20,936 [ERROR] Exception on /att/staff [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\attendance\views_staff.py", line 111, in staff
+    return render_template('att_staff.html', page=calc.staff_payload(), groups=GROUPS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\MyWork\Flask\Workweb\workweb\templates\att_staff.html", line 123, in template
+    @click="toggleLock">{{ unlocked ? '🔒 锁定' : '🔓 解锁编辑' }}</el-button>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: unexpected char '?' at 4198
+2026-11-19 11:04:12,052 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 11:09:29,858 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 11:28:53,872 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 14:52:26,963 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 15:16:13,774 [ERROR] Exception on /data [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\data_bp.py", line 76, in page_data
+    return render_template("data.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\MyWork\Flask\Workweb\workweb\templates\data.html", line 15, in template
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css')?v=20261119 }}">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: unexpected char '?' at 782
+2026-11-19 15:16:28,736 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 15:16:38,821 [ERROR] Exception on /data [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\data_bp.py", line 76, in page_data
+    return render_template("data.html")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\MyWork\Flask\Workweb\workweb\templates\data.html", line 15, in template
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css')?v=20261119 }}">
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.TemplateSyntaxError: unexpected char '?' at 782
+2026-11-19 15:17:39,293 [INFO] Serving on http://0.0.0.0:5000
+2026-11-19 15:27:16,341 [INFO] Serving on http://0.0.0.0:5000
+2026-11-20 07:00:18,741 [INFO] Serving on http://0.0.0.0:5000
+2026-11-21 07:00:21,735 [INFO] Serving on http://0.0.0.0:5000
+2026-11-22 07:00:19,859 [INFO] Serving on http://0.0.0.0:5000
+2026-11-23 07:00:19,135 [INFO] Serving on http://0.0.0.0:5000
+2026-11-24 07:00:19,872 [INFO] Serving on http://0.0.0.0:5000
+2026-11-24 17:23:49,539 [INFO] Serving on http://0.0.0.0:5000
+2026-11-25 07:00:22,601 [INFO] Serving on http://0.0.0.0:5000
+2026-11-25 08:46:55,115 [INFO] Serving on http://0.0.0.0:5000
+2026-11-25 16:59:16,489 [INFO] Serving on http://0.0.0.0:5000
+2026-11-26 07:00:20,686 [INFO] Serving on http://0.0.0.0:5000
+2026-11-27 07:00:19,515 [INFO] Serving on http://0.0.0.0:5000
+2026-11-27 09:11:55,197 [INFO] Serving on http://0.0.0.0:5000
+2026-11-27 09:20:13,162 [INFO] Serving on http://0.0.0.0:5000
+2026-11-27 09:25:12,917 [INFO] Serving on http://0.0.0.0:5000
+2026-11-27 17:27:40,015 [INFO] Serving on http://0.0.0.0:5000
+2026-11-28 07:00:21,686 [INFO] Serving on http://0.0.0.0:5000
+2026-11-29 07:00:19,518 [INFO] Serving on http://0.0.0.0:5000
+2026-11-30 07:00:19,465 [INFO] Serving on http://0.0.0.0:5000
+2026-12-01 07:00:22,043 [INFO] Serving on http://0.0.0.0:5000
+2026-12-01 09:10:29,717 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 07:00:19,633 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 09:39:38,440 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 09:42:43,781 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 09:49:14,934 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 09:58:08,948 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 10:00:53,776 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 14:09:00,810 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 14:10:18,360 [ERROR] Exception on /api/export/output [GET]
+Traceback (most recent call last):
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\data_bp.py", line 231, in api_export_output
+    ws.title = key
+    ^^^^^^^^
+  File "D:\MyWork\Flask\Workweb\workweb\.venv\Lib\site-packages\openpyxl\workbook\child.py", line 93, in title
+    raise ValueError(msg)
+ValueError: Invalid character / found in sheet title
+2026-12-02 14:11:34,631 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 14:20:50,005 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 14:46:14,409 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 14:49:27,183 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 15:06:58,085 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 15:34:23,549 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 15:43:10,270 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 15:51:15,955 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 15:57:35,740 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 15:58:26,253 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 16:01:58,842 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 16:14:06,829 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 17:26:57,896 [INFO] Serving on http://0.0.0.0:5000
+2026-12-02 17:29:00,870 [INFO] Serving on http://0.0.0.0:5000
+2026-12-03 08:06:02,921 [INFO] Serving on http://0.0.0.0:5000
+2026-12-03 08:07:18,097 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-03 08:07:18,097 [INFO] Press CTRL+C to quit
+2026-12-03 08:07:20,498 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:20] "GET /utilities HTTP/1.1" 200 -
+2026-12-03 08:07:36,007 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /utilities?metric=steam HTTP/1.1" 200 -
+2026-12-03 08:07:36,020 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-03 08:07:36,020 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-03 08:07:36,021 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-03 08:07:36,021 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-03 08:07:36,023 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-03 08:07:36,025 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-03 08:07:36,028 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-03 08:07:36,029 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-03 08:07:36,032 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-03 08:07:36,035 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-03 08:07:36,038 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/js02/utilitiesScr.js?v=20261203a HTTP/1.1" 200 -
+2026-12-03 08:07:36,039 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-03 08:07:36,114 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 08:07:36,134 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /api/me HTTP/1.1" 200 -
+2026-12-03 08:07:36,142 [INFO] 127.0.0.1 - - [03/Dec/2026 08:07:36] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-12-03 08:08:40,201 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-03 08:08:40,201 [INFO] Press CTRL+C to quit
+2026-12-03 08:08:42,668 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:42] "GET /_test_cond HTTP/1.1" 200 -
+2026-12-03 08:08:47,421 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /_test_cond HTTP/1.1" 200 -
+2026-12-03 08:08:47,471 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /utilities?metric=steam HTTP/1.1" 200 -
+2026-12-03 08:08:47,480 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-03 08:08:47,481 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-03 08:08:47,481 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-03 08:08:47,482 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-03 08:08:47,483 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-03 08:08:47,484 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-03 08:08:47,487 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-03 08:08:47,487 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-03 08:08:47,488 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-03 08:08:47,491 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-03 08:08:47,496 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/js02/utilitiesScr.js?v=20261203a HTTP/1.1" 200 -
+2026-12-03 08:08:47,497 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-03 08:08:47,583 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /api/me HTTP/1.1" 200 -
+2026-12-03 08:08:47,605 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 08:08:47,637 [INFO] 127.0.0.1 - - [03/Dec/2026 08:08:47] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-12-03 14:12:58,367 [INFO] Serving on http://0.0.0.0:5000
+2026-12-03 14:13:29,711 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-03 14:13:29,711 [INFO] Press CTRL+C to quit
+2026-12-03 14:13:34,429 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /_test_water HTTP/1.1" 200 -
+2026-12-03 14:13:34,862 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /_test_water HTTP/1.1" 200 -
+2026-12-03 14:13:34,935 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /utilities?metric=water HTTP/1.1" 200 -
+2026-12-03 14:13:34,944 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-03 14:13:34,945 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-03 14:13:34,945 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-03 14:13:34,945 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-03 14:13:34,947 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-03 14:13:34,949 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-03 14:13:34,951 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-03 14:13:34,953 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-03 14:13:34,954 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-03 14:13:34,958 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/js02/utilitiesScr.js?v=20261203b HTTP/1.1" 200 -
+2026-12-03 14:13:34,958 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-03 14:13:34,964 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:34] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-03 14:13:35,029 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:35] "GET /api/me HTTP/1.1" 200 -
+2026-12-03 14:13:35,035 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:35] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 14:13:35,053 [INFO] 127.0.0.1 - - [03/Dec/2026 14:13:35] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-12-03 16:03:57,829 [INFO] Serving on http://0.0.0.0:5000
+2026-12-03 16:04:26,351 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-03 16:04:26,352 [INFO] Press CTRL+C to quit
+2026-12-03 16:04:29,708 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:29] "GET /_test_weekly HTTP/1.1" 200 -
+2026-12-03 16:04:30,255 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /_test_weekly HTTP/1.1" 200 -
+2026-12-03 16:04:30,309 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /weekly HTTP/1.1" 200 -
+2026-12-03 16:04:30,320 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-03 16:04:30,322 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-03 16:04:30,323 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-03 16:04:30,324 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-03 16:04:30,326 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-03 16:04:30,327 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-03 16:04:30,328 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /static/js02/weeklyScr.js?v=20261203a HTTP/1.1" 200 -
+2026-12-03 16:04:30,412 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /api/weekly/all?start=2026/01/01&end=2026/12/31 HTTP/1.1" 200 -
+2026-12-03 16:04:30,463 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 16:04:30,514 [INFO] 127.0.0.1 - - [03/Dec/2026 16:04:30] "GET /api/weekly/all?start=2026/01/01&end=2026/12/31 HTTP/1.1" 200 -
+2026-12-03 16:26:57,207 [INFO] Serving on http://0.0.0.0:5000
+2026-12-03 16:27:21,557 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-03 16:27:21,557 [INFO] Press CTRL+C to quit
+2026-12-03 16:27:25,078 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /_test_steam HTTP/1.1" 200 -
+2026-12-03 16:27:25,599 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /_test_steam HTTP/1.1" 200 -
+2026-12-03 16:27:25,656 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /utilities?metric=steam HTTP/1.1" 200 -
+2026-12-03 16:27:25,666 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-03 16:27:25,666 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-03 16:27:25,666 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-03 16:27:25,667 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-03 16:27:25,671 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-03 16:27:25,672 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-03 16:27:25,673 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-03 16:27:25,675 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-03 16:27:25,675 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-03 16:27:25,680 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-03 16:27:25,683 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/js02/utilitiesScr.js?v=20261203c HTTP/1.1" 200 -
+2026-12-03 16:27:25,686 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-03 16:27:25,775 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 16:27:25,780 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /api/me HTTP/1.1" 200 -
+2026-12-03 16:27:25,802 [INFO] 127.0.0.1 - - [03/Dec/2026 16:27:25] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-12-03 16:35:22,742 [INFO] Serving on http://0.0.0.0:5000
+2026-12-03 16:35:39,013 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-03 16:35:39,013 [INFO] Press CTRL+C to quit
+2026-12-03 16:35:42,798 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:42] "GET /_test_steam HTTP/1.1" 200 -
+2026-12-03 16:35:43,299 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /_test_steam HTTP/1.1" 200 -
+2026-12-03 16:35:43,356 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /utilities?metric=steam HTTP/1.1" 200 -
+2026-12-03 16:35:43,365 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-03 16:35:43,366 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-03 16:35:43,366 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-03 16:35:43,367 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-03 16:35:43,368 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-03 16:35:43,370 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-03 16:35:43,371 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-03 16:35:43,373 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-03 16:35:43,374 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-03 16:35:43,376 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-03 16:35:43,383 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/js02/utilitiesScr.js?v=20261203d HTTP/1.1" 200 -
+2026-12-03 16:35:43,383 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-03 16:35:43,455 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /api/me HTTP/1.1" 200 -
+2026-12-03 16:35:43,461 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-03 16:35:43,494 [INFO] 127.0.0.1 - - [03/Dec/2026 16:35:43] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-12-04 07:00:22,555 [INFO] Serving on http://0.0.0.0:5000
+2026-12-04 16:00:52,956 [INFO] Serving on http://0.0.0.0:5000
+2026-12-04 16:01:24,974 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-04 16:01:24,975 [INFO] Press CTRL+C to quit
+2026-12-04 16:01:30,349 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /_test_water2 HTTP/1.1" 200 -
+2026-12-04 16:01:30,823 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /_test_water2 HTTP/1.1" 200 -
+2026-12-04 16:01:30,879 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /utilities?metric=water HTTP/1.1" 200 -
+2026-12-04 16:01:30,889 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-04 16:01:30,889 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-04 16:01:30,890 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-04 16:01:30,890 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-04 16:01:30,891 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-04 16:01:30,892 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-04 16:01:30,896 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-04 16:01:30,896 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-04 16:01:30,898 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-04 16:01:30,905 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/js02/utilitiesScr.js?v=20261204a HTTP/1.1" 200 -
+2026-12-04 16:01:30,905 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-04 16:01:30,907 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-04 16:01:30,978 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /api/me HTTP/1.1" 200 -
+2026-12-04 16:01:30,985 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:30] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-04 16:01:31,003 [INFO] 127.0.0.1 - - [04/Dec/2026 16:01:31] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-12-04 16:27:21,185 [INFO] Serving on http://0.0.0.0:5000
+2026-12-04 16:27:36,585 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+2026-12-04 16:27:36,586 [INFO] Press CTRL+C to quit
+2026-12-04 16:27:40,724 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:40] "GET /_test_rename HTTP/1.1" 200 -
+2026-12-04 16:27:41,260 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /_test_rename HTTP/1.1" 200 -
+2026-12-04 16:27:41,316 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /utilities?metric=water HTTP/1.1" 200 -
+2026-12-04 16:27:41,325 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-04 16:27:41,325 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-04 16:27:41,326 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-04 16:27:41,327 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-04 16:27:41,327 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-04 16:27:41,330 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-04 16:27:41,331 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-04 16:27:41,331 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-04 16:27:41,334 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-04 16:27:41,337 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/js02/utilitiesScr.js?v=20261204b HTTP/1.1" 200 -
+2026-12-04 16:27:41,338 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-04 16:27:41,341 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-04 16:27:41,415 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-04 16:27:41,426 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /api/me HTTP/1.1" 200 -
+2026-12-04 16:27:41,437 [INFO] 127.0.0.1 - - [04/Dec/2026 16:27:41] "GET /api/utilities/all HTTP/1.1" 200 -
+2026-12-04 16:32:10,640 [INFO] Serving on http://0.0.0.0:5000
+2026-12-04 16:46:31,166 [INFO] Serving on http://0.0.0.0:5000
+2026-12-04 16:47:28,431 [INFO] Serving on http://0.0.0.0:5000
+2026-12-05 07:00:22,028 [INFO] Serving on http://0.0.0.0:5000
+2026-12-05 08:20:35,863 [INFO] Serving on http://0.0.0.0:5000
+2026-12-05 08:22:54,815 [INFO] Serving on http://0.0.0.0:5000
+2026-12-06 07:00:19,082 [INFO] Serving on http://0.0.0.0:5000
+2026-12-07 07:00:19,313 [INFO] Serving on http://0.0.0.0:5000
+2026-12-07 13:49:29,295 [INFO] Serving on http://0.0.0.0:5000
+2026-12-07 14:59:35,382 [INFO] Serving on http://0.0.0.0:5000
+2026-12-07 15:06:22,435 [INFO] Serving on http://0.0.0.0:5000
+2026-12-08 07:00:20,145 [INFO] Serving on http://0.0.0.0:5000
+2026-12-08 11:23:21,520 [INFO] Serving on http://0.0.0.0:5000
+2026-12-09 07:00:19,594 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 07:00:23,632 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 10:48:25,558 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 10:49:15,494 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:01:26,540 [INFO] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5020
+2026-12-10 11:01:26,540 [INFO] Press CTRL+C to quit
+2026-12-10 11:01:34,048 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /assay HTTP/1.1" 200 -
+2026-12-10 11:01:34,061 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:34,062 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-10 11:01:34,064 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-10 11:01:34,065 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-10 11:01:34,067 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-10 11:01:34,067 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-10 11:01:34,071 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:34,071 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:34,072 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-10 11:01:34,080 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-10 11:01:34,081 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-10 11:01:34,097 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /static/js02/assayScr.js?v=20261210c HTTP/1.1" 200 -
+2026-12-10 11:01:34,209 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /api/me HTTP/1.1" 200 -
+2026-12-10 11:01:34,209 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /api/assay/all?start=2026-09-11&end=2026-12-10 HTTP/1.1" 200 -
+2026-12-10 11:01:34,213 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:34] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-10 11:01:43,048 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /assay?period=week&type=bar HTTP/1.1" 200 -
+2026-12-10 11:01:43,064 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:43,067 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-10 11:01:43,069 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-10 11:01:43,070 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-10 11:01:43,070 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-10 11:01:43,080 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:43,081 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:43,082 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-10 11:01:43,089 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-10 11:01:43,090 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/js02/assayScr.js?v=20261210c HTTP/1.1" 200 -
+2026-12-10 11:01:43,102 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-10 11:01:43,102 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-10 11:01:43,185 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /api/me HTTP/1.1" 200 -
+2026-12-10 11:01:43,186 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /api/assay/all?start=2026-09-11&end=2026-12-10 HTTP/1.1" 200 -
+2026-12-10 11:01:43,192 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:43] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-10 11:01:52,608 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /assay?period=month&metric=mag HTTP/1.1" 200 -
+2026-12-10 11:01:52,629 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-10 11:01:52,630 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:52,631 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-10 11:01:52,633 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-10 11:01:52,635 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-10 11:01:52,638 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:52,638 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-10 11:01:52,652 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-10 11:01:52,652 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-10 11:01:52,653 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/js02/assayScr.js?v=20261210c HTTP/1.1" 200 -
+2026-12-10 11:01:52,657 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-10 11:01:52,662 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-10 11:01:52,742 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /api/assay/all?start=2026-09-11&end=2026-12-10 HTTP/1.1" 200 -
+2026-12-10 11:01:52,760 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /api/me HTTP/1.1" 200 -
+2026-12-10 11:01:52,800 [INFO] 127.0.0.1 - - [10/Dec/2026 11:01:52] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-10 11:02:46,233 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /assay?period=month&metric=mag HTTP/1.1" 200 -
+2026-12-10 11:02:46,253 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/lib/echarts/echarts.min.js HTTP/1.1" 200 -
+2026-12-10 11:02:46,255 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/css/homeStyle.css HTTP/1.1" 200 -
+2026-12-10 11:02:46,256 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/css/dataCompar.css HTTP/1.1" 200 -
+2026-12-10 11:02:46,258 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/assets/vendor/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 -
+2026-12-10 11:02:46,261 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/assets/vendor/icofont/icofont.min.css HTTP/1.1" 200 -
+2026-12-10 11:02:46,264 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/css/ui-unify.css?v=20261119 HTTP/1.1" 200 -
+2026-12-10 11:02:46,265 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/assets/vendor/jquery/jquery.min.js HTTP/1.1" 200 -
+2026-12-10 11:02:46,266 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js HTTP/1.1" 200 -
+2026-12-10 11:02:46,283 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/js/request.js HTTP/1.1" 200 -
+2026-12-10 11:02:46,285 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/js02/assayScr.js?v=20261210c HTTP/1.1" 200 -
+2026-12-10 11:02:46,286 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/js/nav_guard.js HTTP/1.1" 200 -
+2026-12-10 11:02:46,290 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /static/js/echarts-theme.js HTTP/1.1" 200 -
+2026-12-10 11:02:46,389 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /api/me HTTP/1.1" 200 -
+2026-12-10 11:02:46,390 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /api/assay/all?start=2026-09-11&end=2026-12-10 HTTP/1.1" 200 -
+2026-12-10 11:02:46,397 [INFO] 127.0.0.1 - - [10/Dec/2026 11:02:46] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-10 11:03:06,094 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:09:55,562 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:13:39,165 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:14:17,747 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:14:37,271 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:15:11,471 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:20:34,799 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:24:02,420 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:27:33,072 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:29:11,046 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:49:08,785 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 11:57:07,969 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 13:37:11,373 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 13:50:26,057 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 14:12:50,359 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 14:40:28,677 [INFO] Serving on http://0.0.0.0:5000
+2026-12-10 16:11:54,653 [INFO] Serving on http://0.0.0.0:5000
+2026-12-11 07:00:19,394 [INFO] Serving on http://0.0.0.0:5000
+2026-12-12 07:00:20,829 [INFO] Serving on http://0.0.0.0:5000
+2026-12-13 07:00:19,043 [INFO] Serving on http://0.0.0.0:5000
+2026-12-14 07:00:19,159 [INFO] Serving on http://0.0.0.0:5000
+2026-12-14 10:38:37,721 [INFO] Serving on http://0.0.0.0:5000
+2026-12-14 10:42:01,061 [INFO] Serving on http://0.0.0.0:5000
+2026-12-14 15:30:51,558 [INFO] Serving on http://0.0.0.0:5000
+2026-12-14 15:37:26,781 [INFO] Serving on http://0.0.0.0:5000
+2026-12-14 15:38:43,535 [INFO] Serving on http://0.0.0.0:5000
+2026-12-14 15:41:55,566 [INFO] Serving on http://0.0.0.0:5000
+2026-12-15 07:00:19,429 [INFO] Serving on http://0.0.0.0:5000
+2026-12-15 13:56:56,910 [INFO] Serving on http://0.0.0.0:5000
+2026-12-15 17:08:44,310 [INFO] Serving on http://0.0.0.0:5000
+2026-12-16 07:00:19,752 [INFO] Serving on http://0.0.0.0:5000
+2026-12-16 17:08:30,478 [INFO] Serving on http://0.0.0.0:5000
+2026-12-16 17:10:40,147 [INFO] Serving on http://0.0.0.0:5000

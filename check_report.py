@@ -18,6 +18,7 @@
 import argparse
 import datetime
 import logging
+from logging.handlers import TimedRotatingFileHandler
 import os
 import re
 import sqlite3
@@ -47,11 +48,14 @@ CHECK_FIELDS = ["碳酸钠仓库出库", "硫酸钠干料", "硫酸钠湿料", "
 # 日志
 LOG_FILE = os.path.join(BASE_DIR, "logs", "check.log")
 os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
+_check_handler = TimedRotatingFileHandler(
+    LOG_FILE, when="midnight", backupCount=30, encoding="utf-8"
+)
+_check_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
 logging.basicConfig(
-    filename=LOG_FILE,
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    encoding="utf-8",
+    handlers=[_check_handler],
 )
 log = logging.getLogger("check_report")
 

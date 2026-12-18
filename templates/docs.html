@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-unify.css') }}?v=20261119">
     <style>
         /* 顶部导航样式（与 data 等页面一致） */
-        .top-nav { display: flex; gap: 2px; margin-bottom: 12px; }
+        .top-nav { display: flex; gap: 2px; flex: none; flex-wrap: wrap; margin-bottom: 12px; }
         .nav-tab {
-            padding: 12px 28px; background: #eee; color: #333;
-            text-decoration: none; font-size: 16px;
+            padding: 11px 26px; background: #eee; color: #333;
+            text-decoration: none; font-size: 15px;
             display: inline-block; cursor: pointer;
         }
         .nav-tab.active { background: #e74c3c; color: #fff; }
@@ -25,7 +25,7 @@
         }
         .nav-dropdown-menu a:hover { background: #666; }
 
-        body { background: #f4f3ee; font-family: "PingFang SC","Microsoft YaHei",sans-serif; }
+        body { background: #f4f3ee; font-family: "PingFang SC","Microsoft YaHei",sans-serif; margin: 0; }
         .page-title { font-size: 20px; font-weight: 600; color: #1A1B1C; margin: 18px 0 14px; }
         .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
         .toolbar input, .toolbar select {
@@ -62,7 +62,7 @@
     </style>
 </head>
 <body>
-<div style="padding:16px;">
+<div style="padding:12px 16px;">
     <!-- 顶部导航 -->
     <div class="top-nav">
         <div class="nav-tab nav-dropdown">
@@ -98,11 +98,11 @@
             </div>
         </div>
         <a href="/download" class="nav-tab">下载专区</a>
-        <div class="nav-tab nav-dropdown">
+        <div class="nav-tab nav-dropdown active">
             系统管理 <span style="font-size:12px;">▼</span>
             <div class="nav-dropdown-menu">
                 <a href="/users">用户管理</a>
-                <a href="/docs">接口文档</a>
+                <a href="/docs" class="on">接口文档</a>
                 <a href="/logs">运行日志</a>
             </div>
         </div>

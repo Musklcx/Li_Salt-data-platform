@@ -43,6 +43,19 @@ app = Flask(__name__)
 
 init_logging(app)  # 请求日志 / 错误日志 / 运行统计（logger.py）
 
+
+@app.after_request
+def _cache_control(resp):
+    """页面/API 不使用旧缓存；静态资源每次重新校验，修改后不必依赖手动改版本号。"""
+    if request.path.startswith('/static'):
+        resp.headers['Cache-Control'] = 'no-cache, max-age=0'
+    elif request.path.startswith('/api/') or resp.mimetype == 'text/html':
+        resp.headers['Cache-Control'] = 'no-store, max-age=0'
+        resp.headers['Pragma'] = 'no-cache'
+        resp.headers['Expires'] = '0'
+    return resp
+
+
 # ---- 登录认证配置（auth 蓝图使用，移植自 login 项目）----
 # JWT_SECRET 由系统环境变量注入；未设置时启动生成随机密钥（安全兜底：重启后所有会话失效，提示固化）
 _js = os.environ.get('JWT_SECRET', '').strip()
