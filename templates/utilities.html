@@ -210,6 +210,9 @@
         table.dt[data-cols="9"] th:first-child,
         table.dt[data-cols="9"] td:first-child { width: 80px; }
         table.dt[data-cols="9"] { min-width: 700px; }
+        table.dt[data-cols="6"] th:first-child,
+        table.dt[data-cols="6"] td:first-child { width: 88px; }
+        table.dt[data-cols="6"] { min-width: 560px; }
         table.dt[data-cols="5"] th:first-child,
         table.dt[data-cols="5"] td:first-child { width: 92px; }
         table.dt[data-cols="5"] { min-width: 500px; }
@@ -232,6 +235,9 @@
             font-variant-numeric: tabular-nums;
         }
         table.dt tfoot td:first-child { text-align: left; color: #6b7280; font-weight: 500; }
+        /* 冷凝水吸底行：合计=黑、平均=紫，颜色区分两类值 */
+        table.dt tfoot td.foot-sum, table.dt tfoot td:first-child .foot-sum { color: #000; }
+        table.dt tfoot td.foot-avg, table.dt tfoot td:first-child .foot-avg { color: #7e57c2; }
         .table-empty td {
             text-align: center !important;
             color: #aab0ba !important;
@@ -332,6 +338,7 @@
             <div class="kpi-label" id="kpiUnitLabel">吨锂电耗</div>
             <div class="kpi-value" id="kpiUnitMainRow"><span id="kpiUnitValue">-</span><small id="kpiUnitSmall">kWh/t</small></div>
             <div class="kpi-value" id="kpiUnitInlineRow" style="display:none; font-size:15.5px;">合计：<span id="kpiSumWater">-</span><small>m³</small>、制水率：<span id="kpiRateWater">-</span><small>%</small></div>
+            <div class="kpi-value" id="kpiUnitCondRow" style="display:none; font-size:15.5px;">汽耗比：<span id="kpiSteamRatio">-</span><small>t/m³</small>、电耗比：<span id="kpiElecRatio">-</span><small>kWh/m³</small></div>
         </div>
     </div>
 
@@ -341,6 +348,7 @@
             <button data-key="elec" class="active">用电</button>
             <button data-key="steam">蒸汽</button>
             <button data-key="water">用水</button>
+            <button data-key="cond">冷凝水</button>
         </div>
         <span class="spacer"></span>
         <div class="right-group">
@@ -397,7 +405,7 @@
 <script src="{{ url_for('static',filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/request.js') }}"></script>
 <script src="{{ url_for('static', filename='js/echarts-theme.js') }}"></script>
-<script src="{{ url_for('static', filename='js02/utilitiesScr.js') }}?v=20261207a"></script>
+<script src="{{ url_for('static', filename='js02/utilitiesScr.js') }}?v=20261219e"></script>
 <script src="{{ url_for('static', filename='js/nav_guard.js') }}"></script>
 </body>
 </html>

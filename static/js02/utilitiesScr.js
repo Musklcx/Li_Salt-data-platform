@@ -28,19 +28,36 @@ const WATER_TOTAL_COLS = ["自来水", "工业水", "工业水表显"];
 /* 日量列：来自 data_103 的当日量（前端显示名「纯水外输」），不是表底读数
    → 不插值、不乘倍率；「表底读数」口径下不展示（没有读数可看）
    注：「工业水消耗」（data_103 日量）2026/12/04 起页面停用，改用 balance「工业水表显」读数差 */
-const DAILY_COLS = new Set(["纯水产出"]);
+const DAILY_COLS = new Set(["纯水产出", "蒸发冷凝水", "蒸发工作时长"]);
 
-/* 蒸发冷凝水：来自 data_103 的当日量（3 班组相加），仅用于蒸汽图派生比值曲线
-   → 比值 = 蒸发冷凝水 ÷ (60t总蒸汽 + 30t总蒸汽) 日用量，量纲不同故走右侧副轴 */
+/* 蒸发冷凝水：来自 data_103 的当日量（3 班组相加），冷凝水 tab 主列 + 派生比值曲线的分母
+   → 汽耗比 = (60t总蒸汽 + 30t总蒸汽) ÷ 蒸发冷凝水，量纲不同故走独立右轴 */
 const COND_COL = "蒸发冷凝水";
 const COND_NAME = "冷凝水汽耗比";       // 图例名
-const COND_AXIS_NAME = "m³/t";        // 右轴单位（冷凝水体积 m³ ÷ 蒸汽量 t）
-const COND_COLOR = "#7e57c2";           // 紫色虚线，与 4 条蒸汽实线区分
+const COND_AXIS_NAME = "t/m³";        // 右轴单位（蒸汽量 t ÷ 冷凝水体积 m³）
+const COND_DIGITS = 4;                  // 汽耗比保留小数位（量级 0.0x）
+const COND_COLOR = "#7e57c2";           // 紫色虚线，与蒸发冷凝水实线区分
 
-/* 蒸发工作时长：data_103 当日量（3 班组相加=当日总工时 h），仅用于蒸汽图第一张的曲线 */
+/* 冷凝水电耗比 = (60t高压1 + 60t高压2 + 30t高压) ÷ 蒸发冷凝水，单位 kWh/m³ */
+const ELEC_RATIO_NAME = "冷凝水电耗比";  // 图例名
+const ELEC_RATIO_AXIS_NAME = "kWh/m³";
+const ELEC_RATIO_COLS = ["60t高压电表1", "60t高压电表2", "30t高压电表"];  // 分子三路高压（用量已乘倍率）
+const ELEC_RATIO_COLOR = "#00838f";      // 青色点划线，与紫虚线/红点线区分
+
+/* 蒸发工作时长：data_103 当日量（3 班组相加=当日总工时 h），冷凝水图派生曲线 */
 const WORK_COL = "蒸发工作时长";
 const WORK_NAME = "蒸发工作时长";       // 图例名
 const WORK_COLOR = "#d9534f";           // 红色点线，与紫色虚线（冷凝水汽耗比）区分
+
+/* 冷凝水 tab 表格里的两列派生比值（仅用量口径）：保留 4 位小数，不参与合计，页脚出「平均」 */
+const ELEC_RATIO_FIELD = "__elecRatio";
+const STEAM_RATIO_FIELD = "__steamRatio";
+const COND_RATIO_COLS = [ELEC_RATIO_FIELD, STEAM_RATIO_FIELD];   // 表格列顺序：电耗比 → 汽耗比
+const RATIO_LABELS = {
+    [ELEC_RATIO_FIELD]: ELEC_RATIO_NAME,
+    [STEAM_RATIO_FIELD]: COND_NAME
+};
+const isRatioField = f => f === ELEC_RATIO_FIELD || f === STEAM_RATIO_FIELD;
 
 /* 吨锂X耗卡片标签（电/汽/水同一算法：区间合计用量 ÷ 区间碳酸锂仓库出库）
    注：用水 tab 的这张卡改为显示「制水率」，见 renderKpiCards */
@@ -70,6 +87,15 @@ const METRICS = {
             { title: "用水趋势 · 自来水/工业水/工业水表显", cols: ["自来水", "工业水", "工业水表显"] },
             { title: "用水趋势 · 纯水外输/纯水表显", cols: ["纯水产出", "纯水表显"] }
         ]
+    },
+    cond: {
+        name: "冷凝水", unit: "m³",
+        cols: ["蒸发冷凝水"],
+        // 拆成两张图：上=电耗比、下=汽耗比；两张都保留蒸发冷凝水（左轴）与蒸发工作时长（右轴）
+        groups: [
+            { title: "冷凝水趋势 · 电耗比", cols: ["蒸发冷凝水"], ratio: "elec" },
+            { title: "冷凝水趋势 · 汽耗比", cols: ["蒸发冷凝水"], ratio: "steam" }
+        ]
     }
 };
 
@@ -96,9 +122,11 @@ const DERIVED_TIP = {
     "车间总蒸汽": "碳酸锂汽 = 车间总蒸汽 − 沸腾床蒸汽",
     "纯水产出": "纯水外输：当日量（data_103 三个班组相加），不是表底读数；对应表底读数见「纯水表显」",
     "纯水表显": "纯水表显：纯水表的表底读数（倍率 ×1），用量 = 读数差；与「纯水外输」当日量口径不同",
-    "工业水表显": "工业水表显：工业水表的表底读数（倍率 ×1），用量 = 读数差（2026/12/04 起替代 data_103「工业水消耗」日量口径）"
+    "工业水表显": "工业水表显：工业水表的表底读数（倍率 ×1），用量 = 读数差（2026/12/04 起替代 data_103「工业水消耗」日量口径）",
+    [ELEC_RATIO_FIELD]: "冷凝水电耗比 = (60t高压1 + 60t高压2 + 30t高压) ÷ 蒸发冷凝水，保留 4 位小数",
+    [STEAM_RATIO_FIELD]: "冷凝水汽耗比 = (60t总汽 + 30t总汽) ÷ 蒸发冷凝水，保留 4 位小数"
 };
-const labelOf = c => LABELS[c] || c;
+const labelOf = c => RATIO_LABELS[c] || LABELS[c] || c;
 const ratioOf = c => RATIO[c] || 1;
 
 let rawAllData = [];
@@ -211,9 +239,9 @@ function weekKey(dstr) {
 function buildView() {
     const sDate = document.getElementById("startDate").value;
     const eDate = document.getElementById("endDate").value;
-    // _waterOnly：只有用水日记录、balance 尚未抄表的日期，只在用水 tab 显示
+    // _waterOnly：只有 data_103 日量记录（纯水/冷凝水）、balance 尚未抄表的日期，在用水/冷凝水 tab 显示
     const pairs = filterByDate(rawAllData, sDate, eDate)
-        .filter(([r]) => currentKey === "water" || !r["_waterOnly"]);
+        .filter(([r]) => currentKey === "water" || currentKey === "cond" || !r["_waterOnly"]);
 
     if (granularity === "day") {
         viewRows = pairs.map(([r, i]) => ({ 日期: r["日期"], _idx: i }));
@@ -221,7 +249,8 @@ function buildView() {
     }
     // 周/月聚合：用量按桶累加；底数取桶内最后一个有效底数
     const cols = METRICS[currentKey].cols.slice();
-    if (currentKey === "steam") cols.push(COND_COL, WORK_COL);   // 蒸汽图要用到冷凝水日量与蒸发工作时长（派生曲线）
+    // 冷凝水图需要聚合：汽耗比分子（60t总汽 + 30t总汽）、电耗比分子（三路高压）、蒸发工作时长
+    if (currentKey === "cond") cols.push("60t总蒸汽", "30t总蒸汽", WORK_COL, ...ELEC_RATIO_COLS);
     const agg = [];
     const map = {};
     pairs.forEach(([r, i]) => {
@@ -248,7 +277,13 @@ function buildView() {
 /* ===== 单元格取值 ===== */
 /* 当前口径下要展示的列：日量列在「表底读数」口径下没有意义，不显示 */
 function visibleCols() {
-    const cols = METRICS[currentKey].cols;
+    const cols = METRICS[currentKey].cols.slice();
+    // 冷凝水 tab（用量口径）：先补「蒸发工作时长」（合计口径），再追加两条派生比值（4 位小数、平均口径）
+    // 底数口径下分母（蒸发冷凝水）与工时无意义，不追加
+    if (currentKey === "cond" && mode === "usage") {
+        cols.push(WORK_COL);
+        cols.push(...COND_RATIO_COLS);
+    }
     return mode === "usage" ? cols : cols.filter(c => !DAILY_COLS.has(c));
 }
 function cellValRaw(col, row) {
@@ -269,10 +304,36 @@ function cellVal(col, row) {
     return v;
 }
 function cellEst(col, row) {
+    if (isRatioField(col)) return false;   // 派生比值列无插值标记
     // 插值补录日：读数口径（该日读数是补的）与用量口径（用量是分摊的）都要标
     if (granularity !== "day") return false;
     if (col === "车间总蒸汽") return EST[col][row._idx] || EST["沸腾床蒸汽"][row._idx];
     return EST[col][row._idx];
+}
+
+/* ===== 冷凝水派生比值（表格 / 图表 / KPI 共用口径） =====
+   分母（蒸发冷凝水）为 0 时取 0；任一分子缺数返回 null（该日不显示/不参与平均） */
+function calcSteamRatio(row) {
+    const cond = cellValRaw(COND_COL, row);
+    const s60 = cellValRaw("60t总蒸汽", row);
+    const s30 = cellValRaw("30t总蒸汽", row);
+    if (cond === null || s60 === null || s30 === null) return null;
+    const num = (s60 || 0) + (s30 || 0);
+    return cond > 0 ? num / cond : 0;
+}
+function calcElecRatio(row) {
+    const cond = cellValRaw(COND_COL, row);
+    const e1 = cellValRaw(ELEC_RATIO_COLS[0], row);
+    const e2 = cellValRaw(ELEC_RATIO_COLS[1], row);
+    const e3 = cellValRaw(ELEC_RATIO_COLS[2], row);
+    if (cond === null || e1 === null || e2 === null || e3 === null) return null;
+    const num = (e1 || 0) + (e2 || 0) + (e3 || 0);
+    return cond > 0 ? num / cond : 0;
+}
+function calcRatio(field, row) {
+    if (field === ELEC_RATIO_FIELD) return calcElecRatio(row);
+    if (field === STEAM_RATIO_FIELD) return calcSteamRatio(row);
+    return null;
 }
 
 /* ===== KPI 卡片 ===== */
@@ -282,6 +343,7 @@ function renderKpiCards() {
     const fmt = v => Number(v || 0).toFixed(2);
     const isElec = currentKey === "elec";
     const isSteam = currentKey === "steam";
+    const isCond = currentKey === "cond";
     // 用电=合计电量口径；蒸汽=合计汽量口径；用水=三路消耗相加（纯水外输是产出，不计入）
     const totalCols = isElec ? ELEC_TOTAL_COLS : (isSteam ? STEAM_TOTAL_COLS : (currentKey === "water" ? WATER_TOTAL_COLS : m.cols));
     $("kpiRange").innerText = `${$("startDate").value} ~ ${$("endDate").value}`;
@@ -290,22 +352,32 @@ function renderKpiCards() {
     $("kpiLastUnit").innerText = m.unit;
 
     const isUsage = mode === "usage";
-    $("kpiSumLabel").innerText = isUsage ? (isElec ? "合计电量" : (isSteam ? "合计汽量" : "合计用量")) : "最新读数合计（仅参考）";
+    $("kpiSumLabel").innerText = isUsage ? (isElec ? "合计电量" : (isSteam ? "合计汽量" : (isCond ? "合计冷凝水" : "合计用量"))) : "最新读数合计（仅参考）";
     $("kpiSumLabel").title = isElec
         ? "合计电量 = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压"
         : (isSteam
             ? "合计汽量 = 车间总蒸汽 + 60t总蒸汽 + 30t总蒸汽"
-            : "合计用量 = 自来水 + 工业水 + 工业水表显用量");
+            : (isCond
+                ? "合计冷凝水 = 区间蒸发冷凝水累加（data_103 当日量）"
+                : "合计用量 = 自来水 + 工业水 + 工业水表显用量"));
 
     if (viewRows.length === 0) {
         $("kpiSumValue").innerText = "0.00";
         $("kpiLastValue").innerText = "-";
         $("kpiUnitCard").style.display = "block";
+        $("kpiUnitMainRow").style.display = "";
         $("kpiUnitInlineRow").style.display = "none";
+        $("kpiUnitCondRow").style.display = "none";
         const isWater = currentKey === "water";
-        $("kpiUnitLabel").innerText = isWater ? "合计制水 / 制水率" : UNIT_NAMES[currentKey];
-        $("kpiUnitSmall").innerText = isWater ? "m³" : m.unit + "/t";
+        $("kpiUnitLabel").innerText = isCond ? "冷凝水 汽耗比 / 电耗比" : (isWater ? "合计制水 / 制水率" : UNIT_NAMES[currentKey]);
+        $("kpiUnitSmall").innerText = isCond ? COND_AXIS_NAME : (isWater ? "m³" : m.unit + "/t");
         $("kpiUnitValue").innerText = "-";
+        if (isCond) {
+            $("kpiSteamRatio").innerText = "-";
+            $("kpiElecRatio").innerText = "-";
+            $("kpiUnitMainRow").style.display = "none";
+            $("kpiUnitCondRow").style.display = "";
+        }
         return;
     }
 
@@ -333,6 +405,7 @@ function renderKpiCards() {
     $("kpiUnitCard").style.display = "block";
     $("kpiUnitMainRow").style.display = "";    // 默认行（电/汽）
     $("kpiUnitInlineRow").style.display = "none"; // 横排行（仅用水 tab）
+    $("kpiUnitCondRow").style.display = "none";   // 横排行（仅冷凝水 tab）
     if (currentKey === "water") {
         // 制水率分子分母统一用 balance 表显读数差：纯水表显 ÷ 工业水表显
         $("kpiUnitLabel").innerText = "合计制水 / 制水率";
@@ -346,6 +419,24 @@ function renderKpiCards() {
         $("kpiUnitInlineRow").style.display = "";
         $("kpiSumWater").innerText = fmt(pure);
         $("kpiRateWater").innerText = ind > 0 ? (pure / ind * 100).toFixed(1) : "-";
+        return;
+    }
+
+    if (isCond) {
+        // 汽耗比 = 区间(60t总汽+30t总汽)合计 ÷ 区间冷凝水合计；电耗比 = 区间三路高压电量合计 ÷ 区间冷凝水合计
+        $("kpiUnitLabel").innerText = "冷凝水 汽耗比 / 电耗比";
+        $("kpiUnitCard").title = "汽耗比 = 区间(60t总汽+30t总汽) ÷ 区间冷凝水；电耗比 = 区间(60t高压1+60t高压2+30t高压) ÷ 区间冷凝水";
+        const sDate = $("startDate").value, eDate = $("endDate").value;
+        let condSum = 0, steamSum = 0, elecSum = 0;
+        filterByDate(rawAllData, sDate, eDate).forEach(([r, i]) => {
+            condSum += USAGE[COND_COL][i] || 0;
+            steamSum += (USAGE["60t总蒸汽"][i] || 0) + (USAGE["30t总蒸汽"][i] || 0);
+            ELEC_RATIO_COLS.forEach(c => { elecSum += USAGE[c][i] || 0; });
+        });
+        $("kpiSteamRatio").innerText = condSum > 0 ? (steamSum / condSum).toFixed(COND_DIGITS) : "-";
+        $("kpiElecRatio").innerText = condSum > 0 ? (elecSum / condSum).toFixed(2) : "-";
+        $("kpiUnitMainRow").style.display = "none";
+        $("kpiUnitCondRow").style.display = "";
         return;
     }
 
@@ -406,10 +497,10 @@ function renderChart() {
             return ser;
         });
 
-        // 蒸汽 · 当日用量：追加派生曲线「冷凝水汽耗比」= 蒸发冷凝水 ÷ (60t总汽 + 30t总汽)，走右侧副轴
+        // 冷凝水 · 第二张图（汽耗比）：派生曲线「冷凝水汽耗比」= (60t总汽 + 30t总汽) ÷ 蒸发冷凝水，走独立右轴
         // 表底读数口径下分母无意义，不画；周/月粒度下分子分母都已按桶累加，比值=桶内总量之比
         let showCond = false;
-        if (gi === 0 && currentKey === "steam" && mode === "usage" && !rawAllData.every(r => !r[COND_COL])) {
+        if (gi === 1 && currentKey === "cond" && g.ratio === "steam" && mode === "usage" && !rawAllData.every(r => !r[COND_COL])) {
             showCond = true;
             FULL[COND_NAME] = COND_NAME;
             seriesList.push({
@@ -422,28 +513,45 @@ function renderChart() {
                 lineStyle: { color: COND_COLOR, width: 2, type: "dashed" },
                 itemStyle: { color: COND_COLOR },
                 data: viewRows.map(r => {
-                    const cond = cellValRaw(COND_COL, r);                 // 冷凝水日量
-                    const s60 = cellValRaw("60t总蒸汽", r);               // 60t 汽日用量
-                    const s30 = cellValRaw("30t总蒸汽", r);               // 30t 汽日用量
-                    if (cond === null || s60 === null || s30 === null) return null;
-                    const denom = (s60 || 0) + (s30 || 0);
-                    // 分母（60t+30t 汽）为 0 时取 0，避免断点
-                    const ratio = denom > 0 ? cond / denom : 0;
-                    return Math.round(ratio * 1000) / 1000;
+                    const v = calcSteamRatio(r);
+                    return v === null ? null : Math.round(v * 10000) / 10000;
                 })
             });
         }
 
-        // 蒸汽 · 第一张图追加派生曲线「蒸发工作时长」= data_103 当日量（3 班组相加，h）
-        // 与汽量（t）量纲不同，走右侧副轴；表底读数口径下不画
+        // 冷凝水 · 第一张图（电耗比）：派生曲线「冷凝水电耗比」= (60t高压1 + 60t高压2 + 30t高压) ÷ 蒸发冷凝水
+        // 三路高压读数差已乘倍率得实际电量；与工时量级接近，共用右轴
+        let showElecRatio = false;
+        if (gi === 0 && currentKey === "cond" && g.ratio === "elec" && mode === "usage" && !rawAllData.every(r => !r[COND_COL])) {
+            showElecRatio = true;
+            FULL[ELEC_RATIO_NAME] = ELEC_RATIO_NAME;
+            seriesList.push({
+                name: ELEC_RATIO_NAME,
+                type: "line",
+                yAxisIndex: 1,
+                smooth: true,
+                connectNulls: false,
+                symbolSize: 5,
+                lineStyle: { color: ELEC_RATIO_COLOR, width: 2, type: "dashdot" },
+                itemStyle: { color: ELEC_RATIO_COLOR },
+                data: viewRows.map(r => {
+                    const v = calcElecRatio(r);
+                    return v === null ? null : Math.round(v * 10000) / 10000;
+                })
+            });
+        }
+
+        // 冷凝水 · 两张图都保留派生曲线「蒸发工作时长」= data_103 当日量（3 班组相加，h）
+        // 电耗比图：工时与电耗比共用右轴1；汽耗比图：工时单独走右轴2（量级与汽耗比不同）
+        // 表底读数口径下不画
         let showWork = false;
-        if (gi === 0 && currentKey === "steam" && mode === "usage" && !rawAllData.every(r => !r[WORK_COL])) {
+        if (currentKey === "cond" && mode === "usage" && !rawAllData.every(r => !r[WORK_COL])) {
             showWork = true;
             FULL[WORK_NAME] = WORK_NAME;
             seriesList.push({
                 name: WORK_NAME,
                 type: "line",
-                yAxisIndex: 1,
+                yAxisIndex: showElecRatio ? 1 : 2,
                 smooth: true,
                 connectNulls: false,
                 symbolSize: 5,
@@ -460,8 +568,9 @@ function renderChart() {
         document.getElementById("chartSub" + idx).innerText =
             (granularity === "month" ? "按月" : (granularity === "week" ? "按周" : "按日")) + " · " + modeText +
             (mode === "usage" ? " · 单位 " + m.unit : " · 表上读数（未乘倍率）") + ratioText +
-            (showCond ? " · 虚线=冷凝水汽耗比(右轴 " + COND_AXIS_NAME + ")" : "") +
-            (showWork ? " · 点线=蒸发工作时长(右轴 h)" : "");
+            (showCond ? " · 紫虚线=汽耗比(右轴1 " + COND_AXIS_NAME + ")" : "") +
+            (showElecRatio ? " · 青点划线=电耗比(右轴1 " + ELEC_RATIO_AXIS_NAME + ")" : "") +
+            (showWork ? " · 红点线=工时(右轴" + (showElecRatio ? "1" : "2") + " h)" : "");
 
         const option = {
             tooltip: {
@@ -472,9 +581,10 @@ function renderChart() {
                     params.forEach(p => {
                         const v = p.value;
                         const isCond = p.seriesName === COND_NAME;
+                        const isElecRatio = p.seriesName === ELEC_RATIO_NAME;
                         const isWork = p.seriesName === WORK_NAME;
-                        const unitTxt = isCond ? " " + COND_AXIS_NAME : (isWork ? " h" : (mode === "usage" ? " " + m.unit : ""));
-                        const digits = isWork ? 1 : 2;
+                        const unitTxt = isCond ? " " + COND_AXIS_NAME : (isElecRatio ? " " + ELEC_RATIO_AXIS_NAME : (isWork ? " h" : (mode === "usage" ? " " + m.unit : "")));
+                        const digits = isCond ? COND_DIGITS : (isElecRatio ? COND_DIGITS : (isWork ? 1 : 2));
                         const txt = (v === null || v === undefined) ? "—" : Number(v).toFixed(digits) + unitTxt;
                         html += `${p.marker}${FULL[p.seriesName] || p.seriesName}：${txt}<br/>`;
                     });
@@ -486,14 +596,28 @@ function renderChart() {
             },
             legend: { show: true, top: 0, type: "scroll" },
             xAxis: { type: "category", data: xData, boundaryGap: chartType !== "line", axisLabel: { fontSize: 11 } },
-            yAxis: (showCond || showWork) ? [
+            // 每张图最多一根比值曲线：轴0 左=冷凝水 m³，轴1 右=本图比值，轴2 右=工时（仅当与比值不同轴）
+            yAxis: (showCond || showElecRatio || showWork) ? [
+                // 轴0 左：主列（冷凝水 m³）
                 { type: "value", name: mode === "usage" ? m.unit : "表读数", splitLine: { lineStyle: { color: "#eef1f5" } } },
-                { type: "value", name: (showCond && showWork) ? "右轴" : (showCond ? COND_AXIS_NAME : "h"), position: "right",
-                  splitLine: { show: false }, axisLabel: { color: COND_COLOR }, nameTextStyle: { color: COND_COLOR } }
+                // 轴1 右：本图比值（汽耗比 t/m³ 或 电耗比 kWh/m³）
+                ...((showCond || showElecRatio) ? [{
+                    type: "value",
+                    name: showCond ? COND_AXIS_NAME : (showElecRatio && showWork ? ELEC_RATIO_AXIS_NAME + " · h" : ELEC_RATIO_AXIS_NAME),
+                    position: "right", offset: 0,
+                    splitLine: { show: false },
+                    axisLabel: { color: showCond ? COND_COLOR : ELEC_RATIO_COLOR },
+                    nameTextStyle: { color: showCond ? COND_COLOR : ELEC_RATIO_COLOR }
+                }] : []),
+                // 轴2 右：工时——电耗比图与电耗比共轴（yAxisIndex 1），无需此轴；汽耗比图工时量级不同，单独一轴
+                ...((showWork && showCond) ? [{
+                    type: "value", name: "h", position: "right", offset: 52,
+                    splitLine: { show: false }, axisLabel: { color: WORK_COLOR }, nameTextStyle: { color: WORK_COLOR }
+                }] : [])
             ] : { type: "value", name: mode === "usage" ? m.unit : "表读数", splitLine: { lineStyle: { color: "#eef1f5" } } },
             dataZoom: [{ type: "slider", show: true, height: 16, bottom: 6, start: 0, end: 100 }],
             series: seriesList,
-            grid: { left: 10, right: (showCond || showWork) ? 42 : 20, top: 28, bottom: 42, containLabel: true }
+            grid: { left: 10, right: (showWork && showCond) ? 88 : ((showCond || showElecRatio || showWork) ? 42 : 20), top: 28, bottom: 42, containLabel: true }
         };
         chart.setOption(option, true);
     });
@@ -519,11 +643,12 @@ function resizeCharts() {
 
 /* ===== 合计列（派生列，仅用量口径）：用电=固定4表相加；蒸汽/水=表内单行各列累加 ===== */
 const TOTAL_FIELD = "__total";
-const TOTAL_LABELS = { elec: "合计电量", steam: "合计汽量", water: "合计用量" };
+const TOTAL_LABELS = { elec: "合计电量", steam: "合计汽量", water: "合计用量", cond: "合计冷凝水" };
 const TOTAL_TIPS = {
     elec: "合计电量 = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压",
     steam: "合计汽量 = 碳酸锂汽 + 60t总汽 + 30t总汽 + 沸腾床（等于 车间总蒸汽 + 60t总汽 + 30t总汽）",
-    water: "合计用量 = 自来水 + 工业水 + 工业水表显用量"
+    water: "合计用量 = 自来水 + 工业水 + 工业水表显用量",
+    cond: "合计冷凝水 = 区间蒸发冷凝水累加（data_103 当日量）"
 };
 function totalColsOf() {
     if (currentKey === "elec") return ELEC_TOTAL_COLS;   // 用电只加 4 块高压/总表
@@ -539,7 +664,11 @@ function totalVal(row) {
     });
     return any ? s : null;
 }
-function cellValEx(field, row) { return field === TOTAL_FIELD ? totalVal(row) : cellVal(field, row); }
+function cellValEx(field, row) {
+    if (field === TOTAL_FIELD) return totalVal(row);
+    if (isRatioField(field)) return calcRatio(field, row);
+    return cellVal(field, row);
+}
 
 /* ===== 表格 ===== */
 function renderTableHeader() {
@@ -600,34 +729,44 @@ function renderTable() {
         });
     }
 
-    const fmtV = v => v === null ? "—" : Number(v).toFixed(2);
+    const fmtV = (v, field) => (v === null || v === undefined) ? "—" : Number(v).toFixed(isRatioField(field) ? 4 : 2);
     const withTotal = hasTotalCol();
     let body = "";
     list.forEach(row => {
         body += `<tr><td>${row["日期"]}</td>`;
         cols.forEach(c => {
-            const v = cellVal(c, row);
+            const v = cellValEx(c, row);
             const cls = cellEst(c, row) ? "td-est" : (v === 0 ? "td-zero" : "");
-            body += `<td class="${cls}">${fmtV(v)}${cls === "td-est" ? "<sup>*</sup>" : ""}</td>`;
+            body += `<td class="${cls}">${fmtV(v, c)}${cls === "td-est" ? "<sup>*</sup>" : ""}</td>`;
         });
         if (withTotal) body += `<td class="td-total">${fmtV(totalVal(row))}</td>`;
         body += "</tr>";
     });
     tb.innerHTML = body;
 
-    // 合计行（吸底）：用量口径逐列求和；底数口径不合计
+    // 吸底行：用量口径下，冷凝水 tab 的比值列取「平均」（不合计，保留 4 位），其余列（含蒸发工作时长）照常合计；底数口径不合计
+    // 颜色区分：合计=黑、平均=紫，仅在冷凝水 tab（同时出现两类值）时着色
+    const hasRatioCol = cols.some(isRatioField);
     let foot = "<tr>";
     if (mode === "usage") {
-        foot += `<td>合计</td>`;
+        foot += hasRatioCol
+            ? `<td title="黑色=合计，紫色=平均"><span class="foot-sum">合计</span>/<span class="foot-avg">平均</span></td>`
+            : `<td>合计</td>`;
         cols.forEach(c => {
-            let s = 0;
-            viewRows.forEach(row => { const v = cellVal(c, row); if (v !== null) s += v; });
-            foot += `<td>${s.toFixed(2)}</td>`;
+            if (isRatioField(c)) {
+                const vals = viewRows.map(row => cellValEx(c, row)).filter(v => v !== null && v !== undefined);
+                const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+                foot += `<td${hasRatioCol ? ' class="foot-avg"' : ''}>${avg === null ? "—" : avg.toFixed(4)}</td>`;
+            } else {
+                let s = 0;
+                viewRows.forEach(row => { const v = cellVal(c, row); if (v !== null) s += v; });
+                foot += `<td${hasRatioCol ? ' class="foot-sum"' : ''}>${s.toFixed(2)}</td>`;
+            }
         });
         if (withTotal) {
             let s = 0;
             viewRows.forEach(row => { const v = totalVal(row); if (v !== null) s += v; });
-            foot += `<td class="td-total">${s.toFixed(2)}</td>`;
+            foot += `<td class="td-total${hasRatioCol ? ' foot-sum' : ''}">${s.toFixed(2)}</td>`;
         }
     } else {
         foot += `<td>—</td>` + cols.map(() => `<td>—</td>`).join("");

@@ -41,6 +41,12 @@ ALL_COLS = ELEC_COLS + STEAM_COLS + WATER_COLS
 #     load_daily_water 仍读取该列用于「仅用水记录」补行判定，但不下发给页面。
 DAILY_WATER_COLS = ["纯水产出"]
 
+# 冷凝水 tab 主列：蒸发冷凝水来自 data_103 当日量（3 班组相加），与纯水产出同款——不插值、不乘倍率。
+# 蒸发工作时长同为该表当日量，用作冷凝水趋势图的派生曲线（与冷凝水汽耗比一起从蒸汽 tab 迁来）。
+DAILY_COND_COLS = ["蒸发冷凝水"]
+# 所有「当日量」列（无表底读数）：compute_usage_all 统一按当日量处理，不插值、不乘倍率
+DAILY_QTY_COLS = DAILY_WATER_COLS + DAILY_COND_COLS + ["蒸发工作时长"]
+
 # 电表倍率：表上读数 × 倍率 = 实际电量（kWh）
 # 库里存的是表上原始读数，倍率只在“读数差 → 用量”这一步乘进去，
 # 所以「表底读数」口径显示的仍是抄表时看到的数字。
@@ -61,6 +67,10 @@ METRICS = {
     # 页面/导出列顺序：自来水、工业水（读数）→ 纯水产出（日量）→ 纯水表显/工业水表显（读数）
     "water": {"name": "用水", "unit": "m³",
               "cols": ["自来水", "工业水", "纯水产出", "纯水表显", "工业水表显"]},
+    # 冷凝水 tab：主列为 data_103 蒸发冷凝水当日量；趋势图另叠加两条派生曲线
+    # （冷凝水汽耗比 = 蒸发冷凝水 ÷(60t总汽+30t总汽)、蒸发工作时长），均不进表格
+    "cond": {"name": "冷凝水", "unit": "m³",
+             "cols": ["蒸发冷凝水"]},
 }
 
 
@@ -203,8 +213,8 @@ def compute_usage_all(rows):
             else:
                 usage.append((eff[i] - eff[i - 1]) * ratio)
         usage_map[col] = usage
-    # 日量列（纯水产出）：无表底读数，当日量直接就是用
-    for col in DAILY_WATER_COLS:
+    # 日量列（纯水产出 / 蒸发冷凝水 / 蒸发工作时长）：无表底读数，当日量直接就是用
+    for col in DAILY_QTY_COLS:
         eff_map[col] = [None] * n
         usage_map[col] = [float(r.get(col) or 0) for r in rows]
     return eff_map, usage_map
@@ -235,8 +245,8 @@ def api_export():
         key = "elec"
     cols = METRICS[key]["cols"]
     if mode != "usage":
-        # 纯水产出 是日量，没有表底读数，底数口径不导出
-        cols = [c for c in cols if c not in DAILY_WATER_COLS]
+        # 日量列（纯水产出 / 蒸发冷凝水 / 蒸发工作时长）没有表底读数，底数口径不导出
+        cols = [c for c in cols if c not in DAILY_QTY_COLS]
     unit = METRICS[key]["unit"]
 
     rows = load_rows()

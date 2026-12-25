@@ -228,7 +228,7 @@
                     <td class="fml-loc">data_bp.py<br>dataScr.js</td>
                 </tr>
                 <tr>
-                    <td class="fml-mod" rowspan="6">水电汽耗<br><span class="fml-sub">/utilities</span></td>
+                    <td class="fml-mod" rowspan="7">水电汽耗<br><span class="fml-sub">/utilities</span></td>
                     <td>日用量</td>
                     <td><span class="fml-cell">日用量 = (当日底数 − 前日底数) × 倍率</span></td>
                     <td>表底读数类列漏抄日按线性插值均摊（不影响合计，合计只取决于首尾真实底数）；倍率：60t 高压 ×4000、30t 高压 ×100、其余 ×1。纯水外输、蒸发冷凝水、蒸发工作时长为当日量（data_103 三班组相加），不插值不乘倍率。</td>
@@ -254,14 +254,20 @@
                 </tr>
                 <tr>
                     <td>冷凝水汽耗比</td>
-                    <td><span class="fml-cell">汽耗比 = 蒸发冷凝水 ÷ (60t总蒸汽 + 30t总蒸汽)</span></td>
-                    <td>蒸汽趋势派生曲线（右轴 m³/t，紫色虚线）：分子分母均取当日量；分母为 0 时取 0 避免断点。2026/12/03 新增。</td>
+                    <td><span class="fml-cell">汽耗比 = (60t总蒸汽 + 30t总蒸汽) ÷ 蒸发冷凝水</span></td>
+                    <td>冷凝水页派生曲线（独立右轴 t/m³，紫色虚线）：分子分母均取当日量；分母（冷凝水）为 0 时取 0 避免断点。2026/12/19 由原「冷凝水÷汽」反转为「汽÷冷凝水」。</td>
+                    <td class="fml-loc">utilitiesScr.js<br>renderChart()</td>
+                </tr>
+                <tr>
+                    <td>冷凝水电耗比</td>
+                    <td><span class="fml-cell">电耗比 = (60t高压1 + 60t高压2 + 30t高压) ÷ 蒸发冷凝水</span></td>
+                    <td>冷凝水页派生曲线（右轴2 kWh/m³，青色点划线）：分子为三路高压用电量（读数差×倍率），分母为冷凝水当日量；分母为 0 时取 0。与工时共用右轴2。2026/12/19 新增。</td>
                     <td class="fml-loc">utilitiesScr.js<br>renderChart()</td>
                 </tr>
                 <tr>
                     <td>蒸发工作时长</td>
                     <td><span class="fml-cell">当日工时 = Σ 三班组「蒸发工作时长」(h)</span></td>
-                    <td>蒸汽趋势派生曲线（右轴 h，红色点线）：data_103 当日量直接相加，不插值不乘倍率；周/月粒度按桶累加。2026/12/03 新增。</td>
+                    <td>冷凝水页派生曲线（右轴2 h，红色点线）：data_103 当日量直接相加，不插值不乘倍率；周/月粒度按桶累加。2026/12/19 随冷凝水页从蒸汽页迁入。</td>
                     <td class="fml-loc">utilitiesScr.js<br>renderChart()</td>
                 </tr>
                 <tr>
