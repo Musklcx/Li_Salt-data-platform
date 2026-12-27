@@ -2,11 +2,11 @@
 """
 水电汽耗蓝图
 --------------
-- 库：data/db_balance.db（balance 表：1 天 1 行，含 14 个水电汽底数列）
+- 库：data/db_balance.db（balance 表：1 天 1 行，含 15 个水电汽底数列）
       data/db_day.db（data_103：纯水产出 / 工业水消耗 / 蒸发冷凝水 / 蒸发工作时长，1 天 3 个班组行，按日相加后使用）
 - 页面：/utilities
 - 接口：/api/utilities/all（日底数全量）、/api/export/utilities（Excel 导出）
-- 口径：14 列均为累计表底读数（底数）。0 = 未抄表。
+- 口径：15 列均为累计表底读数（底数）。0 = 未抄表。
   日用量 = （当日有效底数 − 前日有效底数）× 电表倍率；两个有效底数之间的漏抄日按线性插值均摊，
   首个有效底数日无前值（用量为空）。插值不影响合计（合计只取决于首尾真实底数）。
   纯水产出 是当日量（非底数），按天累加 3 个班组后直接使用，不插值、不乘倍率。
@@ -29,10 +29,10 @@ DB_PATH = os.path.join(BASE_DIR, 'data', 'db_balance.db')
 # 纯水产出列在 db_day.db 的 data_103（1 天 3 个班组行），是「当日量」不是底数
 DAY_DB_PATH = os.path.join(BASE_DIR, 'data', 'db_day.db')
 
-# 14 个水电汽底数列（与 balance 表列名一致）
+# 15 个水电汽底数列（与 balance 表列名一致）
 ELEC_COLS = ["车间总电表", "60t高压电表1", "60t高压电表2", "30t高压电表",
              "沸腾床电表", "60t低压电表", "30t低压电表", "104总电表"]
-STEAM_COLS = ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽", "沸腾床蒸汽"]
+STEAM_COLS = ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽", "沸腾床蒸汽", "纯水蒸汽"]
 WATER_COLS = ["自来水", "工业水", "纯水表显", "工业水表显"]
 ALL_COLS = ELEC_COLS + STEAM_COLS + WATER_COLS
 
@@ -132,7 +132,7 @@ def load_daily_water():
 
 
 def load_rows():
-    """全量日记录：日期格式化为 YYYY/MM/DD，14 列数值化（NULL→0），按真实日期排序。
+    """全量日记录：日期格式化为 YYYY/MM/DD，15 列数值化（NULL→0），按真实日期排序。
     同时把 data_103 的纯水产出按日期并入；只有用水记录、还没抄表的日期补一行
     （其余列 0），否则刚录的用水数据在页面上看不到。"""
     cols_sql = ",".join(f"[{c}]" for c in ALL_COLS)

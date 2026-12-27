@@ -210,6 +210,10 @@
         table.dt[data-cols="9"] th:first-child,
         table.dt[data-cols="9"] td:first-child { width: 80px; }
         table.dt[data-cols="9"] { min-width: 700px; }
+        /* 蒸汽列（含"合计汽量"派生列时为 7 列） */
+        table.dt[data-cols="7"] th:first-child,
+        table.dt[data-cols="7"] td:first-child { width: 84px; }
+        table.dt[data-cols="7"] { min-width: 650px; }
         table.dt[data-cols="6"] th:first-child,
         table.dt[data-cols="6"] td:first-child { width: 88px; }
         table.dt[data-cols="6"] { min-width: 560px; }
@@ -405,7 +409,7 @@
 <script src="{{ url_for('static',filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/request.js') }}"></script>
 <script src="{{ url_for('static', filename='js/echarts-theme.js') }}"></script>
-<script src="{{ url_for('static', filename='js02/utilitiesScr.js') }}?v=20261219e"></script>
+<script src="{{ url_for('static', filename='js02/utilitiesScr.js') }}?v=20261225a"></script>
 <script src="{{ url_for('static', filename='js/nav_guard.js') }}"></script>
 </body>
 </html>
