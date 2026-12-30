@@ -87,11 +87,7 @@ def validate_rows(rows, info, filename):
     errors = []
     if info.get("skipped_partial"):
         errors.append("存在 %d 行日期/批次不完整" % info["skipped_partial"])
-    if info.get("invalid_numbers"):
-        sample = info["invalid_numbers"][:5]
-        errors.append("存在无法解析的数字：%s" % "；".join(
-            "第%s行%s=%s" % (x["row"], x["field"], x["value"]) for x in sample
-        ))
+    # 数值列遇到任何非数字内容已统一按暂无数据处理（见 read_num），仅提示、不阻断
 
     seen = {}
     for index, row in enumerate(rows, 1):
@@ -102,8 +98,10 @@ def validate_rows(rows, info, filename):
             errors.append("第%d条日期无效：%s" % (index, row.get("日期")))
         if not batch:
             errors.append("第%d条批次为空" % index)
+        # 非数字内容已按暂无数据处理，不当作缺值阻断
+        nn_fields = set(row.get("_non_numeric_fields") or ())
         for field in ("碳酸锂含量", "水分"):
-            if row.get(field) is None:
+            if row.get(field) is None and field not in nn_fields:
                 errors.append("批次 %s 的%s为空" % (batch or index, field))
         for field in ("碳酸锂含量", "水分"):
             value = row.get(field)
@@ -214,6 +212,13 @@ def run(args):
         errors = validate_rows(rows, info, item["name"])
         if errors:
             raise RuntimeError("%s 校验失败：%s" % (item["name"], "；".join(errors[:10])))
+        nn = info.get("non_numeric") or []
+        if nn:
+            log_nas_sync("提示：%s 有 %d 处非数字内容（按暂无数据处理）：%s" % (
+                item["name"], len(nn), "；".join(
+                    "第%s行%s=%s" % (x["row"], x["field"], x["value"]) for x in nn[:5]
+                )
+            ))
         item["rows"] = len(rows)
         summaries.append("%s=%d批" % (item["name"], len(rows)))
         all_rows.extend(rows)

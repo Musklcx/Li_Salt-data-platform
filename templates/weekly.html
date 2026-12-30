@@ -65,22 +65,6 @@
         .nav-dropdown-menu a:hover { background: #666; }
         .nav-dropdown-menu a.on { background: #2b579a; }
 
-        /* ---------- KPI 卡片 ---------- */
-        .kpi-row {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
-            flex: none;
-        }
-        .kpi-card { background: #fff; border: 1px solid #ececec; border-radius: 8px; padding: 5px 13px; }
-        .kpi-card .kpi-label { font-size: 12px; color: #8a8f99; margin-bottom: 1px; display: flex; justify-content: space-between; align-items: baseline; }
-        .kpi-card .kpi-label .u { font-size: 11px; color: #b6bcc6; }
-        .kpi-card .kpi-line { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
-        .kpi-card .kpi-value { font-size: 18px; font-weight: 600; color: #2b579a; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .kpi-card .kpi-foot { font-size: 11px; color: #8a8f99; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-        .kpi-foot .up { color: #EA6668; }
-        .kpi-foot .down { color: #1d9e75; }
-
         /* ---------- 控制条 ---------- */
         .top-row {
             display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -201,13 +185,6 @@
         .tag-warn { background: #fdf5e6; color: #b8802a; }
         .tag-bad { background: #fdeeec; color: #d9483d; }
         .tag-na { background: #fdf5e6; color: #b8802a; }
-        .tbl-note {
-            flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-            padding: 7px 14px; border-top: 1px solid #f0f2f5; background: #fbfcfe;
-            font-size: 11px; color: #9aa3b0; line-height: 1.6;
-        }
-        .tbl-note b { color: #2b579a; font-weight: 600; }
-        .tbl-note .dot { width: 4px; height: 4px; border-radius: 50%; background: #d6dbe3; }
         .empty { padding: 24px 0; text-align: center; color: #9aa3b0; }
         .na { color: #c3c9d2; }
     </style>
@@ -257,26 +234,6 @@
             <a href="/docs">接口文档</a>
             <a href="/logs">运行日志</a>
         </div>
-    </div>
-</div>
-
-<!-- KPI 卡片（跟随所选周） -->
-<div class="kpi-row">
-    <div class="kpi-card">
-        <div class="kpi-label"><span>所选周碳酸锂车间产出</span><span class="u">t</span></div>
-        <div class="kpi-line"><span class="kpi-value" id="kpiLiOut">—</span><span class="kpi-foot" id="kpiLiOutFoot"></span></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-label"><span>所选周吨锂电耗</span><span class="u">kWh/t</span></div>
-        <div class="kpi-line"><span class="kpi-value" id="kpiElec">—</span><span class="kpi-foot" id="kpiElecFoot"></span></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-label"><span>所选周吨锂汽耗</span><span class="u">t/t</span></div>
-        <div class="kpi-line"><span class="kpi-value" id="kpiSteam">—</span><span class="kpi-foot" id="kpiSteamFoot"></span></div>
-    </div>
-    <div class="kpi-card">
-        <div class="kpi-label"><span>统计范围</span><span class="u">自然周 · 周一~周日</span></div>
-        <div class="kpi-line"><span class="kpi-value" id="kpiRange" style="font-size:16px;">—</span><span class="kpi-foot" id="kpiRangeFoot"></span></div>
     </div>
 </div>
 
@@ -348,7 +305,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="tbl-note" id="tblNote"></div>
     </div>
 
     <!-- 数据解读：模板化文字分析，数字与右表同源 -->
@@ -364,6 +320,6 @@
     </div>
 </div>
 
-<script src="{{ url_for('static', filename='js02/weeklyScr.js') }}?v=20261208a"></script>
+<script src="{{ url_for('static', filename='js02/weeklyScr.js') }}?v=20261228e"></script>
 </body>
 </html>

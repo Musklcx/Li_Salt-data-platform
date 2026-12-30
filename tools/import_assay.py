@@ -52,7 +52,7 @@ def _clean(h):
 
 
 def _num(v):
-    """单元格 → 数字；'/'、'-'、空 → None"""
+    """单元格 → 数字；空、'/'、'-' 或任何非数字内容 → None（按暂无数据处理）"""
     if v is None:
         return None
     if isinstance(v, (int, float)):
@@ -63,6 +63,7 @@ def _num(v):
     try:
         return float(s)
     except ValueError:
+        # 「待复测」及任意其它文字/异常格式统一视为该指标暂无数值，不阻断整份报告单
         return None
 
 
@@ -154,9 +155,9 @@ def read_sheet(path, sheet=None):
 
     rows = []
     skipped_partial = 0
-    invalid_numbers = []
+    non_numeric = []
 
-    def read_num(field, raw, excel_row):
+    def read_num(field, raw, excel_row, non_numeric_fields):
         if field not in idx or idx[field] >= len(raw):
             return None
         value = raw[idx[field]]
@@ -164,9 +165,12 @@ def read_sheet(path, sheet=None):
         if number is None and value is not None:
             text = str(value).strip()
             if text not in ("", "/", "-", "—", "不适用"):
-                invalid_numbers.append({
-                    "row": excel_row, "field": field, "value": text[:40]
+                # 数值型列遇到任何非数字内容（文字、异常格式等）统一按 NULL 处理，仅留痕提示
+                non_numeric.append({
+                    "row": excel_row, "field": field, "value": text[:40],
+                    "batch": str(batch or "").strip(),
                 })
+                non_numeric_fields.add(field)
         return number
 
     for excel_row, row in enumerate(ws.iter_rows(min_row=head_row + 1, values_only=True), head_row + 1):
@@ -187,18 +191,21 @@ def read_sheet(path, sheet=None):
             verdict = None
         else:
             verdict = "合格" if all(verdicts) else "不合格"
+        non_numeric_fields = set()
         rows.append({
             "日期": d,
             "批次": batch,
-            "碳酸锂含量": read_num("碳酸锂含量", row, excel_row),
-            "水分": read_num("水分", row, excel_row),
-            "氟含量": read_num("氟含量", row, excel_row),
-            "磁性物质": read_num("磁性物质", row, excel_row),
+            "碳酸锂含量": read_num("碳酸锂含量", row, excel_row, non_numeric_fields),
+            "水分": read_num("水分", row, excel_row, non_numeric_fields),
+            "氟含量": read_num("氟含量", row, excel_row, non_numeric_fields),
+            "磁性物质": read_num("磁性物质", row, excel_row, non_numeric_fields),
             "结果判定": verdict,
+            # 内部标记：哪些数值字段因非数字内容而置空，供同步校验豁免「为空」检查
+            "_non_numeric_fields": sorted(non_numeric_fields),
         })
     info = {
         "sheet": ws.title, "head_row": head_row, "count": len(rows),
-        "skipped_partial": skipped_partial, "invalid_numbers": invalid_numbers,
+        "skipped_partial": skipped_partial, "non_numeric": non_numeric,
     }
     return rows, info
 

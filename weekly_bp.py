@@ -17,7 +17,9 @@
   合计电量 = 车间总电表 + 60t高压电表1 + 60t高压电表2 + 30t高压电表（逐表用量相加）
 - 周吨锂汽耗 = 周「合计汽量」用量(t) ÷ 同上
   合计汽量 = 车间总蒸汽 + 60t总蒸汽 + 30t总蒸汽（原表总汽，含沸腾床）
-- 周辅料单耗 = 周消耗（硫酸×1.84、液碱×1.35 体积折吨；除氟剂、碳酸钠直取）
+- 周吨锂水耗 = 周「合计用水量」用量(m³) ÷ 同上（与 utilities 用水页同口径）
+  合计用水量 = 自来水 + 工业水 + 工业水表显（逐表插值×倍率后相加）
+- 周辅料单耗 = 周消耗（硫酸×1.84、液碱×1.35 体积折吨；除氟剂、碳酸钠、活性炭直取）
   ÷ 同上
 - 分母统一：data_103「碳酸锂车间产出」按日汇总 3 班组（碳酸锂质量吨位）。
   注意：本页分母用「车间产出」，与 utilities / unitcost 的「仓库出库」口径不同，
@@ -46,6 +48,7 @@ DB_DAY = os.path.join(BASE_DIR, 'data', 'db_day.db')
 # 电/汽分子：合计口径（与 utilities 页一致）。逐表算用量后相加，倍率按 COL_RATIO
 ELEC_TOTAL_COLS = ["车间总电表", "60t高压电表1", "60t高压电表2", "30t高压电表"]
 STEAM_TOTAL_COLS = ["车间总蒸汽", "60t总蒸汽", "30t总蒸汽"]
+WATER_TOTAL_COLS = ["自来水", "工业水", "工业水表显"]   # 与 utilities 用水页合计口径一致
 
 # 辅料：库列 → 页面名（换算系数只影响消耗量/单耗，不改库）
 AUX = {
@@ -53,6 +56,7 @@ AUX = {
     "液碱":   ("103液碱", 1.35),
     "除氟剂": ("除氟剂", 1.0),
     "碳酸钠": ("碳酸钠车间消耗", 1.0),
+    "活性炭": ("活性炭", 1.0),
 }
 LI_OUT_COL = "碳酸锂车间产出"   # 单耗分母（周报口径：车间产出，非仓库出库）
 
@@ -94,15 +98,17 @@ def fmt_md(d):
 
 # ---------- 数据读取 ----------
 def load_usage_daily():
-    """balance 表 → {date: {"elec": kWh, "steam": t}}（日用量，合计口径：多表逐列算用量后相加）
+    """balance 表 → {date: {"elec": kWh, "steam": t, "water": m³}}（日用量，合计口径：多表逐列算用量后相加）
 
     elec = 车间总电表 + 60t高压1 + 60t高压2 + 30t高压（各表独立插值、乘倍率后相加）
     steam = 车间总蒸汽 + 60t总蒸汽 + 30t总蒸汽（原表总汽，含沸腾床）
+    water = 自来水 + 工业水 + 工业水表显（与 utilities 用水页同口径，纯水产出/纯水表显为产出侧不计入）
     """
     if not os.path.exists(DB_BALANCE):
         return {}
-    groups = [("elec", ELEC_TOTAL_COLS), ("steam", STEAM_TOTAL_COLS)]
-    all_cols = list(dict.fromkeys(ELEC_TOTAL_COLS + STEAM_TOTAL_COLS))
+    groups = [("elec", ELEC_TOTAL_COLS), ("steam", STEAM_TOTAL_COLS),
+              ("water", WATER_TOTAL_COLS)]
+    all_cols = list(dict.fromkeys(ELEC_TOTAL_COLS + STEAM_TOTAL_COLS + WATER_TOTAL_COLS))
     con = sqlite3.connect(f"file:{DB_BALANCE}?mode=ro", uri=True)
     try:
         rows = con.execute(
@@ -176,11 +182,12 @@ def load_weeks(start=None, end=None):
         if dt < start_dt or dt > end_dt:
             continue
         m = monday_of(dt)
-        w = weeks.setdefault(m, {"elec": 0.0, "steam": 0.0, "liOut": 0.0,
+        w = weeks.setdefault(m, {"elec": 0.0, "steam": 0.0, "water": 0.0, "liOut": 0.0,
                                  "aux": {k: 0.0 for k in AUX}})
         u = usage.get(dt) or {}
         w["elec"] += u.get("elec") or 0
         w["steam"] += u.get("steam") or 0
+        w["water"] += u.get("water") or 0
         a = aux.get(dt) or {}
         w["liOut"] += a.get("liOut") or 0
         for k in AUX:
@@ -201,9 +208,11 @@ def load_weeks(start=None, end=None):
             "liOut": round(w["liOut"], 2),
             "elec": round(w["elec"], 1),
             "steam": round(w["steam"], 2),
+            "water": round(w["water"], 2),
             # 该周无有效抄表（用量为 0）时单耗返回 null：页面显示 —，避免误读为“零耗”
             "elecPerT": round(w["elec"] / base, 2) if base and w["elec"] > 0 else None,
             "steamPerT": round(w["steam"] / base, 3) if base and w["steam"] > 0 else None,
+            "waterPerT": round(w["water"] / base, 2) if base and w["water"] > 0 else None,
             "aux": {k: round(v, 2) for k, v in w["aux"].items()},
             "auxPerT": {k: (round(w["aux"][k] / base, 4) if base else None)
                         for k in AUX},
@@ -251,7 +260,7 @@ def api_export():
     ws.title = "周报"
 
     head = ["周区间", "碳酸锂车间产出(t)", "用电量(kWh)", "吨锂电耗(kWh/t)",
-            "蒸汽量(t)", "吨锂汽耗(t/t)"]
+            "蒸汽量(t)", "吨锂汽耗(t/t)", "用水量(m³)", "吨锂水耗(m³/t)"]
     for k in AUX:
         head += ["%s消耗(t)" % k, "%s单耗(t/t)" % k]
     ws.append(head)
@@ -264,7 +273,7 @@ def api_export():
 
     for r in rows:
         vals = [r["label"], r["liOut"], r["elec"], r["elecPerT"],
-                r["steam"], r["steamPerT"]]
+                r["steam"], r["steamPerT"], r["water"], r["waterPerT"]]
         for k in AUX:
             vals += [r["aux"][k], r["auxPerT"][k]]
         ws.append(vals)

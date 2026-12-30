@@ -11,22 +11,26 @@
     const COLORS = {
         elec: "#2b579a",
         steam: "#e0a030",
+        water: "#2e9bd6",
         aux: {
             "硫酸": "#1d9e75",
             "液碱": "#7b6cd9",
             "除氟剂": "#d9534f",
-            "碳酸钠": "#3fb3c4"
+            "碳酸钠": "#3fb3c4",
+            "活性炭": "#8a6bbd"
         }
     };
 
-    // 周表指标：qty=周消耗量, val=周单耗
+    // 周表指标：qty=周消耗量, val=周单耗（水耗在汽耗下，活性炭在碳酸钠下）
     const METRICS = [
         { grp: "能源消耗", key: "电耗", qty: "elec", val: "elecPerT", unit: "kWh", base: "÷ 车间产出", digit: 2, color: COLORS.elec },
         { key: "汽耗", qty: "steam", val: "steamPerT", unit: "t", base: "÷ 车间产出", digit: 3, color: COLORS.steam },
+        { key: "水耗", qty: "water", val: "waterPerT", unit: "m³", base: "÷ 车间产出", digit: 2, color: COLORS.water },
         { grp: "辅料消耗", key: "硫酸", qty: "aux", val: "auxPerT", unit: "t", base: "×1.84 折吨 ÷ 产出", digit: 4, color: COLORS.aux["硫酸"] },
         { key: "液碱", qty: "aux", val: "auxPerT", unit: "t", base: "×1.35 折吨 ÷ 产出", digit: 4, color: COLORS.aux["液碱"] },
         { key: "除氟剂", qty: "aux", val: "auxPerT", unit: "t", base: "÷ 车间产出", digit: 4, color: COLORS.aux["除氟剂"] },
-        { key: "碳酸钠", qty: "aux", val: "auxPerT", unit: "t", base: "÷ 车间产出", digit: 4, color: COLORS.aux["碳酸钠"] }
+        { key: "碳酸钠", qty: "aux", val: "auxPerT", unit: "t", base: "÷ 车间产出", digit: 4, color: COLORS.aux["碳酸钠"] },
+        { key: "活性炭", qty: "aux", val: "auxPerT", unit: "t", base: "÷ 车间产出", digit: 4, color: COLORS.aux["活性炭"] }
     ];
 
     let rows = [];        // 选定年份全部有数据的周（按周一排序）
@@ -136,7 +140,6 @@
 
     /* ---------- 渲染 ---------- */
     function render(sel) {
-        renderKpi(sel);
         renderCharts();
         renderTable(sel);
         renderNarrative(sel);
@@ -155,32 +158,8 @@
         return `<span class="pill ${cls}">${arrow}${Math.abs(pct)}%</span>`;
     }
 
-    function footPct(v) {
-        if (v === null) return "上周无对比数据";
-        const pct = Math.round(v * 1000) / 10;
-        const cls = pct > 0 ? "up" : (pct < 0 ? "down" : "");
-        const arrow = pct > 0 ? "↑" : (pct < 0 ? "↓" : "");
-        return `环比上周 <span class="${cls}">${arrow}${Math.abs(pct)}%</span>`;
-    }
-
     function findIdx(sel) {
         return rows.findIndex(r => r.monday === sel.monday);
-    }
-
-    function renderKpi(sel) {
-        const i = findIdx(sel);
-        const r = i >= 0 ? rows[i] : null;
-        const prev = i > 0 ? rows[i - 1] : null;
-        const setKpi = (id, val, footId, cur, pv, nullLabel) => {
-            const missing = val === null || val === undefined;
-            $(id).innerText = missing ? "—" : val;
-            $(footId).innerHTML = missing ? (nullLabel || "无对比数据") : footPct(pctChange(cur, pv));
-        };
-        setKpi("kpiLiOut", r && r.liOut, "kpiLiOutFoot", r && r.liOut, prev && prev.liOut, "该周无产出数据");
-        setKpi("kpiElec", r && r.elecPerT, "kpiElecFoot", r && r.elecPerT, prev && prev.elecPerT, "该周电表未抄表");
-        setKpi("kpiSteam", r && r.steamPerT, "kpiSteamFoot", r && r.steamPerT, prev && prev.steamPerT, "该周蒸汽未抄表");
-        $("kpiRange").innerText = sel.monday + " ~ " + sel.sunday;
-        $("kpiRangeFoot").innerText = `第 ${sel.week} 周 · 共 ${rows.length} 周数据`;
     }
 
     /* ---------- 左图 ---------- */
@@ -273,7 +252,6 @@
         if (!r) {
             $("weekBody").innerHTML = `<tr><td colspan="9" class="empty">第 ${sel.week} 周（${sel.monday}~${sel.sunday}）暂无数据</td></tr>`;
             $("tableSub").innerText = "—";
-            $("tblNote").innerHTML = "";
             return;
         }
         $("tableSub").innerText = r.label + " · 碳酸锂车间产出 " + Number(r.liOut).toFixed(1) + " t";
@@ -295,7 +273,7 @@
             const ratio = (avg && u !== null) ? u / avg - 1 : null;
             const missingU = u === null || u === undefined;
             const zeroQ = q !== null && q !== undefined && Number(q) === 0; // 0 视作未录入，不参与判定
-            const naTxt = (m.qty === "elec" || m.qty === "steam") ? "未抄表" : "无数据";
+            const naTxt = (m.qty === "elec" || m.qty === "steam" || m.qty === "water") ? "未抄表" : "无数据";
             // 能耗行缺值优先标「未抄表」；辅料消耗量 0 才标「未录入」
             const st = missingU ? { cls: "tag-na", txt: naTxt } :
                 (zeroQ ? { cls: "tag-na", txt: "未录入" } : statusOf(ratio));
@@ -316,11 +294,6 @@
                 `</tr>`;
         });
         $("weekBody").innerHTML = html;
-
-        $("tblNote").innerHTML =
-            `<span>折算基准：碳酸锂车间产出 <b>${Number(r.liOut).toFixed(1)} t</b></span>` +
-            `<span class="dot"></span><span>硫酸 ×1.84、液碱 ×1.35 折吨</span>` +
-            `<span class="dot"></span><span>状态以「前4周均值（不含本周）」为基准：+25% 超耗 / +10% 偏高 / −10% 节约</span>`;
     }
 
     /* ---------- 数据解读 ---------- */
@@ -360,7 +333,7 @@
             f.u !== null && f.u !== undefined && f.u > 0 && f.ratio !== null);
 
         if (!facts.length) {
-            body.innerHTML = '<div class="nar-empty">所选周无可比数据：电耗/汽耗可能尚未抄表，或辅料消耗量为 0，' +
+            body.innerHTML = '<div class="nar-empty">所选周无可比数据：电耗/汽耗/水耗可能尚未抄表，或辅料消耗量为 0，' +
                 "无法计算单耗与周均值对比。</div>";
             return;
         }
@@ -395,9 +368,25 @@
 
         const out = [];
 
-        // 0) 电/汽缺抄提醒（事实集不含它们，单独点出来）
+        // 第一条：所选周车间碳酸锂产量（含环比上周百分比）
+        const liMom = pctChange(r.liOut, prev && prev.liOut);
+        let liMomTxt = "（上周无对比数据）";
+        if (liMom !== null) {
+            const pct = Math.round(liMom * 1000) / 10;
+            const cls = pct > 0 ? "hl-bad" : (pct < 0 ? "hl-good" : "");
+            const arrow = pct > 0 ? "↑" : (pct < 0 ? "↓" : "");
+            liMomTxt = "（环比 <span class=\"" + cls + "\">" + arrow + Math.abs(pct) + "%</span>）";
+        }
+        out.push({
+            tone: "flat",
+            html: "所选周车间碳酸锂产量：<b>" +
+                (r.liOut === null || r.liOut === undefined ? "—" : Number(r.liOut).toFixed(1)) +
+                "</b> 吨" + liMomTxt
+        });
+
+        // 0) 电/汽/水缺抄提醒（事实集不含它们，单独点出来）
         const missingEnergy = METRICS
-            .filter(m => (m.qty === "elec" || m.qty === "steam") &&
+            .filter(m => (m.qty === "elec" || m.qty === "steam" || m.qty === "water") &&
                 (valOf(m, r) === null || valOf(m, r) === undefined))
             .map(m => m.key);
         if (missingEnergy.length) {
@@ -409,7 +398,7 @@
         }
         const zeroItems = METRICS.filter(m => {
             const q = qtyOf(m, r);
-            return q !== null && q !== undefined && Number(q) === 0 && m.qty !== "elec" && m.qty !== "steam";
+            return m.qty === "aux" && q !== null && q !== undefined && Number(q) === 0;
         }).map(m => m.key);
         if (zeroItems.length) {
             out.push({
@@ -453,8 +442,8 @@
             });
         }
 
-        // 4) 能耗两项总览
-        const power = facts.filter(f => f.m.key === "电耗" || f.m.key === "汽耗");
+        // 4) 能耗三项总览（电/汽/水）
+        const power = facts.filter(f => f.m.key === "电耗" || f.m.key === "汽耗" || f.m.key === "水耗");
         if (power.length) {
             out.push({
                 tone: "flat",
